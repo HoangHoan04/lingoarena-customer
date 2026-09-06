@@ -19,3 +19,4 @@ export { default as VocabPageHeader } from "./VocabPageHeader";
 export { default as VocabStatsPanel } from "./VocabStatsPanel";
 export { default as VocabSubnav } from "./VocabSubnav";
 export { default as WordRow } from "./WordRow";
+export * from "./games";

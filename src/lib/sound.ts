@@ -105,6 +105,8 @@ export function speakWithTTS(text: string, accent: "us" | "uk" = "us") {
   }
 }
 
+import { resolveMediaUrl } from "@/lib/vocab";
+
 /**
  * Pronounce a vocabulary word, prioritizing audio URL and falling back to Web Speech API
  */
@@ -114,18 +116,26 @@ export function pronounceWord(
 ) {
   if (typeof window === "undefined") return;
 
-  const url =
+  const rawUrl =
     accent === "uk"
       ? word.audioUkUrl || word.audioUsUrl
       : word.audioUsUrl || word.audioUkUrl;
+  const url = resolveMediaUrl(rawUrl);
 
   if (url) {
-    const audio = new Audio(url);
-    const playPromise = audio.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
+    try {
+      const audio = new Audio(url);
+      audio.onerror = () => {
         speakWithTTS(word.headword, accent);
-      });
+      };
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          speakWithTTS(word.headword, accent);
+        });
+      }
+    } catch {
+      speakWithTTS(word.headword, accent);
     }
   } else {
     speakWithTTS(word.headword, accent);
