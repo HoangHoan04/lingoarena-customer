@@ -5,7 +5,6 @@ import type {
   ReadingScoreReport,
 } from "@/types/reading";
 import {
-  AlertCircle,
   ArrowLeft,
   BookOpen,
   CheckCircle2,
@@ -13,8 +12,6 @@ import {
   Gauge,
   Lightbulb,
   RotateCcw,
-  Sparkles,
-  Target,
   Trophy,
   XCircle,
 } from "lucide-react";
@@ -41,11 +38,11 @@ export function ReadingResultView({
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-20 animate-in fade-in-50 duration-300">
       {/* HEADER BANNER */}
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-slate-950 via-[#102a3a] to-slate-950 text-white p-6 sm:p-10 border border-slate-800 shadow-2xl space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-5">
+      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-slate-950 via-[#162244] to-slate-950 text-white p-6 sm:p-10 border border-blue-900/40 shadow-2xl space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-blue-900/40 pb-5">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-black uppercase tracking-wider mb-2">
-              <Trophy className="size-3.5" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-blue-200 border border-white/15 text-xs font-black uppercase tracking-wider mb-2">
+              <Trophy className="size-3.5 text-amber-400" />
               <span>Kết Quả Đọc Hiểu Chi Tiết</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white">
@@ -57,8 +54,8 @@ export function ReadingResultView({
           </div>
 
           {/* ACCURACY BADGE */}
-          <div className="text-center p-4 rounded-2xl bg-cyan-950/80 border border-cyan-500/40 shadow-xl shrink-0">
-            <span className="text-[10px] font-black uppercase tracking-wider text-cyan-400">
+          <div className="text-center p-4 rounded-2xl bg-blue-950/80 border border-blue-500/40 shadow-xl shrink-0">
+            <span className="text-[10px] font-black uppercase tracking-wider text-blue-400">
               Độ Chính Xác
             </span>
             <div className="text-3xl sm:text-4xl font-black text-white mt-0.5">
@@ -71,8 +68,8 @@ export function ReadingResultView({
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
           <div className="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-1">
             <span className="text-slate-400">Tốc độ đọc (Reading Speed)</span>
-            <div className="text-base font-black text-cyan-300 flex items-center gap-1.5">
-              <Gauge className="size-4 text-cyan-400" />
+            <div className="text-base font-black text-blue-300 flex items-center gap-1.5">
+              <Gauge className="size-4 text-blue-400" />
               <span>{report.wordsPerMinute} WPM</span>
             </div>
           </div>
@@ -87,8 +84,8 @@ export function ReadingResultView({
 
           <div className="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-1">
             <span className="text-slate-400">Tổng số từ văn bản</span>
-            <div className="text-base font-black text-emerald-300 flex items-center gap-1.5">
-              <BookOpen className="size-4 text-emerald-400" />
+            <div className="text-base font-black text-sky-300 flex items-center gap-1.5">
+              <BookOpen className="size-4 text-sky-400" />
               <span>{passage.wordCount} từ</span>
             </div>
           </div>
@@ -103,7 +100,7 @@ export function ReadingResultView({
         </h3>
 
         <div className="space-y-6">
-          {passage.questions.map((q, idx) => {
+          {passage.questions.map((q) => {
             const ansReport = report.answers.find((a) => a.questionId === q.id);
             const isCorrect = !!ansReport?.isCorrect;
 
@@ -174,11 +171,11 @@ export function ReadingResultView({
 
                 {/* EVIDENCE SNIPPET */}
                 {q.evidenceSnippet && (
-                  <div className="p-3.5 rounded-xl bg-cyan-50/70 dark:bg-cyan-950/30 border border-cyan-200 dark:border-cyan-900/60 text-xs space-y-1">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-cyan-800 dark:text-cyan-300">
+                  <div className="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 text-xs space-y-1">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-blue-800 dark:text-blue-300">
                       📍 Dẫn chứng trong văn bản:
                     </span>
-                    <p className="italic text-cyan-950 dark:text-cyan-200 font-medium leading-relaxed">
+                    <p className="italic text-blue-950 dark:text-blue-200 font-medium leading-relaxed">
                       "{q.evidenceSnippet}"
                     </p>
                   </div>
@@ -211,7 +208,7 @@ export function ReadingResultView({
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-black shadow-lg shadow-cyan-600/25 transition-all cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#162244] hover:bg-[#1f3060] text-white text-xs font-black shadow-lg shadow-blue-950/25 transition-all cursor-pointer"
         >
           <RotateCcw className="size-4" />
           <span>Làm lại bài đọc này</span>

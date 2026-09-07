@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import React, { useState } from "react";
 
-import DuolingoAnimeCharacter from "./DuolingoAnimeCharacter";
+import AiTutor3DScene from "./AiTutor3DScene";
 
 interface AiTutorSelectorProps {
   personas: AiTutorPersona[];
@@ -62,18 +62,18 @@ export default function AiTutorSelector({
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900 text-xs font-black uppercase tracking-wider shadow-sm">
           <Sparkles className="size-3.5 text-amber-500" />
-          <span>Gia Sư Anime 1v1 Đồ Họa Chuyển Động Duolingo</span>
+          <span>Gia Sư AI 3D Realtime · Mô Hình 3 Chiều Chân Thực</span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
-          Chọn Bạn Đồng Hành Anime{" "}
+          Chọn Gia Sư AI 3D{" "}
           <span className="bg-linear-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-sky-300 dark:to-purple-300 bg-clip-text text-transparent">
             Nói Chuyện Trực Tiếp
           </span>
         </h1>
 
         <p className="text-xs sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-          Mỗi nhân vật là một animation anime sống động với nhịp thở, mắt chớp tự nhiên và khẩu hình môi chuyển động theo lời nói. Tương tác giọng nói 2 chiều siêu mượt mà!
+          Trải nghiệm hình ảnh 3D chân thực chuẩn người thật với nhịp thở tự nhiên, mắt chớp nhấp nháy, cử chỉ đầu và khẩu hình môi khớp hoàn toàn với giọng nói AI theo thời gian thực!
         </p>
       </div>
 
@@ -127,12 +127,12 @@ export default function AiTutorSelector({
                 </button>
               </div>
 
-              {/* CENTER: ANIMATED ANIME CHARACTER DISPLAY */}
-              <div className="py-1 flex justify-center">
-                <DuolingoAnimeCharacter
+              {/* CENTER: 3D REALISTIC HUMAN AVATAR */}
+              <div className="py-1 flex justify-center w-full">
+                <AiTutor3DScene
                   characterId={persona.animeId || "yuki-sarah"}
                   status={isPlayingVoice ? "speaking" : isSelected ? "listening" : "idle"}
-                  className="scale-85 origin-center"
+                  className="w-full h-52 max-w-[260px]"
                 />
               </div>
 

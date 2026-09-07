@@ -50,6 +50,14 @@ export interface PublicQuestion {
   options?: QuestionOption[];
   topics?: QuestionLookup[];
   contentJson?: Record<string, unknown> | null;
+  minWords?: number | null;
+  maxWords?: number | null;
+  timeLimitMin?: number | null;
+  sampleAnswer?: string | null;
+  sampleBand?: string | null;
+  sampleAnalysisVi?: string | null;
+  outlineIdeasJson?: string[] | null;
+  suggestedVocabJson?: Array<Record<string, unknown>> | null;
 }
 
 export interface PracticeFilter {

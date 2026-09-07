@@ -6,6 +6,15 @@ import {
   type CourseExamType,
   type CoursePriceType,
 } from "@/stores/useCourseStore";
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxTrigger,
+  ComboboxValue,
+  useComboboxAnchor,
+} from "@/components/ui/combobox";
 import { ArrowUpDown, BookOpen, Filter, Flame, Sparkles } from "lucide-react";
 import React from "react";
 
@@ -34,7 +43,19 @@ const PRICE_TYPES: { id: CoursePriceType; label: string }[] = [
   { id: "mentor", label: "Kèm 1-1 Mentor" },
 ];
 
+const SORT_OPTIONS = [
+  { id: "popular", label: "Phổ biến nhất" },
+  { id: "newest", label: "Mới cập nhật" },
+  { id: "rating", label: "Đánh giá cao nhất" },
+  { id: "price_asc", label: "Học phí: Thấp đến Cao" },
+  { id: "price_desc", label: "Học phí: Cao đến Thấp" },
+];
+
 export default function CourseFilterBar() {
+  const cefrAnchor = useComboboxAnchor();
+  const priceAnchor = useComboboxAnchor();
+  const sortAnchor = useComboboxAnchor();
+
   const {
     selectedExamType,
     setSelectedExamType,
@@ -79,37 +100,57 @@ export default function CourseFilterBar() {
               <Filter className="size-3.5 text-primary" />
               <span>Trình độ:</span>
             </span>
-            <select
+            <Combobox
               value={selectedCefrLevel}
-              onChange={(e) =>
-                setSelectedCefrLevel(e.target.value as CourseCefrLevel)
+              onValueChange={(val) =>
+                setSelectedCefrLevel((val || "all") as CourseCefrLevel)
               }
-              className="h-8 px-2.5 rounded-xl bg-muted border border-border text-xs font-bold text-foreground focus:outline-none focus:border-primary cursor-pointer"
             >
-              {CEFR_LEVELS.map((lvl) => (
-                <option key={lvl.id} value={lvl.id}>
-                  {lvl.label}
-                </option>
-              ))}
-            </select>
+              <div ref={cefrAnchor} className="w-36">
+                <ComboboxTrigger className="flex h-8 w-full items-center justify-between rounded-xl border border-border bg-muted px-2.5 text-xs font-bold text-foreground outline-none">
+                  <ComboboxValue>
+                    {CEFR_LEVELS.find((l) => l.id === selectedCefrLevel)?.label || "Mọi trình độ"}
+                  </ComboboxValue>
+                </ComboboxTrigger>
+              </div>
+              <ComboboxContent anchor={cefrAnchor} className="min-w-0 w-[--anchor-width] z-50">
+                <ComboboxList>
+                  {CEFR_LEVELS.map((lvl) => (
+                    <ComboboxItem key={lvl.id} value={lvl.id}>
+                      {lvl.label}
+                    </ComboboxItem>
+                  ))}
+                </ComboboxList>
+              </ComboboxContent>
+            </Combobox>
           </div>
 
           {/* Price Type Pill */}
           <div className="flex items-center gap-1.5 text-xs pl-2 border-l border-border">
             <span className="text-muted-foreground font-semibold">Loại:</span>
-            <select
+            <Combobox
               value={selectedPriceType}
-              onChange={(e) =>
-                setSelectedPriceType(e.target.value as CoursePriceType)
+              onValueChange={(val) =>
+                setSelectedPriceType((val || "all") as CoursePriceType)
               }
-              className="h-8 px-2.5 rounded-xl bg-muted border border-border text-xs font-bold text-foreground focus:outline-none focus:border-primary cursor-pointer"
             >
-              {PRICE_TYPES.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.label}
-                </option>
-              ))}
-            </select>
+              <div ref={priceAnchor} className="w-36">
+                <ComboboxTrigger className="flex h-8 w-full items-center justify-between rounded-xl border border-border bg-muted px-2.5 text-xs font-bold text-foreground outline-none">
+                  <ComboboxValue>
+                    {PRICE_TYPES.find((p) => p.id === selectedPriceType)?.label || "Tất cả"}
+                  </ComboboxValue>
+                </ComboboxTrigger>
+              </div>
+              <ComboboxContent anchor={priceAnchor} className="min-w-0 w-[--anchor-width] z-50">
+                <ComboboxList>
+                  {PRICE_TYPES.map((p) => (
+                    <ComboboxItem key={p.id} value={p.id}>
+                      {p.label}
+                    </ComboboxItem>
+                  ))}
+                </ComboboxList>
+              </ComboboxContent>
+            </Combobox>
           </div>
         </div>
 
@@ -117,17 +158,27 @@ export default function CourseFilterBar() {
         <div className="flex items-center gap-1.5 text-xs">
           <ArrowUpDown className="size-3.5 text-muted-foreground" />
           <span className="text-muted-foreground font-semibold">Sắp xếp:</span>
-          <select
+          <Combobox
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as any)}
-            className="h-8 px-2.5 rounded-xl bg-muted border border-border text-xs font-bold text-foreground focus:outline-none focus:border-primary cursor-pointer"
+            onValueChange={(val) => setSortBy((val || "popular") as any)}
           >
-            <option value="popular">Phổ biến nhất</option>
-            <option value="newest">Mới cập nhật</option>
-            <option value="rating">Đánh giá cao nhất</option>
-            <option value="price_asc">Học phí: Thấp đến Cao</option>
-            <option value="price_desc">Học phí: Cao đến Thấp</option>
-          </select>
+            <div ref={sortAnchor} className="w-44">
+              <ComboboxTrigger className="flex h-8 w-full items-center justify-between rounded-xl border border-border bg-muted px-2.5 text-xs font-bold text-foreground outline-none">
+                <ComboboxValue>
+                  {SORT_OPTIONS.find((s) => s.id === sortBy)?.label || "Phổ biến nhất"}
+                </ComboboxValue>
+              </ComboboxTrigger>
+            </div>
+            <ComboboxContent anchor={sortAnchor} className="min-w-0 w-[--anchor-width] z-50">
+              <ComboboxList>
+                {SORT_OPTIONS.map((s) => (
+                  <ComboboxItem key={s.id} value={s.id}>
+                    {s.label}
+                  </ComboboxItem>
+                ))}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
         </div>
       </div>
     </div>

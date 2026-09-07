@@ -11,7 +11,7 @@ export interface DictionaryEntry {
   collocations?: string[];
 }
 
-export type ReadingExamType = "ALL" | "IELTS" | "TOEIC" | "VSTEP" | "APTIS" | "ACADEMIC" | "NEWS";
+export type ReadingExamType = "ALL" | string;
 
 export type ReadingLevel = "A2" | "B1" | "B2" | "C1" | "C2";
 

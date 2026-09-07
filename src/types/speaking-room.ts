@@ -15,12 +15,13 @@ export interface SpeakingParticipant {
   id: string;
   name: string;
   username: string;
-  avatarUrl: string;
+  avatarUrl?: string;
   level: string;
   gender?: "male" | "female" | "other";
   dob?: string;
   isHost: boolean;
   isMuted: boolean;
+  isCameraOn?: boolean;
   isSpeaking: boolean;
   hasHandRaised: boolean;
   joinedAt: string;
@@ -39,6 +40,8 @@ export interface SpeakingRoom {
   tags: string[];
   icebreakers?: string[];
   hostId: string;
+  hostUserId?: string;
+  roomCode?: string;
 }
 
 export interface SpeakingChatMessage {
@@ -53,10 +56,12 @@ export interface SpeakingChatMessage {
 }
 
 export interface UserSpeakingProfile {
+  id?: string;
+  userId?: string;
   username: string;
   fullName: string;
   gender: "male" | "female" | "other";
-  dob: string;
+  dob?: string;
   level: string;
-  avatarUrl: string;
+  avatarUrl?: string;
 }

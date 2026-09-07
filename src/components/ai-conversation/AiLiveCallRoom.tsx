@@ -28,7 +28,6 @@ import {
   VolumeX,
   Zap,
 } from "lucide-react";
-import DuolingoAnimeCharacter from "./DuolingoAnimeCharacter";
 import AiTutor3DScene from "./AiTutor3DScene";
 import React, { useEffect, useRef, useState } from "react";
 
@@ -59,7 +58,6 @@ export default function AiLiveCallRoom({
   const [showViTranslation, setShowViTranslation] = useState(true);
   const [callDurationSeconds, setCallDurationSeconds] = useState(0);
   const [viewMode, setViewMode] = useState<ViewMode>("split");
-  const [avatarMode, setAvatarMode] = useState<"3D" | "2D">("3D");
 
   const recognitionRef = useRef<any>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -336,33 +334,21 @@ export default function AiLiveCallRoom({
             </div>
 
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setAvatarMode((m) => (m === "3D" ? "2D" : "3D"))}
-                className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-white flex items-center gap-1.5 transition-all cursor-pointer backdrop-blur-md"
-                title="Chuyển đổi phong cách nhân vật"
-              >
+              <div className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[11px] font-bold text-amber-300 flex items-center gap-1.5 backdrop-blur-md">
                 <Sparkles className="size-3 text-amber-400" />
-                <span>{avatarMode === "3D" ? "3D Realtime" : "2D Anime"}</span>
-              </button>
+                <span>3D Realtime Studio</span>
+              </div>
               <span className="text-xs text-slate-400 font-mono hidden sm:inline">HD 1080p · AI Live</span>
             </div>
           </div>
 
-          {/* CENTER: 3D REALISTIC THREE.JS AVATAR OR 2D ANIME */}
+          {/* CENTER: 3D REALISTIC COHESIVE HUMAN AVATAR */}
           <div className="relative z-10 flex flex-col items-center justify-center py-1 sm:py-2 text-center space-y-2 flex-1">
-            {avatarMode === "3D" ? (
-              <AiTutor3DScene
-                characterId={persona.animeId || "yuki-sarah"}
-                status={status}
-                className="w-full max-w-sm h-72 sm:h-92"
-              />
-            ) : (
-              <DuolingoAnimeCharacter
-                characterId={persona.animeId || "yuki-sarah"}
-                status={status}
-              />
-            )}
+            <AiTutor3DScene
+              characterId={persona.animeId || "yuki-sarah"}
+              status={status}
+              className="w-full max-w-sm h-72 sm:h-92"
+            />
 
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-white">

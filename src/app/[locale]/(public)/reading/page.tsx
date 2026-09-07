@@ -7,7 +7,7 @@ import {
   ReadingSpeedReader,
   ReadingStudio,
 } from "@/components/reading";
-import { useTopicsQuery } from "@/hooks/queries/useQuestionQueries";
+import { useLookupsQuery } from "@/hooks/queries/useQuestionQueries";
 import { mapGroupToReadingPassage } from "@/lib/skill-mappers";
 import { questionService } from "@/services/question.service";
 import { useAuthStore } from "@/stores/useAuthStore";
@@ -20,7 +20,10 @@ import { useEffect, useMemo, useState } from "react";
 export default function ReadingPage() {
   const { isAuthenticated } = useAuthStore();
   const { addToast } = useToastStore();
-  const { data: topics = [], isLoading: topicsLoading } = useTopicsQuery();
+  const { data: lookups, isLoading: lookupsLoading } = useLookupsQuery();
+  const examTypes = lookups?.examTypes || [];
+  const topics = lookups?.topics || [];
+
   const [selectedExam, setSelectedExam] = useState<ReadingExamType>("ALL");
   const [selectedLevel, setSelectedLevel] = useState("ALL");
   const [selectedTopicId, setSelectedTopicId] = useState("ALL");
@@ -57,7 +60,14 @@ export default function ReadingPage() {
   const passages = useMemo(() => {
     return groups
       .map(mapGroupToReadingPassage)
-      .filter((p) => selectedExam === "ALL" || p.examType === selectedExam);
+      .filter((p) => {
+        if (selectedExam === "ALL") return true;
+        const normSelected = selectedExam.toUpperCase();
+        return (
+          p.examType.toUpperCase() === normSelected ||
+          p.category.toUpperCase().includes(normSelected)
+        );
+      });
   }, [groups, selectedExam]);
 
   const handleSelectPassage = async (passage: ReadingPassage) => {
@@ -75,7 +85,7 @@ export default function ReadingPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6">
       {selectedPassage && scoreReport ? (
         <ReadingResultView
           passage={selectedPassage}
@@ -96,13 +106,13 @@ export default function ReadingPage() {
           onSubmitResult={(report) => setScoreReport(report)}
         />
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-6">
           <ReadingLobbyHeader
             selectedExam={selectedExam}
             selectedLevel={selectedLevel}
             selectedTopicId={selectedTopicId}
             topics={topics}
-            topicsLoading={topicsLoading}
+            topicsLoading={lookupsLoading}
             activeMode={activeMode}
             searchQuery={searchQuery}
             onSelectExam={setSelectedExam}
@@ -111,10 +121,11 @@ export default function ReadingPage() {
             onChangeMode={setActiveMode}
             onSearchChange={setSearchQuery}
             passagesCount={passages.length}
+            examTypes={examTypes}
           />
           {loading ? (
             <div className="flex justify-center py-16">
-              <Loader2 className="size-8 animate-spin text-cyan-600" />
+              <Loader2 className="size-8 animate-spin text-blue-600" />
             </div>
           ) : activeMode === "catalog" ? (
             <ReadingCatalog passages={passages} onSelectPassage={handleSelectPassage} />

@@ -9,7 +9,7 @@ import {
   WritingStudio,
   WritingTopicCatalog,
 } from "@/components/writing";
-import { useTopicsQuery } from "@/hooks/queries/useQuestionQueries";
+import { useLookupsQuery } from "@/hooks/queries/useQuestionQueries";
 import { mapQuestionToParaphrase, mapQuestionToWritingTopic } from "@/lib/skill-mappers";
 import { questionService } from "@/services/question.service";
 import type { ParaphraseExercise, WritingExamType, WritingScoreResult, WritingTopic } from "@/types/writing";
@@ -17,7 +17,10 @@ import { Loader2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 export default function WritingPage() {
-  const { data: topics = [], isLoading: topicsLoading } = useTopicsQuery();
+  const { data: lookups, isLoading: lookupsLoading } = useLookupsQuery();
+  const examTypes = lookups?.examTypes || [];
+  const topics = lookups?.topics || [];
+
   const [selectedExam, setSelectedExam] = useState<WritingExamType>("ALL");
   const [selectedTopicId, setSelectedTopicId] = useState("ALL");
   const [activeMode, setActiveMode] = useState<"catalog" | "custom" | "paraphrase">("catalog");
@@ -56,11 +59,15 @@ export default function WritingPage() {
 
   const filteredTopics = useMemo(() => {
     if (selectedExam === "ALL") return prompts;
-    return prompts.filter((t) => t.examType === selectedExam);
+    const target = selectedExam.toUpperCase();
+    return prompts.filter((t) => {
+      const code = (t.examType || "").toUpperCase();
+      return code === target || code.includes(target) || target.includes(code);
+    });
   }, [prompts, selectedExam]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 space-y-6">
       {selectedTopic && evaluationResult ? (
         <WritingFeedbackReport
           topic={selectedTopic}
@@ -81,28 +88,31 @@ export default function WritingPage() {
           onSubmitResult={(res) => setEvaluationResult(res)}
         />
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-4">
           <WritingLobbyHeader
             selectedExam={selectedExam}
             activeMode={activeMode}
             onSelectExam={setSelectedExam}
             onChangeMode={setActiveMode}
             topicsCount={filteredTopics.length}
+            examTypes={examTypes}
           />
-          {activeMode !== "custom" ? (
+
+          {activeMode !== "custom" && topics.length > 0 && (
             <TopicFilterBar
               topics={topics}
               selectedId={selectedTopicId}
               onSelect={setSelectedTopicId}
-              accent="emerald"
-              loading={topicsLoading}
+              accent="primary"
+              loading={lookupsLoading}
               title="Chọn chủ đề viết"
-              hint="Đề luận được gắn chủ đề. Chọn chủ đề để luyện đúng ngữ cảnh (du lịch, công việc, môi trường…)."
+              hint="Đề luận được gắn chủ đề. Chọn chủ đề để lọc các đề bài liên quan (công việc, giáo dục, công nghệ...)."
             />
-          ) : null}
+          )}
+
           {loading ? (
             <div className="flex justify-center py-16">
-              <Loader2 className="size-8 animate-spin text-emerald-600" />
+              <Loader2 className="size-8 animate-spin text-blue-600" />
             </div>
           ) : (
             <>

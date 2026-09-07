@@ -1,4 +1,4 @@
-export type WritingExamType = "ALL" | "IELTS" | "TOEIC" | "VSTEP" | "APTIS" | "GENERAL";
+export type WritingExamType = "ALL" | "IELTS" | "TOEIC" | "VSTEP" | "APTIS" | "GENERAL" | string;
 
 export type WritingCategory =
   | "ALL"
@@ -49,21 +49,21 @@ export interface WritingVocabUpgrade {
 }
 
 export interface WritingScoreResult {
-  overallBand: number; // e.g. 7.0 or score out of 100
+  overallBand?: number;
   scoreLabel: string;
   wordCount: number;
   targetWords: number;
   timeSpentSec: number;
-  criteria: {
-    taskResponse: { score: number; maxScore: number; feedback: string };
-    coherenceCohesion: { score: number; maxScore: number; feedback: string };
-    lexicalResource: { score: number; maxScore: number; feedback: string };
-    grammaticalAccuracy: { score: number; maxScore: number; feedback: string };
+  criteria?: {
+    taskResponse?: { score: number; maxScore: number; feedback: string };
+    coherenceCohesion?: { score: number; maxScore: number; feedback: string };
+    lexicalResource?: { score: number; maxScore: number; feedback: string };
+    grammaticalAccuracy?: { score: number; maxScore: number; feedback: string };
   };
-  errors: WritingGrammarError[];
-  vocabUpgrades: WritingVocabUpgrade[];
-  generalFeedbackVi: string;
-  improvedVersion: string;
+  errors?: WritingGrammarError[];
+  vocabUpgrades?: WritingVocabUpgrade[];
+  generalFeedbackVi?: string;
+  improvedVersion?: string;
 }
 
 export interface ParaphraseExercise {

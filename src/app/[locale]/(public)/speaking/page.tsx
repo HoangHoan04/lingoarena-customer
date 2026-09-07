@@ -6,6 +6,7 @@ import {
   SpeakingLiveRoom,
   SpeakingLobbyHeader,
   SpeakingUsernameModal,
+  SpeakingWaitingModal,
 } from "@/components/speaking";
 import { useTopicsQuery } from "@/hooks/queries/useQuestionQueries";
 import { mapConversationToSpeakingRoom } from "@/lib/skill-mappers";
@@ -25,7 +26,7 @@ function cefrFromLevel(level?: SpeakingLevel) {
 
 export default function SpeakingPage() {
   const { addToast } = useToastStore();
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, user } = useAuthStore();
   const { data: topics = [], isLoading: topicsLoading } = useTopicsQuery();
   const [selectedLevel, setSelectedLevel] = useState<SpeakingLevel>("ALL");
   const [selectedTopic, setSelectedTopic] = useState<string>("ALL");
@@ -35,6 +36,7 @@ export default function SpeakingPage() {
   const [activeRoom, setActiveRoom] = useState<SpeakingRoom | null>(null);
   const [userProfile, setUserProfile] = useState<UserSpeakingProfile | null>(null);
   const [isUsernameModalOpen, setIsUsernameModalOpen] = useState(false);
+  const [waitingRoomTarget, setWaitingRoomTarget] = useState<SpeakingRoom | null>(null);
   const [pendingAction, setPendingAction] = useState<
     | { type: "join"; room: SpeakingRoom }
     | { type: "create"; roomData: Partial<SpeakingRoom> }
@@ -52,7 +54,7 @@ export default function SpeakingPage() {
       const res = await conversationService.paginationSpeakingRooms(0, 40, {
         topic: selectedTopicName,
       });
-      setRooms((res.data || []).map(mapConversationToSpeakingRoom));
+      setRooms((res.data || []).map((item) => mapConversationToSpeakingRoom(item, user?.id)));
     } catch {
       setRooms([]);
     } finally {
@@ -63,12 +65,56 @@ export default function SpeakingPage() {
   useEffect(() => {
     try {
       const saved = localStorage.getItem("lingoarena_speaking_profile");
-      if (saved) setUserProfile(JSON.parse(saved));
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (user && user.id && !parsed.userId) {
+          parsed.userId = user.id;
+          parsed.id = user.id;
+        }
+        setUserProfile(parsed);
+      } else if (user && user.id) {
+        const handle = (user.name || user.email?.split("@")[0] || "user")
+          .toLowerCase()
+          .replace(/[^a-z0-9_]/g, "");
+        const autoProfile: UserSpeakingProfile = {
+          userId: user.id,
+          id: user.id,
+          username: handle.length >= 3 ? handle : `user_${handle}`,
+          fullName: user.fullName || user.name || "Học viên",
+          gender: "other",
+          dob: "2000-01-01",
+          level: "B1",
+          avatarUrl: user.avatarUrl || undefined,
+        };
+        setUserProfile(autoProfile);
+        localStorage.setItem("lingoarena_speaking_profile", JSON.stringify(autoProfile));
+      }
     } catch {
       // ignore
     }
     loadRooms();
-  }, [selectedTopicName]);
+  }, [selectedTopicName, user]);
+
+  // Check URL params for direct room link (e.g. ?room=uuid or ?join=code)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const targetRoomId = params.get("room") || params.get("join");
+    if (!targetRoomId || activeRoom) return;
+
+    conversationService
+      .getConversation(targetRoomId)
+      .then((conv) => {
+        if (conv) {
+          const mapped = mapConversationToSpeakingRoom(conv, user?.id);
+          addToast(`Đã tìm thấy phòng: ${mapped.name}`, "info");
+          handleJoinRoom(mapped);
+        }
+      })
+      .catch(() => {
+        // ignore if not found
+      });
+  }, [user?.id]);
 
   const ensureAuth = () => {
     if (!isAuthenticated) {
@@ -82,7 +128,7 @@ export default function SpeakingPage() {
     if (!ensureAuth()) return;
     try {
       const joined = await conversationService.joinSpeakingRoom(room.id, room.password);
-      setActiveRoom(mapConversationToSpeakingRoom(joined));
+      setActiveRoom(mapConversationToSpeakingRoom(joined, user?.id));
       addToast(`Đã tham gia phòng "${joined.title || room.name}"`, "success");
     } catch (err: any) {
       addToast(err?.message || "Không tham gia được phòng.", "error");
@@ -95,7 +141,26 @@ export default function SpeakingPage() {
       setIsUsernameModalOpen(true);
       return;
     }
-    joinRoom(room);
+
+    // Check if the current user is the Host of this room
+    const isHost =
+      (user?.id && (room.hostId === user.id || room.hostUserId === user.id)) ||
+      (userProfile.userId && (room.hostId === userProfile.userId || room.hostUserId === userProfile.userId)) ||
+      room.hostId === userProfile.username ||
+      room.hostId === `user-${userProfile.username}` ||
+      room.participants?.some(
+        (p) =>
+          p.isHost &&
+          (p.id === user?.id || p.id === userProfile.userId || p.username === userProfile.username),
+      );
+
+    if (isHost) {
+      // Host enters immediately
+      joinRoom(room);
+    } else {
+      // Non-host: opens Knocking / Waiting Room modal for host approval
+      setWaitingRoomTarget(room);
+    }
   };
 
   const createRoom = async (newRoomData: Partial<SpeakingRoom>) => {
@@ -109,10 +174,14 @@ export default function SpeakingPage() {
         isPrivate: !!newRoomData.isPrivate,
         password: newRoomData.password,
       });
-      const mapped = mapConversationToSpeakingRoom(created);
+      const mapped = mapConversationToSpeakingRoom(created, user?.id);
+      if (user?.id) {
+        mapped.hostId = user.id;
+        mapped.hostUserId = user.id;
+      }
       setRooms((prev) => [mapped, ...prev]);
       setActiveRoom(mapped);
-      addToast("Tạo phòng luyện nói thành công!", "success");
+      addToast("Tạo phòng luyện nói thành công! Bạn là Chủ phòng (Host).", "success");
     } catch (err: any) {
       addToast(err?.message || "Không tạo được phòng.", "error");
     }
@@ -142,7 +211,7 @@ export default function SpeakingPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+    <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 py-5 space-y-5">
       {activeRoom && userProfile ? (
         <SpeakingLiveRoom
           room={activeRoom}
@@ -154,7 +223,7 @@ export default function SpeakingPage() {
           }}
         />
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-5">
           <SpeakingLobbyHeader
             selectedLevel={selectedLevel}
             selectedTopic={selectedTopic}
@@ -168,7 +237,7 @@ export default function SpeakingPage() {
           />
           {loading ? (
             <div className="flex justify-center py-16">
-              <Loader2 className="size-8 animate-spin text-purple-600" />
+              <Loader2 className="size-8 animate-spin text-blue-700 dark:text-blue-400" />
             </div>
           ) : activeTab === "rooms" ? (
             <SpeakingActiveRoomsList
@@ -191,6 +260,24 @@ export default function SpeakingPage() {
           setPendingAction(null);
         }}
       />
+      {waitingRoomTarget && userProfile && (
+        <SpeakingWaitingModal
+          isOpen={Boolean(waitingRoomTarget)}
+          room={waitingRoomTarget}
+          currentUserProfile={userProfile}
+          onApproved={() => {
+            const target = waitingRoomTarget;
+            setWaitingRoomTarget(null);
+            joinRoom(target);
+          }}
+          onRejected={() => {
+            setWaitingRoomTarget(null);
+          }}
+          onCancel={() => {
+            setWaitingRoomTarget(null);
+          }}
+        />
+      )}
     </div>
   );
 }

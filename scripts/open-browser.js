@@ -7,7 +7,11 @@ const maxAttempts = 30;
 function checkPort(port) {
   return new Promise((resolve) => {
     const req = http.get(`http://localhost:${port}`, (res) => {
-      resolve(port);
+      if (res.statusCode && res.statusCode >= 200 && res.statusCode < 400) {
+        resolve(port);
+      } else {
+        resolve(null);
+      }
     });
     req.on("error", () => resolve(null));
     req.setTimeout(1000, () => {

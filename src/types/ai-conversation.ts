@@ -18,7 +18,7 @@ export interface AiTutorPersona {
   speechRate: number; // e.g. 0.95
   speechPitch: number; // e.g. 1.0
   voiceLang: string; // e.g. "en-US", "en-GB", "en-AU"
-  animeId?: "yuki-sarah" | "kaito-david" | "duo-mascot" | "hana-emma" | "ren-james";
+  animeId?: "yuki-sarah" | "kaito-david" | "hana-emma" | "ren-james";
   welcomeMessage: string;
   welcomeMessageVi: string;
   samplePromptSuggestions: {

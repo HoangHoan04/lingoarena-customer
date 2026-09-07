@@ -29,46 +29,36 @@ export function WritingCustomPromptCard({
 
     const customTopic: WritingTopic = {
       id: `custom-${Date.now()}`,
-      title: title.trim() || prompt.trim().slice(0, 60),
+      title: title.trim() || (prompt.trim().length > 60 ? `${prompt.trim().slice(0, 60)}...` : prompt.trim()),
       examType: "GENERAL",
-      category: "Bài viết tự do",
+      category: "Đề tự nhập",
       level: "B2",
       prompt: prompt.trim(),
-      minWords,
-      timeLimitMin,
-      tags: ["Tự do", "Tự nhập đề"],
-      outlineIdeas: [
-        "Mở bài: Nêu bối cảnh và quan điểm chính của bạn.",
-        "Thân bài 1: Phát triển luận điểm thứ nhất kèm ví dụ thực tế.",
-        "Thân bài 2: Phát triển luận điểm thứ hai hoặc phân tích khía cạnh đối lập.",
-        "Kết bài: Tóm lược lại các luận điểm và kết luận.",
-      ],
-      suggestedVocab: [
-        { word: "in addition", meaning: "ngoài ra, thêm vào đó", level: "B2" },
-        { word: "furthermore", meaning: "hơn thế nữa", level: "B2" },
-        { word: "consequently", meaning: "kết quả là, do đó", level: "B2" },
-        { word: "significant impact", meaning: "tác động đáng kể", level: "C1" },
-      ],
-      sampleBand: "Tham khảo",
-      sampleAnswer: "Bạn đang viết đề bài tự do. Sau khi nộp bài, AI sẽ chấm điểm và cung cấp bản sửa lỗi chi tiết cho bạn.",
-      sampleAnalysisVi: "Bài viết tự do được chấm điểm theo các tiêu chí ngữ pháp, từ vựng và tính liên kết.",
+      minWords: Number(minWords) || 150,
+      timeLimitMin: Number(timeLimitMin) || 40,
+      tags: ["Tự nhập đề"],
+      outlineIdeas: [],
+      suggestedVocab: [],
+      sampleBand: "",
+      sampleAnswer: "",
+      sampleAnalysisVi: "",
     };
 
     onStartCustomTopic(customTopic);
   };
 
   return (
-    <div className="max-w-3xl mx-auto rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-md space-y-6">
-      <div className="space-y-1.5 border-b border-slate-100 dark:border-slate-800 pb-4">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300 text-xs font-black uppercase">
-          <Sparkles className="size-3.5" />
-          <span>Tự Nhập Đề Bài / Bài Tập Trên Lớp</span>
+    <div className="max-w-3xl mx-auto rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-xs space-y-6">
+      <div className="space-y-2 border-b border-slate-100 dark:border-slate-800 pb-5">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-300 text-xs font-black uppercase tracking-wider">
+          <Sparkles className="size-3.5 text-blue-600" />
+          <span>Luyện Viết Tự Do</span>
         </div>
         <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
           Luyện Viết Với Đề Bài Của Riêng Bạn
         </h3>
         <p className="text-xs sm:text-sm text-slate-500">
-          Dán bất kỳ đề bài luận tiếng Anh, bài tập ở trường, thư tín hoặc email công việc vào đây. Hệ thống AI sẽ chấm điểm và sửa lỗi ngữ pháp chi tiết cho bạn.
+          Dán đề bài từ lớp học, tài liệu luyện thi hoặc công việc của bạn. Trình soạn thảo sẽ theo dõi số từ và thời gian hoàn thành theo đúng yêu cầu bạn đặt ra.
         </p>
       </div>
 
@@ -82,15 +72,17 @@ export function WritingCustomPromptCard({
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Ví dụ: Essay on Climate Change / Cover Letter for Software Engineer"
-            className="w-full h-12 px-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none"
+            placeholder="Ví dụ: Essay on Technology / Business Email / Cover Letter"
+            className="w-full h-12 px-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-blue-600 focus:bg-white dark:focus:bg-slate-900 focus:outline-none"
           />
         </div>
 
         {/* NỘI DUNG ĐỀ BÀI (*) */}
         <div className="space-y-2">
           <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center justify-between">
-            <span>Nội dung đề bài / Yêu cầu viết <strong className="text-rose-500">*</strong></span>
+            <span>
+              Nội dung đề bài / Yêu cầu viết <strong className="text-rose-500">*</strong>
+            </span>
             <span className="text-[11px] text-slate-400 font-normal">Dán đề bài tại đây</span>
           </label>
           <textarea
@@ -98,47 +90,43 @@ export function WritingCustomPromptCard({
             rows={4}
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
-            placeholder="Ví dụ: Some people believe that university education should be free for all students. To what extent do you agree or disagree?"
-            className="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none resize-none"
+            placeholder="Nhập hoặc dán toàn bộ câu hỏi/chủ đề bài viết tiếng Anh vào đây..."
+            className="w-full p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-blue-600 focus:bg-white dark:focus:bg-slate-900 focus:outline-none leading-relaxed"
           />
         </div>
 
-        {/* THÔNG SỐ: SỐ TỪ & THỜI GIAN */}
+        {/* CẤU HÌNH DUNG LƯỢNG & THỜI GIAN */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-2">
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-              <Target className="size-3.5 text-emerald-500" />
-              <span>Số từ tối thiểu (Target Words)</span>
+              <Target className="size-3.5 text-blue-600" />
+              <span>Số từ tối thiểu</span>
             </label>
-            <select
+            <input
+              type="number"
+              min={30}
+              max={2000}
+              step={10}
               value={minWords}
               onChange={(e) => setMinWords(Number(e.target.value))}
-              className="w-full h-12 px-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-bold focus:border-emerald-600 focus:outline-none"
-            >
-              <option value={80}>80 từ (Đoạn văn ngắn / Email ngắn)</option>
-              <option value={150}>150 từ (IELTS Task 1 / VSTEP Task 1)</option>
-              <option value={250}>250 từ (IELTS Task 2 / VSTEP Task 2)</option>
-              <option value={300}>300 từ (TOEIC Opinion Essay / Luận dài)</option>
-              <option value={400}>400 từ (Bài luận học thuật nâng cao)</option>
-            </select>
+              className="w-full h-12 px-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono font-bold text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
+            />
           </div>
 
           <div className="space-y-2">
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
               <Clock className="size-3.5 text-amber-500" />
-              <span>Thời gian làm bài khuyến nghị</span>
+              <span>Thời gian giới hạn (phút)</span>
             </label>
-            <select
+            <input
+              type="number"
+              min={5}
+              max={180}
+              step={5}
               value={timeLimitMin}
               onChange={(e) => setTimeLimitMin(Number(e.target.value))}
-              className="w-full h-12 px-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-bold focus:border-emerald-600 focus:outline-none"
-            >
-              <option value={15}>15 phút</option>
-              <option value={20}>20 phút</option>
-              <option value={30}>30 phút</option>
-              <option value={40}>40 phút (Chuẩn IELTS Task 2)</option>
-              <option value={60}>60 phút</option>
-            </select>
+              className="w-full h-12 px-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono font-bold text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
+            />
           </div>
         </div>
 
@@ -146,10 +134,10 @@ export function WritingCustomPromptCard({
         <div className="pt-3">
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm sm:text-base shadow-xl shadow-emerald-600/25 transition-all hover:scale-101 cursor-pointer active:scale-98"
+            className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-[#162244] hover:bg-[#223668] text-white font-black text-sm shadow-md shadow-blue-900/10 transition-all cursor-pointer"
           >
-            <PenTool className="size-5" />
-            <span>Bắt đầu viết bài ngay</span>
+            <PenTool className="size-4 text-blue-300" />
+            <span>Mở trình soạn thảo & bắt đầu viết</span>
           </button>
         </div>
       </form>

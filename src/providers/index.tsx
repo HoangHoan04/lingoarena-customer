@@ -64,8 +64,7 @@ function AuthInitializer({ children }: { children: React.ReactNode }) {
     }
 
     const existingToken = localStorage.getItem("token");
-    const existingUser = useAuthStore.getState().user;
-    if (existingToken && (!existingUser?.id || !existingUser?.name)) {
+    if (existingToken) {
       applySession(existingToken, localStorage.getItem("refreshToken")).catch(() => {
         useAuthStore.getState().clearAuth();
       });

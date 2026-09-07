@@ -9,6 +9,15 @@ import { useAuthStore } from "@/stores/useAuthStore";
 import { useToastStore } from "@/stores/useToastStore";
 import type { LearningPath, UserErrorItem } from "@/types/learning";
 import type { QuestionLookup } from "@/types/question";
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxTrigger,
+  ComboboxValue,
+  useComboboxAnchor,
+} from "@/components/ui/combobox";
 import { BookOpen, CheckCircle2, ClipboardList, Target, Trophy } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useEffect, useState } from "react";
@@ -18,6 +27,7 @@ export default function LearningPathPage() {
   const router = useRouter();
   const { isAuthenticated } = useAuthStore();
   const { addToast } = useToastStore();
+  const examTypeAnchor = useComboboxAnchor();
   const [examTypes, setExamTypes] = useState<QuestionLookup[]>([]);
   const [path, setPath] = useState<LearningPath | null>(null);
   const [errors, setErrors] = useState<UserErrorItem[]>([]);
@@ -118,17 +128,30 @@ export default function LearningPathPage() {
         </div>
 
         <div className="mt-6 grid gap-3 md:grid-cols-4">
-          <select
+          <Combobox
             value={form.examTypeId}
-            onChange={(e) => setForm((prev) => ({ ...prev, examTypeId: e.target.value }))}
-            className="rounded-2xl border border-border bg-background px-4 py-3 text-sm"
+            onValueChange={(val) => setForm((prev) => ({ ...prev, examTypeId: String(val || "") }))}
           >
-            {examTypes.map((item) => (
-              <option key={item.id} value={item.id}>
-                {pickLocaleText(locale, item.name || item.label, item.nameEn)}
-              </option>
-            ))}
-          </select>
+            <div ref={examTypeAnchor} className="w-full">
+              <ComboboxTrigger className="flex h-11 w-full items-center justify-between rounded-2xl border border-border bg-background px-4 text-sm outline-none">
+                <ComboboxValue>
+                  {(() => {
+                    const sel = examTypes.find((item) => item.id === form.examTypeId);
+                    return sel ? pickLocaleText(locale, sel.name || sel.label, sel.nameEn) : "Chọn chứng chỉ thi";
+                  })()}
+                </ComboboxValue>
+              </ComboboxTrigger>
+            </div>
+            <ComboboxContent anchor={examTypeAnchor} className="min-w-0 w-[--anchor-width] z-50">
+              <ComboboxList>
+                {examTypes.map((item) => (
+                  <ComboboxItem key={item.id} value={item.id}>
+                    {pickLocaleText(locale, item.name || item.label, item.nameEn)}
+                  </ComboboxItem>
+                ))}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
           <input
             value={form.targetScore}
             onChange={(e) => setForm((prev) => ({ ...prev, targetScore: e.target.value }))}

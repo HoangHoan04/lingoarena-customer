@@ -10,7 +10,11 @@ export default function QueryProvider({ children }: { children: React.ReactNode 
         defaultOptions: {
           queries: {
             refetchOnWindowFocus: false,
-            retry: 1,
+            retry: (failureCount, error: any) => {
+              const status = error?.response?.status || error?.status;
+              if (status === 401) return false;
+              return failureCount < 1;
+            },
           },
         },
       })

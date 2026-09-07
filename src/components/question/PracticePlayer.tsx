@@ -21,6 +21,15 @@ import {
 } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxTrigger,
+  ComboboxValue,
+  useComboboxAnchor,
+} from "@/components/ui/combobox";
 import { QuestionAudioPlayer } from "./QuestionAudioPlayer";
 
 type MatchingItem = { key: string; content: string };
@@ -37,6 +46,47 @@ function toMatchingItems(raw: unknown): MatchingItem[] {
       };
     })
     .filter((item) => item.content);
+}
+
+function MatchingPairCombobox({
+  value,
+  disabled,
+  onChange,
+  rightOptions,
+}: {
+  value: string;
+  disabled?: boolean;
+  onChange: (val: string) => void;
+  rightOptions: MatchingItem[];
+}) {
+  const anchorRef = useComboboxAnchor();
+  const selected = rightOptions.find((r) => r.key === value);
+
+  return (
+    <Combobox
+      value={value}
+      onValueChange={(val) => onChange(String(val || ""))}
+      disabled={disabled}
+    >
+      <div ref={anchorRef} className="w-full">
+        <ComboboxTrigger className="flex h-11 w-full items-center justify-between rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm font-semibold outline-none focus:border-primary">
+          <ComboboxValue>
+            {selected ? `${selected.key}. ${selected.content}` : "Chọn đáp án ghép"}
+          </ComboboxValue>
+        </ComboboxTrigger>
+      </div>
+      <ComboboxContent anchor={anchorRef} className="min-w-0 w-[--anchor-width] z-50">
+        <ComboboxList>
+          <ComboboxItem value="">Chọn đáp án ghép</ComboboxItem>
+          {rightOptions.map((right) => (
+            <ComboboxItem key={right.key} value={right.key}>
+              {right.key}. {right.content}
+            </ComboboxItem>
+          ))}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  );
 }
 
 function matchingSides(question: PublicQuestion): { left: MatchingItem[]; right: MatchingItem[] } {
@@ -344,21 +394,14 @@ export default function PracticePlayer({
                       {left.content}
                     </div>
                     <span className="hidden sm:block text-slate-400 text-xs font-bold">→</span>
-                    <select
+                    <MatchingPairCombobox
                       disabled={disabled || Boolean(grade)}
                       value={pairs[left.key] || ""}
-                      onChange={(event) =>
-                        setPairs((prev) => ({ ...prev, [left.key]: event.target.value }))
+                      onChange={(val) =>
+                        setPairs((prev) => ({ ...prev, [left.key]: val }))
                       }
-                      className="h-11 w-full rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm font-semibold focus:border-primary focus:outline-none"
-                    >
-                      <option value="">Chọn đáp án ghép</option>
-                      {matching.right.map((right) => (
-                        <option key={right.key} value={right.key}>
-                          {right.key}. {right.content}
-                        </option>
-                      ))}
-                    </select>
+                      rightOptions={matching.right}
+                    />
                   </div>
                 ))
               )}

@@ -6,11 +6,8 @@ import { useTranslateStore } from "@/stores/useTranslateStore";
 import {
   Bookmark,
   BookmarkCheck,
-  Check,
   ExternalLink,
   Globe,
-  Lightbulb,
-  Sparkles,
   Volume2,
   X,
 } from "lucide-react";
@@ -82,7 +79,7 @@ export function ReadingWordLookupModal({
         {/* TOP HEADER */}
         <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-cyan-100 text-cyan-700 dark:bg-cyan-950 dark:text-cyan-300">
+            <span className="p-2 rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
               <Globe className="size-4" />
             </span>
             <span className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200">
@@ -106,16 +103,20 @@ export function ReadingWordLookupModal({
               <h3 className="text-2xl font-black text-slate-900 dark:text-white capitalize">
                 {entry.word}
               </h3>
-              <span className="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300 text-[10px] font-black uppercase">
-                {entry.level}
-              </span>
-              <span className="px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-[10px] font-bold italic">
-                {entry.partOfSpeech}
-              </span>
+              {entry.level && (
+                <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 text-[10px] font-black uppercase">
+                  {entry.level}
+                </span>
+              )}
+              {entry.partOfSpeech && (
+                <span className="px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-[10px] font-bold italic">
+                  {entry.partOfSpeech}
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-3 text-xs font-mono font-bold text-slate-500">
-              <span>US: {entry.phonetic}</span>
+              {entry.phonetic && <span>US: {entry.phonetic}</span>}
               {entry.ukPhonetic && <span>· UK: {entry.ukPhonetic}</span>}
             </div>
           </div>
@@ -126,8 +127,8 @@ export function ReadingWordLookupModal({
             onClick={() => handleSpeak(entry.word)}
             className={`p-3 rounded-2xl transition-all cursor-pointer shadow-md ${
               isPlayingAudio
-                ? "bg-cyan-600 text-white animate-pulse"
-                : "bg-cyan-600 hover:bg-cyan-700 text-white"
+                ? "bg-[#162244] text-white animate-pulse"
+                : "bg-[#162244] hover:bg-[#1f3060] text-white"
             }`}
             title="Phát âm từ này (Audio)"
           >
@@ -140,7 +141,7 @@ export function ReadingWordLookupModal({
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
             Nghĩa tiếng Việt:
           </span>
-          <div className="p-3.5 rounded-2xl bg-cyan-50/70 dark:bg-cyan-950/30 border border-cyan-200 dark:border-cyan-900/60 text-sm font-bold text-cyan-950 dark:text-cyan-200 leading-relaxed">
+          <div className="p-3.5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 text-sm font-bold text-blue-950 dark:text-blue-200 leading-relaxed">
             {entry.meaningVi}
           </div>
         </div>
@@ -218,7 +219,7 @@ export function ReadingWordLookupModal({
           <button
             type="button"
             onClick={handleOpenGoogleTranslate}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black shadow-md cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#162244] hover:bg-[#1f3060] text-white text-xs font-black shadow-md cursor-pointer"
           >
             <ExternalLink className="size-3.5" />
             <span>Mở Google Dịch Toàn Văn</span>

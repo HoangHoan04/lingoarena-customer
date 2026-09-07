@@ -8,14 +8,15 @@ import type { VocabWord } from "@/types/vocabulary";
 import type { ParaphraseExercise, WritingTopic } from "@/types/writing";
 import type { SpeakingLevel, SpeakingParticipant, SpeakingRoom } from "@/types/speaking-room";
 
-type ExamCode = "IELTS" | "TOEIC" | "VSTEP" | "APTIS" | "GENERAL";
+type ExamCode = "IELTS" | "TOEIC" | "VSTEP" | "APTIS" | "GENERAL" | string;
 
 function examCodeOf(value?: string | null): ExamCode {
-  const code = (value || "").toUpperCase();
+  const code = (value || "").toUpperCase().trim();
   if (code.includes("IELTS")) return "IELTS";
   if (code.includes("TOEIC")) return "TOEIC";
   if (code.includes("VSTEP")) return "VSTEP";
   if (code.includes("APTIS")) return "APTIS";
+  if (code) return code;
   return "GENERAL";
 }
 
@@ -161,25 +162,33 @@ export function mapGroupToYoutubeVideo(group: QuestionGroup): YoutubeVideoItem {
 
 export function mapQuestionToWritingTopic(q: PublicQuestion): WritingTopic {
   const contentJson = (q.contentJson || {}) as Record<string, any>;
-  const prompt = q.prompt || "Write an essay discussing the given topic.";
+  const prompt = q.prompt || "";
   const examType = examCodeOf(q.examType?.code || q.examType?.name);
   return {
     id: q.id,
     title: prompt.length > 70 ? `${prompt.slice(0, 70)}...` : prompt,
     examType,
-    category: q.topics?.[0]?.name || q.examSection?.name || "Essay",
+    category: q.topics?.[0]?.name || q.examSection?.name || q.examSkill?.name || "Essay",
     level: ((q.cefrLevel || "B2") as WritingTopic["level"]) || "B2",
     prompt,
     imageUrl: q.imageUrl || undefined,
-    minWords: Number(contentJson.minWords || 150),
-    maxWords: contentJson.maxWords ? Number(contentJson.maxWords) : undefined,
-    timeLimitMin: Number(contentJson.timeLimitMin || 40),
+    minWords: Number(q.minWords ?? contentJson.minWords ?? 150),
+    maxWords: q.maxWords ? Number(q.maxWords) : contentJson.maxWords ? Number(contentJson.maxWords) : undefined,
+    timeLimitMin: Number(q.timeLimitMin ?? contentJson.timeLimitMin ?? 40),
     tags: [...topicNamesOf(q.topics), examType, q.cefrLevel || "B2"].filter(Boolean),
-    outlineIdeas: Array.isArray(contentJson.outlineIdeas) ? contentJson.outlineIdeas : [],
-    suggestedVocab: Array.isArray(contentJson.suggestedVocab) ? contentJson.suggestedVocab : [],
-    sampleAnswer: String(contentJson.sampleAnswer || contentJson.sampleBand8 || ""),
-    sampleBand: String(contentJson.sampleBand || ""),
-    sampleAnalysisVi: String(contentJson.sampleAnalysisVi || q.instructions || ""),
+    outlineIdeas: Array.isArray(q.outlineIdeasJson)
+      ? (q.outlineIdeasJson as string[])
+      : Array.isArray(contentJson.outlineIdeas)
+        ? contentJson.outlineIdeas
+        : [],
+    suggestedVocab: Array.isArray(q.suggestedVocabJson)
+      ? (q.suggestedVocabJson as any[])
+      : Array.isArray(contentJson.suggestedVocab)
+        ? contentJson.suggestedVocab
+        : [],
+    sampleAnswer: String(q.sampleAnswer || contentJson.sampleAnswer || contentJson.sampleBand8 || ""),
+    sampleBand: String(q.sampleBand || contentJson.sampleBand || ""),
+    sampleAnalysisVi: String(q.sampleAnalysisVi || contentJson.sampleAnalysisVi || q.instructions || ""),
   };
 }
 
@@ -275,28 +284,41 @@ export function mapStructuresToQuiz(structures: GrammarStructure[]): GrammarQuiz
   return questions;
 }
 
-export function mapConversationToSpeakingRoom(item: ConversationRecord): SpeakingRoom {
+export function mapConversationToSpeakingRoom(
+  item: ConversationRecord,
+  currentUserId?: string
+): SpeakingRoom {
   const cefr = (item.cefrLevel || "").toUpperCase();
   let level: SpeakingLevel = "ALL";
   if (cefr.startsWith("A")) level = "A1-A2";
   else if (cefr.startsWith("B")) level = "B1-B2";
   else if (cefr.startsWith("C")) level = "C1-C2";
 
-  const participants: SpeakingParticipant[] = (item.participants || []).map((part) => ({
-    id: part.userId || part.id,
-    name: part.user?.fullName || part.user?.displayName || "Học viên",
-    username: part.user?.username || part.userId?.slice(0, 8) || "user",
-    avatarUrl: part.user?.avatarUrl || "",
-    level: item.cefrLevel || "",
-    isHost: part.role === "HOST" || part.userId === item.hostUserId,
-    isMuted: Boolean(part.isMuted),
-    isSpeaking: Boolean(part.isSpeaking),
-    hasHandRaised: Boolean(part.hasHandRaised),
-    joinedAt: part.joinedAt || "",
-  }));
+  const hostUserId = item.hostUserId || (item as any).createdBy || "";
+  const roomCode = (item.id || "").slice(0, 8).toUpperCase();
+
+  const participants: SpeakingParticipant[] = (item.participants || []).map((part) => {
+    const isHost = part.role === "HOST" || (Boolean(hostUserId) && part.userId === hostUserId);
+    return {
+      id: part.userId || part.id,
+      name:
+        part.user?.fullName ||
+        part.user?.displayName ||
+        (currentUserId && part.userId === currentUserId ? "Bạn" : "Học viên"),
+      username: part.user?.username || (part.userId ? part.userId.slice(0, 8) : "user"),
+      avatarUrl: part.user?.avatarUrl || "",
+      level: item.cefrLevel || "",
+      isHost,
+      isMuted: Boolean(part.isMuted),
+      isSpeaking: Boolean(part.isSpeaking),
+      hasHandRaised: Boolean(part.hasHandRaised),
+      joinedAt: part.joinedAt || "",
+    };
+  });
 
   return {
     id: item.id,
+    roomCode,
     name: item.title || "Phòng luyện nói",
     topic: item.topic || "Free talk",
     level,
@@ -306,7 +328,8 @@ export function mapConversationToSpeakingRoom(item: ConversationRecord): Speakin
     createdAt: item.createdAt || "",
     tags: [item.cefrLevel, item.topic].filter(Boolean) as string[],
     icebreakers: item.icebreakersJson || [],
-    hostId: item.hostUserId || "",
+    hostId: hostUserId,
+    hostUserId,
   };
 }
 
@@ -335,7 +358,7 @@ export function mapPersonaToUi(item: AiTutorPersonaApi): AiTutorPersona {
     speechRate: Number(item.speechRate || 1),
     speechPitch: Number(item.speechPitch || 1),
     voiceLang: item.voiceLang || "en-US",
-    animeId: item.animeId as AiTutorPersona["animeId"],
+    animeId: (item.animeId === "duo-mascot" || !item.animeId ? "yuki-sarah" : item.animeId) as AiTutorPersona["animeId"],
     welcomeMessage: item.welcomeMessage || "",
     welcomeMessageVi: item.welcomeMessageVi || "",
     samplePromptSuggestions: prompts,
