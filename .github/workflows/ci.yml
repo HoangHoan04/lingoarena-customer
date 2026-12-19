@@ -1,18 +1,87 @@
-name: CI
+name: CI/CD
 
 on:
   push:
-    branches: [main, master, develop]
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/lingoarena-customer
 
 jobs:
-  typecheck:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx tsc --noEmit
+      - name: "Lint (chưa chặn, còn lỗi cũ cần dọn dần)"
+        run: npx eslint src --quiet
+        continue-on-error: true
+      - name: Build (kèm kiểm tra TypeScript)
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: https://api.example.com/api
+          NEXT_PUBLIC_SITE_URL: https://example.com
+          NEXT_TELEMETRY_DISABLED: 1
+
+  docker:
+    needs: build
+    # Chỉ build image khi đã đặt Repository variable NEXT_PUBLIC_API_URL (Settings > Secrets and variables > Actions > Variables)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.NEXT_PUBLIC_API_URL != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: meta
+        run: echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: |
+            NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }}
+            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }}
+          tags: |
+            ${{ env.IMAGE }}:main
+            ${{ env.IMAGE }}:${{ steps.meta.outputs.tag }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: docker
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+    steps:
+      - name: Deploy Customer
+        if: env.DEPLOY_HOST != ''
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          port: ${{ secrets.DEPLOY_PORT || 22 }}
+          script: cd /opt/lingoarena && ./scripts/deploy.sh customer ${{ needs.docker.outputs.tag }}
+      - name: Bỏ qua deploy
+        if: env.DEPLOY_HOST == ''
+        run: echo "Chưa cấu hình secret DEPLOY_HOST, bỏ qua bước deploy."

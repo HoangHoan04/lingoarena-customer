@@ -1,14 +1,13 @@
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin();
 
-// Build production bắt buộc có địa chỉ API thật, tránh build nhầm trỏ về localhost.
-if (process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_API_URL && process.env.ALLOW_MISSING_API_URL !== "true") {
-  throw new Error("Thiếu NEXT_PUBLIC_API_URL khi build production (ví dụ https://api.lingoarena.vn/api).");
-}
-
 const nextConfig: NextConfig = {
+  // Đóng gói tối giản cho Docker (.next/standalone)
+  output: "standalone",
+  poweredByHeader: false,
   compress: true,
   experimental: {
     optimizePackageImports: ["lucide-react", "@base-ui/react"],
@@ -64,4 +63,14 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withNextIntl(nextConfig);
+export default function config(phase: string) {
+  // Build production bắt buộc có địa chỉ API thật, tránh build nhầm trỏ về localhost.
+  if (
+    phase === PHASE_PRODUCTION_BUILD &&
+    !process.env.NEXT_PUBLIC_API_URL &&
+    process.env.ALLOW_MISSING_API_URL !== "true"
+  ) {
+    throw new Error("Thiếu NEXT_PUBLIC_API_URL khi build production (ví dụ https://api.lingoarena.vn/api).");
+  }
+  return withNextIntl(nextConfig);
+}
