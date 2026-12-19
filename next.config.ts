@@ -3,6 +3,11 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin();
 
+// Build production bắt buộc có địa chỉ API thật, tránh build nhầm trỏ về localhost.
+if (process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_API_URL && process.env.ALLOW_MISSING_API_URL !== "true") {
+  throw new Error("Thiếu NEXT_PUBLIC_API_URL khi build production (ví dụ https://api.lingoarena.vn/api).");
+}
+
 const nextConfig: NextConfig = {
   compress: true,
   experimental: {

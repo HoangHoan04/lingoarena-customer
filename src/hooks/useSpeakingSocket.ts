@@ -52,8 +52,8 @@ export function useSpeakingSocket({
 
     const socket = io(socketUrl, {
       transports: ["websocket", "polling"],
-      query: {
-        userId: currentUser.username,
+      auth: {
+        token: typeof window !== "undefined" ? localStorage.getItem("token") || "" : "",
       },
       reconnectionAttempts: 5,
       reconnectionDelay: 1000,

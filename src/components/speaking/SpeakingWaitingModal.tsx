@@ -45,8 +45,8 @@ export function SpeakingWaitingModal({
 
     const socket = io(socketUrl, {
       transports: ["websocket", "polling"],
-      query: {
-        userId: currentUserProfile.username,
+      auth: {
+        token: typeof window !== "undefined" ? localStorage.getItem("token") || "" : "",
       },
       reconnectionAttempts: 4,
       reconnectionDelay: 1000,
