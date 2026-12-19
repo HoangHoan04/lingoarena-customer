@@ -23,6 +23,12 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "placehold.co",
       },
+      // Ảnh upload từ Admin (Cloudinary / Catbox) và ảnh thumbnail YouTube
+      { protocol: "https", hostname: "res.cloudinary.com" },
+      { protocol: "https", hostname: "files.catbox.moe" },
+      { protocol: "https", hostname: "i.ytimg.com" },
+      { protocol: "https", hostname: "img.youtube.com" },
+      { protocol: "https", hostname: "lh3.googleusercontent.com" },
     ],
   },
   async headers() {

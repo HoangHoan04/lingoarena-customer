@@ -15,7 +15,6 @@ export const API_ENDPOINTS = {
   },
   COURSES: {
     LIST: "/user/course/pagination",
-    DETAIL: (id: string) => `/user/course/${id}`,
     BY_SLUG: (slug: string) => `/user/course/by-slug/${slug}`,
     ENROLL: (id: string) => `/user/course/enroll/${id}`,
     ME_ENROLLMENTS: "/user/course/me/enrollments",
