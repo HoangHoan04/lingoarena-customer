@@ -15,15 +15,18 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import React, { useState } from "react";
+import DeleteAccountSection from "./DeleteAccountSection";
 
 interface ProfileSecurityTabProps {
   emailVerifiedAt: Date | string | null;
   lastLoginAt: string | null;
+  email?: string;
 }
 
 export default function ProfileSecurityTab({
   emailVerifiedAt,
   lastLoginAt,
+  email = "",
 }: ProfileSecurityTabProps) {
   const { addToast } = useToastStore();
 
@@ -232,6 +235,7 @@ export default function ProfileSecurityTab({
           </div>
         </div>
       </div>
+      {email && <DeleteAccountSection email={email} />}
     </div>
   );
 }

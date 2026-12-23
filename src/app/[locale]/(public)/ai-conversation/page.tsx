@@ -1,7 +1,7 @@
 "use client";
 
 import { AiLiveCallRoom, AiTutorSelector } from "@/components/ai-conversation";
-import { mapConversationMessage, mapPersonaToUi } from "@/lib/skill-mappers";
+import { mapConversationMessages, mapPersonaToUi } from "@/lib/skill-mappers";
 import { conversationService } from "@/services/conversation.service";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useToastStore } from "@/stores/useToastStore";
@@ -67,7 +67,7 @@ export default function AiConversationPage() {
       setSelectedPersona(persona);
       setConversationId(session.id);
       setIsInCall(true);
-      const mapped = (session.messages || []).map(mapConversationMessage);
+      const mapped = mapConversationMessages(session.messages || []);
       setMessages(mapped);
       const welcome = mapped.find((m) => m.sender === "ai") || {
         id: `welcome-${Date.now()}`,
@@ -106,12 +106,16 @@ export default function AiConversationPage() {
     setMessages((prev) => [...prev, userMsg]);
     setStatus("thinking");
     try {
-      await conversationService.postMessage(conversationId, { content: text });
+      const sent = await conversationService.postMessage(conversationId, { content: text });
       const convo = await conversationService.getConversation(conversationId);
-      setMessages((convo.messages || []).map(mapConversationMessage));
-      const lastAi = [...(convo.messages || [])].reverse().find((m) => String(m.senderRole || "").toUpperCase() !== "USER");
-      if (lastAi?.content) speakText(lastAi.content, selectedPersona);
-      else setStatus("idle");
+      setMessages(mapConversationMessages(convo.messages || []));
+      // Chỉ đọc câu trả lời mới của lượt này; nếu AI lỗi thì báo, không đọc lại câu cũ.
+      if (sent?.aiReply?.content) {
+        speakText(sent.aiReply.content, selectedPersona);
+      } else {
+        if (sent?.aiError) addToast(sent.aiError, "info");
+        setStatus("idle");
+      }
     } catch (err: any) {
       addToast(err?.message || "Không gửi được tin nhắn.", "error");
       setStatus("idle");

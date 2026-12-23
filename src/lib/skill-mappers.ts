@@ -1,4 +1,4 @@
-import type { AccentType, AiTutorPersona } from "@/types/ai-conversation";
+import type { AccentType, AiGrammarFeedback, AiTutorPersona } from "@/types/ai-conversation";
 import type { ConversationRecord, ConversationMessageRecord, AiTutorPersonaApi } from "@/types/conversation";
 import type { CheatSheetItem, GrammarCategoryGroup, GrammarQuizQuestion, GrammarStructure, GrammarTopic } from "@/types/grammar";
 import type { YoutubeSentence, YoutubeVideoItem } from "@/types/listening-youtube";
@@ -375,6 +375,34 @@ export function mapConversationMessage(item: ConversationMessageRecord) {
     timestamp: item.sentAt ? new Date(item.sentAt).getTime() : Date.now(),
     audioDurationSeconds: item.audioDurationSeconds ? Number(item.audioDurationSeconds) : undefined,
   };
+}
+
+/**
+ * Map cả danh sách tin nhắn. Phần sửa lỗi do AI trả về nằm trong feedbackJson của tin AI,
+ * nhưng nói về câu ngay trước đó của người học, nên gắn vào tin người học để hiển thị.
+ */
+export function mapConversationMessages(items: ConversationMessageRecord[]) {
+  const mapped: Array<ReturnType<typeof mapConversationMessage> & { feedback?: AiGrammarFeedback }> =
+    items.map(mapConversationMessage);
+  items.forEach((item, index) => {
+    if (String(item.senderRole || "").toUpperCase() === "USER") return;
+    const fb = (item.feedbackJson || {}) as { correction?: string | null; correctedSentence?: string | null };
+    if (!fb.correction) return;
+    for (let i = index - 1; i >= 0; i--) {
+      if (mapped[i].sender === "user") {
+        mapped[i] = {
+          ...mapped[i],
+          feedback: {
+            originalText: mapped[i].content,
+            improvedText: fb.correctedSentence || mapped[i].content,
+            explanationVi: fb.correction,
+          },
+        };
+        break;
+      }
+    }
+  });
+  return mapped;
 }
 
 export function mapVocabWordToDictionary(word: VocabWord): DictionaryEntry {

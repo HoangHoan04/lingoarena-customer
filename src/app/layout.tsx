@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import AppProviders from "@/providers";
 import type { Metadata } from "next";
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     "học từ vựng flashcard SRS",
     "chấm writing speaking AI",
   ],
-  metadataBase: new URL("https://lingoarena.com"),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
   },
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
       "Chinh phục TOEIC, IELTS, VSTEP & Aptis với lộ trình học tập thích ứng cá nhân hóa, thi thử áp lực phòng thi thật và chấm chữa chuẩn quốc tế.",
     type: "website",
     locale: "vi_VN",
-    url: "https://lingoarena.com",
+    url: SITE_URL,
     siteName: "LingoArena",
   },
   robots: {

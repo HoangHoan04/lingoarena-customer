@@ -272,6 +272,7 @@ export default function ProfilePage() {
           <ProfileSecurityTab
             emailVerifiedAt={emailVerifiedAt}
             lastLoginAt={lastLoginAt}
+            email={email}
           />
         )}
 

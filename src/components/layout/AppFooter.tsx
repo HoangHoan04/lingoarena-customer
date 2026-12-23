@@ -1,4 +1,5 @@
 "use client";
+import { SUPPORT_EMAIL } from "@/lib/site";
 
 import {
   FacebookIcon,
@@ -210,7 +211,7 @@ export default function AppFooter() {
     {
       icon: <Mail className="size-4" />,
       label: t("emailLabel"),
-      value: "support@lingoarena.com",
+      value: SUPPORT_EMAIL,
     },
     {
       icon: <Clock className="size-4" />,

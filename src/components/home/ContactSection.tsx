@@ -1,4 +1,5 @@
 "use client";
+import { SUPPORT_EMAIL } from "@/lib/site";
 
 import { Button } from "@/components/ui/button";
 import { supportService } from "@/services/support.service";
@@ -68,7 +69,7 @@ export default function ContactSection() {
                   <Mail className="size-4" />
                 </div>
                 <span>
-                  Email: <strong>support@lingoarena.com</strong>
+                  Email: <strong>{SUPPORT_EMAIL}</strong>
                 </span>
               </div>
 

@@ -6,6 +6,7 @@ export const API_ENDPOINTS = {
     FORGOT_PASSWORD_VERIFY_OTP: "/user/auth/verify-otp",
     FORGOT_PASSWORD_RESET: "/user/auth/reset-password",
     UPDATE_PASSWORD: "/user/auth/update-password",
+    DELETE_ACCOUNT: "/user/auth/delete-account",
     ME: "/user/auth/me",
     PROFILE: "/user/auth/profile",
     REFRESH_TOKEN: "/user/auth/refresh-token",

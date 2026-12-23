@@ -177,6 +177,11 @@ export const authService = {
     return extractData<{ message: string }>(res);
   },
 
+  deleteAccount: async (data: { confirmEmail: string; password?: string }): Promise<{ message: string }> => {
+    const res = await apiService.post(API_ENDPOINTS.AUTH.DELETE_ACCOUNT, data);
+    return extractData<{ message: string }>(res);
+  },
+
   getMe: async (): Promise<any> => {
     const res = await apiService.get(API_ENDPOINTS.AUTH.ME);
     return extractData<any>(res);

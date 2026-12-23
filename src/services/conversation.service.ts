@@ -80,7 +80,8 @@ export const conversationService = {
     payload: { content: string; translationVi?: string; audioUrl?: string; audioDurationSeconds?: number },
   ) => {
     const res = await apiService.post(API_ENDPOINTS.CONVERSATION.CONVERSATION_MESSAGES(id), payload);
-    return extractApiData<ConversationMessageRecord>(res);
+    // aiReply: câu trả lời của nhân vật AI (hội thoại AI); aiError: lý do khi AI không trả lời được
+    return extractApiData<ConversationMessageRecord & { aiReply?: ConversationMessageRecord | null; aiError?: string }>(res);
   },
 
   closeConversation: async (id: string) => {
