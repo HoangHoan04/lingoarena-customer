@@ -1,37 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LingoArena Customer
 
-## Getting Started
+Trang người học của LingoArena. Next.js 16 (App Router), next-intl (vi/en), Tailwind.
 
-First, run the development server:
+> Next.js 16 có nhiều thay đổi so với các bản trước. Xem `AGENTS.md` và tài liệu trong `node_modules/next/dist/docs/` trước khi sửa code.
+
+## Chạy ở máy
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # NEXT_PUBLIC_API_URL trỏ tới API, mặc định http://localhost:4300/api
+npm ci
+npm run dev                  # http://localhost:2504
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+API (`lingoarena-api`) cần chạy trước.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Biến môi trường
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Các biến `NEXT_PUBLIC_*` được đóng vào bản build, nên phải có lúc build.
 
-## Learn More
+| Biến | Bắt buộc | Ý nghĩa |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | khi build production | Địa chỉ API, ví dụ `https://api.lingoarena.vn/api`. Thiếu thì build dừng. |
+| `NEXT_PUBLIC_SITE_URL` | nên có | Tên miền công khai, dùng cho sitemap, robots, Open Graph. Chứa `localhost`/`staging` thì robots chặn máy tìm kiếm. |
+| `NEXT_PUBLIC_SUPPORT_EMAIL` | tuỳ chọn | Email hỗ trợ hiện trên trang |
+| `NEXT_PUBLIC_OPERATOR_NAME` | tuỳ chọn | Tên đơn vị vận hành trong trang pháp lý |
 
-To learn more about Next.js, take a look at the following resources:
+## Build và triển khai
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+NEXT_PUBLIC_API_URL=https://api.example.com/api npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`next.config.ts` bật `output: "standalone"`; `Dockerfile` đóng gói bản standalone. Image được GitHub Actions build khi đã đặt Repository variable `NEXT_PUBLIC_API_URL`. Hướng dẫn triển khai đầy đủ nằm ở repo API: `deploy/README.md`.
 
-## Deploy on Vercel
+## Trang pháp lý
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# lingoarena-customer
+`src/app/[locale]/(public)/privacy`, `terms`, `operating`, `about`. Ngày cập nhật đặt ở `LEGAL_UPDATED_AT` trong `src/lib/site.ts`.
