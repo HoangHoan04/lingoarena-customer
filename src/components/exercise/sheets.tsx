@@ -4,6 +4,7 @@ import { Area, Btn, errorMessage, IconBtn, Loading, Mixed, Modal, ToggleRow } fr
 import { TipBlocks } from "@/components/learn/Tips";
 import { readMute, saveMute } from "@/lib/exercise/mute";
 import { appApi, errorCode, learnApi, sessionApi } from "@/services/v2";
+import { QuotaBody, useQuotaTitle } from "@/components/billing/QuotaSheet";
 import { useToastStore } from "@/stores/useToastStore";
 import type { Answer, Explanation, ReportReason } from "@/types/v2";
 import { useQuery } from "@tanstack/react-query";
@@ -40,26 +41,20 @@ export function WhySheet({
   });
   const d: Explanation | undefined = q.data;
   const quota = errorCode(q.error) === "QUOTA_EXCEEDED";
+  const quotaTitle = useQuotaTitle("aiExplain", quota);
   const vote = (ok: boolean) => {
     setVoted(ok);
     appApi.track([{ name: "ai_explain_feedback", props: { exerciseId, helpful: ok } }]).catch(() => {});
     toast("Cảm ơn bạn đã góp ý.", "success");
   };
   return (
-    <Modal open={open} onClose={onClose} title={question ?? "Vì sao chưa đúng?"} sheet width={560}>
+    <Modal open={open} onClose={onClose} title={quota ? quotaTitle : (question ?? "Vì sao chưa đúng?")} sheet width={560}>
       {q.isPending && <Loading label="Đang viết lời giải thích" className="py-8" />}
       {q.isError &&
         (quota ? (
-          <div className="flex flex-col gap-3">
-            <p className="text-base leading-[1.6] text-ink-2">
-              Bạn đã dùng hết lượt hỏi AI miễn phí hôm nay. Lượt mới có vào ngày mai. Trong lúc đó bạn vẫn xem được Mẹo ngữ pháp của
-              đơn vị, hoặc dùng Plus để hỏi thoải mái.
-            </p>
+          <QuotaBody metric="aiExplain" onClose={onClose}>
             {unitId && <TipsInline unitId={unitId} />}
-            <Btn kind="gold" href="/plans" block>
-              Xem gói Plus
-            </Btn>
-          </div>
+          </QuotaBody>
         ) : (
           <div className="flex flex-col gap-3">
             <p className="text-base leading-[1.6] text-ink-2">AI chưa trả lời được lúc này. Bạn xem Mẹo của đơn vị nhé.</p>

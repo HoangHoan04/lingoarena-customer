@@ -1,5 +1,5 @@
 import { AuthSessionUser } from "@/lib/auth";
-import { create } from "zustand";
+import { createStore, useStore } from "zustand";
 
 interface AuthState {
   user: AuthSessionUser | null;
@@ -22,7 +22,7 @@ function readStorageUser(): AuthSessionUser | null {
   }
 }
 
-export const useAuthStore = create<AuthState>((set) => {
+const store = createStore<AuthState>()((set) => {
   const isClient = typeof window !== "undefined";
   const initialToken = isClient ? localStorage.getItem("token") : null;
   const initialRefreshToken = isClient ? localStorage.getItem("refreshToken") : null;
@@ -72,5 +72,12 @@ export const useAuthStore = create<AuthState>((set) => {
 });
 
 /** Trang dựng ở máy chủ luôn là khách. Lượt vẽ đầu ở trình duyệt phải giống vậy, nếu không React báo lệch. */
-const guest: AuthState = { ...useAuthStore.getInitialState(), user: null, token: null, refreshToken: null, isAuthenticated: false };
-useAuthStore.getInitialState = () => guest;
+const guest: AuthState = { ...store.getInitialState(), user: null, token: null, refreshToken: null, isAuthenticated: false };
+store.getInitialState = () => guest;
+
+function useBound(): AuthState;
+function useBound<T>(selector: (s: AuthState) => T): T;
+function useBound<T>(selector?: (s: AuthState) => T) {
+  return useStore(store, selector ?? ((s) => s as unknown as T));
+}
+export const useAuthStore = Object.assign(useBound, store);

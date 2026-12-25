@@ -869,3 +869,35 @@ export type TeachAttempt = {
     grading?: { status: string; graderType: "AI" | "TEACHER" | null } | null;
   }[];
 };
+
+/* ---------- Tài khoản, trợ lý AI, hỗ trợ ---------- */
+export type LoginSession = { id: string; device?: string; os?: string; browser?: string; lastActiveAt: string; isCurrent: boolean };
+export type Identity = { provider: "google" | "facebook"; email?: string | null; linkedAt: string };
+export type Me = {
+  id: string;
+  email: string;
+  phone?: string | null;
+  fullName?: string;
+  displayName?: string;
+  avatarUrl?: string | null;
+  emailVerifiedAt?: string | null;
+  timezone?: string;
+  createdAt: string;
+  hasPassword?: boolean;
+  profile?: { dateOfBirth?: string | null };
+};
+export type ChatSummary = { id: string; title: string; updatedAt: string };
+export type ChatMessage = { id: string; role: "user" | "assistant"; content: string; createdAt: string; rating?: "UP" | "DOWN" | null };
+export type Chat = ChatSummary & { messages: ChatMessage[] };
+export type TicketStatus = "OPEN" | "IN_PROGRESS" | "WAITING_CUSTOMER" | "RESOLVED" | "CLOSED";
+export type TicketFile = { id: string; name: string; url: string };
+export type Ticket = {
+  id: string;
+  ticketNumber: string;
+  category: string;
+  subject: string;
+  status: TicketStatus;
+  createdAt: string;
+  lastMessageAt?: string | null;
+  messages?: { id: string; senderRole: "USER" | "AGENT" | "SYSTEM"; content: string; sentAt: string; attachments?: TicketFile[] }[];
+};

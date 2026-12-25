@@ -1,6 +1,7 @@
 export interface UserNotification {
   id: string;
   type: string;
+  group?: string | null;
   title: string;
   body: string;
   actionUrl?: string | null;

@@ -1,7 +1,7 @@
 "use client";
 
 import { errorMessage, Loading, Modal } from "@/components/kit";
-import { qk, useHome, useMyCourses } from "@/hooks/useLearn";
+import { useHome, useMyCourses } from "@/hooks/useLearn";
 import { Link, useRouter } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { learnApi } from "@/services/v2";

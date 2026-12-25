@@ -60,7 +60,9 @@ export function errorMessage(error: unknown, fallback = "Có lỗi khi tải d�
   const e = error as { response?: { data?: { message?: string | string[] } }; message?: string } | null;
   const m = e?.response?.data?.message;
   if (Array.isArray(m)) return m.join(", ");
-  if (m) return m;
+  // Lời báo của bộ kiểm tra dữ liệu viết bằng tiếng Anh, không giúp gì cho người học
+  if (m && !/^(validation failed|cannot (get|post|put|delete)|internal server)/i.test(m)) return m;
+  if (m) return fallback;
   if (e?.message === "Network Error") return "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.";
   return e?.message || fallback;
 }

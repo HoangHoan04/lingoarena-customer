@@ -282,3 +282,38 @@ export const courseApi = {
     http.post<T.LessonQuestion[]>(`/user/course/lessons/${lessonId}/questions`, { content, parentId }),
   removeQuestion: (id: string) => http.del(`/user/course/lesson-questions/${id}`),
 };
+
+const uploadTo = async <R>(url: string, file: Blob, name: string) => {
+  const form = new FormData();
+  form.append("file", file, name);
+  const res = await apiService.post(url, form, { headers: { "Content-Type": "multipart/form-data" } });
+  return ((res.data as { data?: R }).data ?? res.data) as R;
+};
+
+export const accountApi = {
+  me: () => http.get<T.Me>("/user/auth/me"),
+  sessions: () => http.get<T.LoginSession[]>("/user/auth/sessions"),
+  endSession: (id: string) => http.del(`/user/auth/sessions/${id}`),
+  identities: () => http.get<T.Identity[]>("/user/auth/identities"),
+  unlink: (provider: string) => http.del(`/user/auth/identities/${provider}`),
+  uploadImage: async (file: Blob) => (await uploadTo<{ fileUrl: string }>("/upload-file/upload-image", file, "avatar.jpg")).fileUrl,
+};
+
+export const assistantApi = {
+  chats: () => http.get<T.ChatSummary[]>("/user/assistant/chats"),
+  chat: (id: string) => http.get<T.Chat>(`/user/assistant/chats/${id}`),
+  remove: (id: string) => http.del(`/user/assistant/chats/${id}`),
+  send: (id: string, body: { content: string; context?: { path: string; title: string } }) =>
+    http.post<{ chat: T.ChatSummary; messages: T.ChatMessage[]; remaining?: number | null }>(`/user/assistant/chats/${id}/messages`, body),
+  rate: (messageId: string, rating: "UP" | "DOWN" | null) => http.put(`/user/assistant/messages/${messageId}/rating`, { rating }),
+};
+
+export const ticketApi = {
+  list: () => http.page<T.Ticket>("/user/support/tickets/pagination", 0, 50, {}),
+  get: (id: string) => http.get<T.Ticket>(`/user/support/tickets/${id}`),
+  create: (body: { category: string; subject: string; message: string; mediaAssetIds?: string[]; relatedOrderId?: string }) =>
+    http.post<T.Ticket>("/user/support/tickets", body),
+  reply: (id: string, body: { message: string; mediaAssetIds?: string[] }) => http.post<T.Ticket>(`/user/support/tickets/${id}/messages`, body),
+  close: (id: string) => http.post<T.Ticket>(`/user/support/tickets/${id}/close`),
+  upload: (file: File) => uploadTo<T.TicketFile>("/user/support/files", file, file.name),
+};

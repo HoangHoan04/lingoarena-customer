@@ -5,9 +5,15 @@ import { useAppConfig, useHome } from "@/hooks/useLearn";
 import { Link, usePathname } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/useAuthStore";
-import { Bell, Flame, Gem, Search } from "lucide-react";
+import { Flame, Gem, Languages, Search } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
+import { AssistantWidget } from "@/components/assistant/Widget";
+import { useTranslateDialog } from "@/components/assistant/store";
+import { TranslateDialog } from "@/components/assistant/Translate";
+import { Background } from "./Background";
+import { Bell } from "./Bell";
 import { CourseSwitch } from "./CourseSwitch";
+import { InstallInvite } from "./InstallInvite";
 import { activeNav, NAV } from "./nav";
 import { SearchDialog, useSearchDialog } from "./SearchDialog";
 
@@ -37,17 +43,6 @@ function Stats() {
   );
 }
 
-function BellLink() {
-  const { data } = useHome();
-  const n = data?.unreadNotifications ?? 0;
-  return (
-    <span className="relative">
-      <IconBtn icon={Bell} label={n ? `Thông báo, ${n} chưa đọc` : "Thông báo"} href="/notifications" />
-      {n > 0 && <span aria-hidden className="absolute top-2 right-2 size-2.5 flex-none rounded-full bg-bad border-2 border-surface pointer-events-none" />}
-    </span>
-  );
-}
-
 /** Khung trang người học: menu trái trên máy tính, thanh dưới trên điện thoại. */
 export function AppShell({ children, wide }: { children: ReactNode; wide?: boolean }) {
   const pathname = usePathname();
@@ -57,6 +52,7 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
   const authed = mounted && isAuthenticated;
   const { data: home } = useHome();
   const { data: config } = useAppConfig();
+  const translate = useTranslateDialog((s) => s.show);
   const setSearch = useSearchDialog((s) => s.setOpen);
 
   useEffect(() => {
@@ -125,7 +121,8 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
           <div className="min-w-0 flex-1" />
           {authed && <Stats />}
           <IconBtn icon={Search} label="Tìm kiếm" onClick={() => setSearch(true)} className="hidden sm:inline-flex" />
-          {authed && <BellLink />}
+          <IconBtn icon={Languages} label="Dịch nhanh" onClick={() => translate()} className="hidden md:inline-flex" />
+          {authed && <Bell />}
           {authed ? (
             <Link href="/profile" aria-label="Hồ sơ" className="no-underline hidden sm:block rounded-full">
               <Av name={user?.displayName || user?.name} src={user?.avatarUrl} size={40} tone="violet" />
@@ -145,7 +142,7 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
         </header>
         <main
           id="noi-dung"
-          className={cn("flex flex-col gap-5 lg:gap-6 px-4 py-5 sm:p-6 lg:p-8 pb-26 lg:pb-12 w-full mx-auto", wide ? "max-w-[1400px]" : "max-w-[1180px]")}
+          className={cn("flex flex-col gap-5 lg:gap-6 px-4 py-5 sm:p-6 lg:p-8 pb-40 lg:pb-26 w-full mx-auto", wide ? "max-w-[1400px]" : "max-w-[1180px]")}
         >
           {children}
         </main>
@@ -168,6 +165,10 @@ export function AppShell({ children, wide }: { children: ReactNode; wide?: boole
         ))}
       </nav>
       <SearchDialog />
+      <TranslateDialog />
+      <AssistantWidget />
+      <Background />
+      {pathname === "/learn" && <InstallInvite />}
     </div>
   );
 }

@@ -295,3 +295,18 @@
 .rich table { width: 100%; border-collapse: collapse; }
 .rich :is(td, th) { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
 .rich blockquote { border-left: 3px solid var(--gold); padding-left: 14px; }
+
+/* Cỡ chữ người học chọn: phóng cả trang, giữ chiều cao màn hình đúng. */
+:root { --z: 1; }
+:root[data-font="S"] { --z: 0.93; }
+:root[data-font="L"] { --z: 1.12; }
+:root:is([data-font="S"], [data-font="L"]) { zoom: var(--z); }
+:root:is([data-font="S"], [data-font="L"]) .h-dvh { height: calc(100dvh / var(--z)); }
+:root:is([data-font="S"], [data-font="L"]) .min-h-dvh { min-height: calc(100dvh / var(--z)); }
+:root:is([data-font="S"], [data-font="L"]) [role="dialog"] { max-height: calc(100dvh / var(--z) - 32px); }
+
+:root[data-motion="off"] :is(*, *::before, *::after) {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

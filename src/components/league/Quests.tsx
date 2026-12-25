@@ -3,6 +3,7 @@
 import { Av, Btn, Card, ErrorState, GuestGate, H2, IconBtn, ListRow, Loading, Modal, P, SkeletonList, errorMessage } from "@/components/kit";
 import { PageHead, TwoCol } from "@/components/shell";
 import { qk, useHome } from "@/hooks/useLearn";
+import { setAppIcon } from "@/lib/app-icon";
 import { useRouter } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { engageApi, friendsApi, meApi } from "@/services/v2";
@@ -508,6 +509,11 @@ export function ShopPage() {
     onError: (e) => toast(errorMessage(e, "Chưa đổi được."), "error"),
   });
   const s = q.data;
+  const icon = s?.equipped.appIcon;
+  const ready = !!s;
+  useEffect(() => {
+    if (ready) setAppIcon(icon);
+  }, [ready, icon]);
   const boost = s?.boostUntil && +new Date(s.boostUntil) > Date.now();
   return (
     <GuestGate title="Đăng nhập để vào cửa hàng">

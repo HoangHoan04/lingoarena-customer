@@ -4,6 +4,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { mapSessionUser } from "@/lib/auth";
 import { Toaster } from "@/components/kit";
 import { clearForget, sessionForgotten } from "@/components/auth/redirect";
+import { Worker } from "@/components/shell/Background";
+import { DisplaySync } from "./DisplaySync";
 import QueryProvider from "./QueryProvider";
 import ThemeProvider from "./ThemeProvider";
 import { useAuthStore } from "@/stores/useAuthStore";
@@ -93,6 +95,8 @@ export default function AppProviders({
       <QueryProvider>
         <TooltipProvider>
           <AuthInitializer>{children}</AuthInitializer>
+          <DisplaySync />
+          <Worker />
           <Toaster />
         </TooltipProvider>
       </QueryProvider>

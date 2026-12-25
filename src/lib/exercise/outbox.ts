@@ -17,6 +17,8 @@ const write = (l: Item[]) => (l.length ? localStorage.setItem(KEY, JSON.stringif
 export function queueFinish(item: Omit<Item, "at">) {
   write([...read().filter((x) => x.sessionId !== item.sessionId), { ...item, at: Date.now() }]);
 }
+/** Bỏ khỏi hàng chờ khi máy chủ đã nhận. */
+export const dropFinish = (sessionId: string) => write(read().filter((x) => x.sessionId !== sessionId));
 export const outboxSize = () => (typeof window === "undefined" ? 0 : read().length);
 
 let running = false;

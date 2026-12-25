@@ -5,7 +5,8 @@ import { useOnline } from "@/hooks/useOnline";
 import { useSettings } from "@/hooks/useLearn";
 import { diffWords, grade, type Verdict } from "@/lib/exercise/grade";
 import { LISTENING, readMute, SPEAKING } from "@/lib/exercise/mute";
-import { queueFinish } from "@/lib/exercise/outbox";
+import { countLesson } from "@/components/shell/InstallInvite";
+import { dropFinish, queueFinish } from "@/lib/exercise/outbox";
 import { hasHan, type CourseTone } from "@/lib/lang";
 import { setAccent, stopSpeaking } from "@/lib/speech";
 import { playErrorSound, playSuccessSound } from "@/lib/sound";
@@ -197,8 +198,12 @@ export function Player({
     const total = Math.max(firstTotal.current, 1);
     const local: LocalSummary = { correct: firstRight.current, total, durationMs };
     queueFinish({ sessionId: session.id, durationMs, events });
+    countLesson();
     if (!navigator.onLine) return onDone({ result: null, local });
-    const p = sessionApi.complete(session.id, { durationMs, events });
+    const p = sessionApi.complete(session.id, { durationMs, events }).then((r) => {
+      dropFinish(session.id);
+      return r;
+    });
     const quick = await Promise.race([p.catch(() => null), new Promise<undefined>((r) => setTimeout(() => r(undefined), 2000))]);
     if (quick) onDone({ result: quick, local });
     else onDone({ result: null, local, pending: quick === undefined ? p : undefined });

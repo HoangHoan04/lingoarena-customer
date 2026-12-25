@@ -38,6 +38,11 @@ const nextConfig: NextConfig = {
   // Đường dẫn bản 1.0 còn nằm trong lộ trình và thông báo cũ
   async redirects() {
     return [
+      { source: "/classroom", destination: "/classes", permanent: false },
+      { source: "/classroom/:id", destination: "/classes/:id", permanent: false },
+      { source: "/dashboard", destination: "/profile", permanent: false },
+      { source: "/support/tickets", destination: "/support", permanent: false },
+      { source: "/support/tickets/:id", destination: "/support/:id", permanent: false },
       { source: "/questions", destination: "/exams", permanent: false },
       { source: "/questions/:path*", destination: "/exams", permanent: false },
     ];

@@ -64,3 +64,11 @@ export function useTheme() {
   if (!context) throw new Error("useTheme phải nằm trong ThemeProvider");
   return context;
 }
+
+/** Cỡ chữ và giảm chuyển động, nhớ trên máy để không giật khi tải trang. */
+export function setDisplay({ fontSize, reduceMotion }: { fontSize: "S" | "M" | "L"; reduceMotion: boolean }) {
+  localStorage.setItem("la-font", fontSize);
+  localStorage.setItem("la-motion", reduceMotion ? "off" : "on");
+  document.documentElement.dataset.font = fontSize;
+  document.documentElement.dataset.motion = reduceMotion ? "off" : "on";
+}
