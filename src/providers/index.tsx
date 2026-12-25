@@ -2,6 +2,8 @@
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { mapSessionUser } from "@/lib/auth";
+import { Toaster } from "@/components/kit";
+import { clearForget, sessionForgotten } from "@/components/auth/redirect";
 import QueryProvider from "./QueryProvider";
 import ThemeProvider from "./ThemeProvider";
 import { useAuthStore } from "@/stores/useAuthStore";
@@ -63,10 +65,17 @@ function AuthInitializer({ children }: { children: React.ReactNode }) {
       return;
     }
 
+    if (sessionForgotten()) {
+      clearForget();
+      useAuthStore.getState().clearAuth();
+      return;
+    }
+
     const existingToken = localStorage.getItem("token");
     if (existingToken) {
-      applySession(existingToken, localStorage.getItem("refreshToken")).catch(() => {
-        useAuthStore.getState().clearAuth();
+      applySession(existingToken, localStorage.getItem("refreshToken")).catch((err) => {
+        // Mất mạng thì giữ phiên; chỉ đăng xuất khi máy chủ từ chối.
+        if (err?.status === 401 || err?.status === 403) useAuthStore.getState().clearAuth();
       });
     }
   }, []);
@@ -84,6 +93,7 @@ export default function AppProviders({
       <QueryProvider>
         <TooltipProvider>
           <AuthInitializer>{children}</AuthInitializer>
+          <Toaster />
         </TooltipProvider>
       </QueryProvider>
     </ThemeProvider>

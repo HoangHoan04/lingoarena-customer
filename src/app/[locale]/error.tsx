@@ -1,32 +1,36 @@
 "use client"; // Error boundary phải là Client Component
 
-import { useEffect } from "react";
+import { Btn } from "@/components/kit";
+import { ErrorScreen } from "@/components/site/ErrorScreen";
+import { Flag, RotateCw } from "lucide-react";
+import { useEffect, useState } from "react";
 
-export default function Error({ error, retry }: { error: unknown; retry: () => void }) {
+export default function ErrorPage({ error, retry }: { error: unknown; retry: () => void }) {
+  const [at] = useState(() =>
+    new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" }).format(
+      new Date(),
+    ),
+  );
   useEffect(() => {
     console.error(error);
   }, [error]);
 
   return (
-    <div className="min-h-[60vh] flex items-center justify-center px-4">
-      <div className="max-w-md text-center space-y-4">
-        <p className="text-5xl">😵</p>
-        <h1 className="text-2xl font-black">Có lỗi xảy ra</h1>
-        <p className="text-sm text-muted-foreground">
-          Trang này gặp sự cố khi tải. Bạn thử lại, nếu vẫn lỗi hãy quay về trang chủ hoặc báo cho chúng tôi trong mục Hỗ trợ.
-        </p>
-        <div className="flex justify-center gap-2">
-          <button
-            onClick={() => retry()}
-            className="px-4 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-sm"
-          >
+    <ErrorScreen
+      art="paused"
+      code={`Mã lỗi 500, ${at}`}
+      title="Tàu đang dừng ngoài dự kiến"
+      desc="Lỗi nằm ở phía chúng tôi. Câu trả lời đã ghi trên máy sẽ tự gửi lại khi kết nối ổn."
+      actions={
+        <>
+          <Btn icon={RotateCw} onClick={() => retry()}>
             Thử lại
-          </button>
-          <a href="/" className="px-4 py-2 rounded-xl border border-border font-bold text-sm">
-            Về trang chủ
-          </a>
-        </div>
-      </div>
-    </div>
+          </Btn>
+          <Btn kind="sec" icon={Flag} href="/support/new">
+            Báo lỗi
+          </Btn>
+        </>
+      }
+    />
   );
 }

@@ -1,7 +1,12 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
-const privatePaths = ["/dashboard", "/profile", "/notifications", "/classes", "/path", "/login", "/register", "/oauth-callback"];
+const privatePaths = [
+  "/learn", "/review", "/league", "/quests", "/achievements", "/streak", "/shop", "/friends", "/u/",
+  "/profile", "/notifications", "/classes", "/path", "/checkout", "/orders", "/support/tickets",
+  "/practice/history", "/practice/attempts", "/writing/submissions", "/start",
+  "/login", "/register", "/forgot-password", "/oauth-callback", "/offline",
+];
 
 export default function robots(): MetadataRoute.Robots {
   // Chỉ cho máy tìm kiếm lập chỉ mục khi chạy trên tên miền thật

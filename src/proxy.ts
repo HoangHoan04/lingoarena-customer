@@ -5,26 +5,40 @@ import { routing } from "./i18n/routing";
 
 const handleI18nRouting = createMiddleware(routing);
 
+/** Trang cần đăng nhập. Trang luyện thi (/practice/toeic…) và từ vựng vẫn xem được khi chưa đăng nhập. */
 const PROTECTED_PREFIXES = [
-  "/dashboard",
+  "/learn",
+  "/review",
+  "/league",
+  "/quests",
+  "/achievements",
+  "/streak",
+  "/shop",
+  "/friends",
+  "/u",
   "/path",
   "/arena",
   "/profile",
   "/classes",
   "/notifications",
+  "/checkout",
+  "/orders",
+  "/support/tickets",
+  "/practice/history",
+  "/practice/attempts",
+  "/practice/pronunciation",
+  "/writing/submissions",
 ];
 
+const EXAM_LOBBIES = ["toeic", "ielts", "vstep", "aptis", "hsk"];
+
 function isProtectedPath(pathname: string) {
-  if (
-    PROTECTED_PREFIXES.some(
-      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-    )
-  ) {
+  if (PROTECTED_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))) {
     return true;
   }
-  if (pathname.startsWith("/practice/")) return true;
-  if (/^\/courses\/.+\/learn(\/|$)/.test(pathname)) return true;
-  return false;
+  const practice = pathname.match(/^\/practice\/([^/]+)(\/.*)?$/);
+  if (practice) return !EXAM_LOBBIES.includes(practice[1]) || Boolean(practice[2]);
+  return /^\/courses\/.+\/learn(\/|$)/.test(pathname);
 }
 
 export function proxy(request: NextRequest) {
@@ -59,11 +73,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (isAuthPath && token) {
-    const redirectPath = pathnameLocaleSegment
-      ? `/${pathnameLocaleSegment}`
-      : "/";
-    return NextResponse.redirect(new URL(redirectPath, request.url));
+  // Đã đăng nhập thì trang chủ và trang đăng nhập đều dẫn về đường học
+  if ((isAuthPath || pathnameWithoutLocale === "/") && token) {
+    const target = isAuthPath ? request.nextUrl.searchParams.get("redirect") : null;
+    const safe = target?.startsWith("/") && !target.startsWith("//") ? target : null;
+    const prefix = pathnameLocaleSegment ? `/${pathnameLocaleSegment}` : "";
+    return NextResponse.redirect(new URL(safe ?? `${prefix}/learn`, request.url));
   }
 
   return handleI18nRouting(request);
@@ -71,6 +86,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|images|icons|favicon.ico|manifest.webmanifest|manifest.json|robots.txt|sitemap.xml).*)",
+    "/((?!api|_next/static|_next/image|images|icons|favicon.ico|manifest.webmanifest|manifest.json|robots.txt|sitemap.xml|sw.js|icon.svg).*)",
   ],
 };

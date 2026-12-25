@@ -1,54 +1,66 @@
-'use client';
+"use client";
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useMemo, useSyncExternalStore, type ReactNode } from "react";
 
-type Theme = 'light' | 'dark';
+export type ThemeMode = "SYSTEM" | "LIGHT" | "DARK";
+type Theme = "light" | "dark";
 
-interface ThemeContextType {
-  theme: Theme;
-  toggleTheme: () => void;
+const KEY = "theme";
+const listeners = new Set<() => void>();
+
+const media = () => window.matchMedia("(prefers-color-scheme: dark)");
+
+function readMode(): ThemeMode {
+  const v = localStorage.getItem(KEY);
+  return v === "dark" ? "DARK" : v === "light" ? "LIGHT" : "SYSTEM";
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+function apply() {
+  const m = readMode();
+  document.documentElement.classList.toggle("dark", m === "DARK" || (m === "SYSTEM" && media().matches));
+}
 
-export default function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light');
+/** Đổi giao diện sáng, tối hoặc theo máy, nhớ trên trình duyệt này. */
+export function setThemeMode(mode: ThemeMode) {
+  if (mode === "SYSTEM") localStorage.removeItem(KEY);
+  else localStorage.setItem(KEY, mode === "DARK" ? "dark" : "light");
+  apply();
+  listeners.forEach((l) => l());
+}
 
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') as Theme;
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-      setTheme('dark');
-      document.documentElement.classList.add('dark');
-    } else {
-      setTheme('light');
-      document.documentElement.classList.remove('dark');
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    if (theme === 'light') {
-      setTheme('dark');
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      setTheme('light');
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
+function subscribe(cb: () => void) {
+  const on = () => {
+    apply();
+    cb();
   };
+  listeners.add(cb);
+  media().addEventListener("change", on);
+  window.addEventListener("storage", on);
+  return () => {
+    listeners.delete(cb);
+    media().removeEventListener("change", on);
+    window.removeEventListener("storage", on);
+  };
+}
 
-  return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
+const ThemeContext = createContext<{ theme: Theme; mode: ThemeMode; toggleTheme: () => void } | null>(null);
+
+export default function ThemeProvider({ children }: { children: ReactNode }) {
+  const theme = useSyncExternalStore<Theme>(
+    subscribe,
+    () => (document.documentElement.classList.contains("dark") ? "dark" : "light"),
+    () => "light",
   );
+  const mode = useSyncExternalStore<ThemeMode>(subscribe, readMode, () => "SYSTEM");
+  const value = useMemo(
+    () => ({ theme, mode, toggleTheme: () => setThemeMode(theme === "dark" ? "LIGHT" : "DARK") }),
+    [theme, mode],
+  );
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {
   const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
+  if (!context) throw new Error("useTheme phải nằm trong ThemeProvider");
   return context;
 }

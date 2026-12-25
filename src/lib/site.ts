@@ -8,4 +8,4 @@ export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@l
 export const OPERATOR_NAME = process.env.NEXT_PUBLIC_OPERATOR_NAME || "LingoArena";
 
 /** Ngày cập nhật gần nhất của các trang pháp lý. */
-export const LEGAL_UPDATED_AT = "23/12/2026";
+export const LEGAL_UPDATED_AT = "26/12/2026";
