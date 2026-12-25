@@ -623,11 +623,19 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
     setIsCompleted(false);
   };
 
+  // Masked example sentence
+  const maskedExample = useMemo(() => {
+    const raw = currentWord?.examples?.[0]?.sentence || "";
+    if (!raw) return "";
+    const regex = new RegExp(`\\b${targetWord}\\b`, "gi");
+    return raw.replace(regex, "_______");
+  }, [currentWord, targetWord]);
+
   if (!eligibleWords.length || !currentWord) {
     return (
       <div className="rounded-3xl border-2 border-dashed border-slate-200 dark:border-slate-800 p-10 text-center space-y-4">
         <p className="text-slate-500 font-bold">
-          Bộ từ vựng này không có đủ từ thích hợp (độ dài $\ge$ 3 chữ cái) để chơi Word Scramble.
+          Bộ từ vựng này không có đủ từ dài từ 3 chữ cái trở lên để chơi.
         </p>
       </div>
     );
@@ -635,14 +643,6 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
 
   const ipa = formatIpa(currentWord);
   const isMeaningHidden = difficulty === "HARD" && !showMeaningInHard;
-
-  // Masked example sentence
-  const maskedExample = useMemo(() => {
-    const raw = currentWord.examples?.[0]?.sentence || "";
-    if (!raw) return "";
-    const regex = new RegExp(`\\b${targetWord}\\b`, "gi");
-    return raw.replace(regex, "_______");
-  }, [currentWord, targetWord]);
 
   return (
     <div className="w-full rounded-3xl border border-slate-200/90 dark:border-slate-800/80 bg-white dark:bg-slate-900 overflow-hidden">
@@ -656,7 +656,7 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
-                Word Scramble
+                Xáo chữ cái
               </span>
               <span className="text-slate-300 dark:text-slate-700">·</span>
               <span className="text-xs font-bold text-slate-500">

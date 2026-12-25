@@ -2,18 +2,21 @@
 
 import { Btn, ErrorState, Mixed, RouteLine, SkeletonList } from "@/components/kit";
 import { PageHead } from "@/components/shell";
-import { qk } from "@/hooks/useLearn";
+import { qk, useHome } from "@/hooks/useLearn";
 import { isZh, langName, toneOf } from "@/lib/lang";
 import { cn } from "@/lib/utils";
 import { learnApi } from "@/services/v2";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { NoCourse } from "./NoCourse";
 import { JumpModal, type UnitPos } from "./Path";
 
 export function SectionsView() {
   const authed = useAuthStore((s) => s.isAuthenticated);
   const q = useQuery({ queryKey: qk.path(), queryFn: () => learnApi.path(), enabled: authed });
+  const { data: home } = useHome();
+  const noCourse = !!home && !home.course;
   const [jump, setJump] = useState<UnitPos | null>(null);
   const course = q.data?.course;
   const tone = toneOf(course);
@@ -21,9 +24,10 @@ export function SectionsView() {
   const btn = zh ? "plum" : "pri";
   return (
     <>
-      <PageHead back="/learn" title={course ? `Tuyến ${langName(course.toLang)}` : "Tất cả các phần"} />
+      <PageHead back="/learn" title={course ? `Tuyến ${langName(course.toLang).toLowerCase().replace("anh", "Anh").replace("trung", "Trung")}` : "Tất cả các phần"} />
+      {noCourse && <NoCourse />}
       {q.isPending && <SkeletonList rows={4} />}
-      {q.isError && <ErrorState error={q.error} onRetry={() => q.refetch()} />}
+      {q.isError && !noCourse && <ErrorState error={q.error} onRetry={() => q.refetch()} />}
       {q.data && (
         <div className="flex flex-col gap-4">
           {q.data.sections.map((s) => {

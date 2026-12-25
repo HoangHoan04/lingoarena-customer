@@ -377,7 +377,8 @@ export function Finish({
         items={[
           ["XP", r ? `+${r.xp + r.bonusXp}` : "…"],
           ["Đúng", `${accuracy}%`],
-          ["Thời gian", clock(ms / 1000)],
+          // Mở lại một phiên đã làm xong từ trước thì không có thời gian để kể
+          ...(ms >= 5000 ? [["Thời gian", clock(ms / 1000)] as [string, string]] : []),
         ]}
       />
       {!!r?.gems.earned && (

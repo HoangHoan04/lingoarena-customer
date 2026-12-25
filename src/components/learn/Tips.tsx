@@ -21,7 +21,7 @@ export function TipBlocks({ blocks, compact }: { blocks: TipBlock[]; compact?: b
                     <Mixed>{b.title}</Mixed>
                   </H2>
                 )}
-                {b.body.split(/\n{2,}/).map((t, j) => (
+                {(b.body ?? "").split(/\n{2,}/).map((t, j) => (
                   <P key={j} className="text-base whitespace-pre-line">
                     <Mixed>{t}</Mixed>
                   </P>
@@ -38,8 +38,8 @@ export function TipBlocks({ blocks, compact }: { blocks: TipBlock[]; compact?: b
                 )}
                 <Table
                   minWidth={280}
-                  columns={b.headers.map((label) => ({ label }))}
-                  rows={b.rows.map((r) => r.map((c, j) => <Mixed key={j}>{c}</Mixed>))}
+                  columns={(b.headers ?? []).map((label) => ({ label }))}
+                  rows={(b.rows ?? []).map((r) => r.map((c, j) => <Mixed key={j}>{c}</Mixed>))}
                 />
               </section>
             );

@@ -1,6 +1,6 @@
 "use client";
 
-import { Bar, Btn, Card, ErrorState, GuestGate, H2, Notice, P, Segmented, Skeleton, SkeletonList, Tabs, type BarTone } from "@/components/kit";
+import { Bar, Btn, Card, ErrorState, GuestGate, H2, Notice, P, Segmented, Skeleton, SkeletonList, Tabs, type BarTone, useMounted } from "@/components/kit";
 import { PageHead, TwoCol } from "@/components/shell";
 import { useMyCourses } from "@/hooks/useLearn";
 import { Link } from "@/i18n/routing";
@@ -18,7 +18,9 @@ const tone = (v: number): BarTone => (v < 50 ? "bad" : v < 70 ? "gold" : "ok");
 export function PronOverview() {
   const router = useRouter();
   const param = useSearchParams().get("lang");
-  const zh = useMyCourses().data?.find((c) => c.isActive)?.course.toLang === "zh-Hans";
+  const mounted = useMounted();
+  const active = useMyCourses().data?.find((c) => c.isActive)?.course.toLang;
+  const zh = mounted && active === "zh-Hans";
   const lang: Lang = param === "zh" || (!param && zh) ? "zh-Hans" : "en";
   const run = (sound?: string) => `/practice/pronunciation/run?${new URLSearchParams({ ...(lang === "zh-Hans" && { lang: "zh" }), ...(sound && { sound }) })}`;
   const q = useQuery({ queryKey: ["pron", lang], queryFn: () => pronApi.overview(lang) });

@@ -339,7 +339,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-rose-600 dark:text-rose-400">
-                Hangman
+                Đoán chữ
               </span>
               <span className="text-slate-300 dark:text-slate-700">·</span>
               <span className="text-xs font-bold text-slate-500">

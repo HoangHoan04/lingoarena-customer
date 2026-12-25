@@ -246,7 +246,7 @@ export function E16({ ex, finish, locked, ctx }: ViewProps<"E16">) {
             {char}{" "}
           </span>
         )}
-        {show ? `“${meaningVi}”` : `(${meaningVi})`}
+        {show ? `“${meaningVi || pinyin}”` : meaningVi ? `(${meaningVi})` : null}
       </Instruction>
       <div className="flex flex-col lg:flex lg:flex-row lg:items-center lg:items-start gap-4.5 lg:gap-8">
         <div className="flex items-center justify-between w-full lg:hidden">{info}</div>
@@ -255,7 +255,7 @@ export function E16({ ex, finish, locked, ctx }: ViewProps<"E16">) {
           char={char}
           outline={outline}
           className="lg:w-100 max-w-100 mx-auto lg:mx-0"
-          label={`Ô viết chữ ${meaningVi}`}
+          label={`Ô viết chữ ${meaningVi || pinyin}`}
           onStroke={(done, total) => setSt({ done, total })}
           onComplete={(mistakes) => finish({ completed: true, mistakes })}
           onMissing={() => setMissing(true)}
@@ -274,6 +274,9 @@ export function E16({ ex, finish, locked, ctx }: ViewProps<"E16">) {
             </Btn>
             <Btn kind="sec" size={44} icon={outline ? EyeOff : Eye} className="flex-1" onClick={() => setOutline((v) => !v)}>
               {outline ? "Ẩn chữ mờ" : "Hiện chữ mờ"}
+            </Btn>
+            <Btn kind="txt" size={44} onClick={() => finish({ skipped: true })}>
+              Bỏ qua
             </Btn>
           </div>
         )

@@ -1,3 +1,4 @@
+import { Link } from "@/i18n/routing";
 import LegalPage from "@/components/legal/LegalPage";
 import { OPERATOR_NAME, SUPPORT_EMAIL } from "@/lib/site";
 import type { Metadata } from "next";
@@ -14,8 +15,8 @@ export default function OperatingPage() {
       intro={
         <p>
           Quy chế này mô tả cách LingoArena vận hành và các quy tắc chung cho người học, giáo viên và quản trị viên. Quy
-          chế áp dụng cùng với <a href="/terms" className="underline">Điều khoản dịch vụ</a> và{" "}
-          <a href="/privacy" className="underline">Chính sách quyền riêng tư</a>.
+          chế áp dụng cùng với <Link href="/terms" className="underline">Điều khoản dịch vụ</Link> và{" "}
+          <Link href="/privacy" className="underline">Chính sách quyền riêng tư</Link>.
         </p>
       }
       sections={[

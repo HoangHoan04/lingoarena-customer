@@ -9,6 +9,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Flag, Map as MapIcon, Route } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { NoCourse } from "./NoCourse";
 import {
   currentIndex,
   flatUnits,
@@ -47,15 +48,7 @@ export function LearnView() {
   // Chưa chọn khóa nào: đưa sang bước chọn ngôn ngữ
   const noCourse = (home && !home.course) || (q.error as { response?: { status?: number } } | null)?.response?.status === 404;
   if (noCourse) {
-    return (
-      <Empty
-        icon={Route}
-        title="Chọn một tuyến để bắt đầu"
-        action={<Btn href="/start/language">Chọn khóa học</Btn>}
-      >
-        Bạn chưa vào khóa nào. Chọn tiếng Anh hoặc tiếng Trung, mất khoảng một phút.
-      </Empty>
-    );
+    return <NoCourse />;
   }
   if (q.isPending) return <PathSkeleton />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} title="Chưa tải được đường học" />;
