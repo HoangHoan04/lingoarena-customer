@@ -708,7 +708,7 @@ export type AttemptRow = {
   expiresAt?: string;
 };
 export type TeachOverview = {
-  classroom: { id: string; name: string; code?: string };
+  classroom: { id: string; name: string; code?: string; showRanking?: boolean };
   memberCount: number;
   activeThisWeek: number;
   onTimeRate: number | null;
@@ -720,6 +720,8 @@ export type TeachAssignment = {
   id: string;
   title: string;
   assignmentType: string;
+  description?: string;
+  maxScore?: number;
   dueAt?: string;
   submitted: number;
   graded: number;
@@ -744,4 +746,126 @@ export type TeachReportRow = {
   onTimeRate: number | null;
   averageScore: number | null;
   weakest?: string;
+};
+
+/* Khóa học video */
+export type LessonPosition = { seconds?: number; quiz?: { ok: number; total: number } };
+export type LessonProgress = { lessonId: string; status: string; progressPercent: number; lastPositionJson?: LessonPosition | null };
+export type LessonBlock = { id: string; blockType: string; contentJson?: Record<string, unknown> | null; sortOrder: number };
+export type VideoLesson = {
+  id: string;
+  title: string;
+  isPreview: boolean;
+  estimatedMinutes?: number | null;
+  /** Bài chưa mở khóa chỉ có loại khối, không có nội dung. */
+  blockTypes?: string[];
+  blocks?: LessonBlock[];
+};
+export type VideoCourse = {
+  id: string;
+  slug: string;
+  title: string;
+  shortDescription?: string | null;
+  description?: string | null;
+  thumbnailUrl?: string | null;
+  levelFrom?: string | null;
+  levelTo?: string | null;
+  estimatedMinutes?: number | null;
+  enrollmentCount?: number;
+  ratingAvg?: number | string | null;
+  /** null là chủ dự án chưa định giá. */
+  price?: number | string | null;
+  instructorName?: string | null;
+  lessonCount?: number;
+  publishedAt?: string | null;
+  examType?: { id: string; code: string; name: string } | null;
+  sections?: { id: string; title: string; lessons: VideoLesson[] }[];
+  reviews?: { id: string; userId?: string; rating: number; comment?: string | null; createdAt: string; person?: Person | null }[];
+  enrollment?: CourseEnrollment | null;
+  progress?: LessonProgress[];
+};
+export type CourseEnrollment = {
+  id: string;
+  courseId: string;
+  status: string;
+  enrolledAt?: string;
+  course?: VideoCourse;
+  completedLessons?: number;
+  lessonCount?: number;
+  lastLessonId?: string | null;
+};
+export type LessonQuestion = { id: string; person: Person; content: string; createdAt: string; isMine?: boolean; replies?: LessonQuestion[] };
+
+/* Lớp học */
+export type ClassFile = { id: string; name: string; url: string; mimeType?: string };
+export type SubmissionStatus = "submitted" | "late" | "graded" | "pending" | "missing";
+export type ClassAssignment = {
+  id: string;
+  title: string;
+  description?: string | null;
+  assignmentType: "learn_unit" | "assessment" | "writing" | "speaking" | "custom_task" | (string & {});
+  resourceId?: string | null;
+  dueAt: string;
+  maxScore?: number | string | null;
+  allowLate?: boolean;
+  mySubmission?: { id: string; status: SubmissionStatus; score?: number | string | null; submittedAt?: string | null } | null;
+};
+export type SyllabusWeek = { week: number; topic: string; status: "done" | "current" | "upcoming" };
+export type ClassRoom = {
+  id: string;
+  name: string;
+  code: string;
+  schedule?: string | null;
+  meetingLink?: string | null;
+  capacity?: number | null;
+  syllabus?: SyllabusWeek[] | null;
+  showRanking?: boolean;
+  teacher?: Person | null;
+  isTeacher?: boolean;
+  memberCount?: number;
+  openAssignments?: number;
+  nextDueAt?: string | null;
+  onTimeRate?: number | null;
+  assignments?: ClassAssignment[];
+  members?: { id: string; userId: string; person?: Person | null }[];
+};
+export type MyClasses = { memberships: { id: string; classroomId: string; classroom: ClassRoom | null }[]; taught: ClassRoom[] };
+export type ClassRank = { person: Person; xp: number; onTimeRate: number | null; isMe: boolean };
+export type AssignmentDetail = Omit<ClassAssignment, "mySubmission"> & {
+  resourceTitle?: string | null;
+  classroom: { id: string; name: string };
+  teacher?: Person | null;
+  submission: {
+    id: string;
+    status: SubmissionStatus;
+    submittedAt?: string;
+    contentText?: string;
+    assessmentAttemptId?: string;
+    attachments: ClassFile[];
+    score: number | null;
+    teacherFeedback?: string;
+    criteria?: { name: string; score: number; max: number }[];
+    gradedAt?: string;
+  } | null;
+};
+export type TeachAttempt = {
+  attemptId: string;
+  status: string;
+  submittedAt?: string;
+  objectiveScore: number | null;
+  totalScore: number | null;
+  maxTotal: number;
+  suggestedScore: number | null;
+  answers: {
+    attemptQuestionId: string;
+    questionNumber: number;
+    sectionTitle?: string | null;
+    prompt?: string | null;
+    answerText?: string | null;
+    score: number | null;
+    maxScore: number;
+    feedback?: string | null;
+    hasAudio: boolean;
+    grading?: { status: string; graderType: "AI" | "TEACHER" | null } | null;
+  }[];
 };

@@ -210,6 +210,21 @@ export const examApi = {
   errorSummary: () => http.get<{ open: number; resolved: number }>("/user/learning/errors/summary"),
 };
 
+export const classApi = {
+  mine: () => http.get<T.MyClasses>("/user/classroom/me/classes"),
+  join: (code: string) => http.post<T.ClassRoom>("/user/classroom/join", { code: code.trim() }),
+  detail: (id: string) => http.get<T.ClassRoom>(`/user/classroom/${id}`),
+  ranking: (id: string) => http.get<T.ClassRank[] | null>(`/user/classroom/${id}/ranking`),
+  assignment: (id: string) => http.get<T.AssignmentDetail>(`/user/classroom/assignments/${id}`),
+  submit: (id: string, body: { contentText?: string; attemptId?: string; mediaAssetIds?: string[] }) => http.post(`/user/classroom/assignments/${id}/submit`, body),
+  upload: async (id: string, file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    const res = await apiService.post(`/user/classroom/assignments/${id}/files`, form, { headers: { "Content-Type": "multipart/form-data" } });
+    return (res.data as { data: T.ClassFile }).data;
+  },
+};
+
 export const teachApi = {
   leave: (classId: string) => http.post(`/user/classroom/${classId}/leave`),
   announcements: (classId: string) =>
@@ -245,6 +260,25 @@ export const teachApi = {
   ) => http.put(`/user/classroom/teach/submissions/${submissionId}/grade`, body),
   remind: (classId: string, userId: string, message?: string) =>
     http.post(`/user/classroom/${classId}/teach/remind`, { userId, message }),
+  settings: (classId: string, body: Partial<Pick<T.ClassRoom, "meetingLink" | "schedule" | "syllabus">> & { showRanking?: boolean }) => http.put(`/user/classroom/${classId}/teach/settings`, body),
+  attempt: (submissionId: string) => http.get<T.TeachAttempt>(`/user/classroom/teach/submissions/${submissionId}/attempt`),
+  gradeAnswer: (submissionId: string, attemptQuestionId: string, body: { score: number; feedback?: string }) =>
+    http.put<T.TeachAttempt>(`/user/classroom/teach/submissions/${submissionId}/attempt/answers/${attemptQuestionId}/grade`, body),
   report: (classId: string, month: string) =>
     http.get<T.TeachReportRow[]>(`/user/classroom/${classId}/teach/report`, { month }),
+};
+
+export const courseApi = {
+  list: (where: object = {}) => http.page<T.VideoCourse>("/user/course/pagination", 0, 100, where),
+  bySlug: (slug: string) => http.get<T.VideoCourse>(`/user/course/by-slug/${slug}`),
+  mine: () => http.get<T.CourseEnrollment[]>("/user/course/me/enrollments"),
+  enroll: (id: string) => http.post<T.CourseEnrollment>(`/user/course/enroll/${id}`),
+  lesson: (id: string) => http.get<T.VideoLesson>(`/user/course/lessons/${id}`),
+  progress: (id: string, body: { status?: string; progressPercent?: number; lastPositionJson?: T.LessonPosition }) =>
+    http.post<T.LessonProgress>(`/user/course/lessons/${id}/progress`, body),
+  review: (id: string, body: { rating: number; comment?: string }) => http.post(`/user/course/${id}/reviews`, body),
+  questions: (lessonId: string) => http.get<T.LessonQuestion[]>(`/user/course/lessons/${lessonId}/questions`),
+  ask: (lessonId: string, content: string, parentId?: string) =>
+    http.post<T.LessonQuestion[]>(`/user/course/lessons/${lessonId}/questions`, { content, parentId }),
+  removeQuestion: (id: string) => http.del(`/user/course/lesson-questions/${id}`),
 };

@@ -36,6 +36,7 @@ function groups(p: Paper) {
     return { ...g, auto, own, ok, avg, pc: auto.length ? (ok / auto.length) * 100 : avg };
   });
 }
+const SKILL_VI: Record<string, string> = { LISTENING: "Nghe", READING: "Đọc", WRITING: "Viết", SPEAKING: "Nói", GRAMMAR: "Ngữ pháp" };
 const toneOf = (pc: number): BarTone => (pc < 50 ? "bad" : pc < 70 ? "gold" : "ok");
 
 function Waiting({ p, onSkip }: { p: Paper; onSkip: () => void }) {
@@ -127,6 +128,26 @@ export function ExamResult({ id }: { id: string }) {
           ))}
         </Card>
       </div>
+      {!!p.attempt.sectionScores?.length && (
+        <Card className="flex flex-col gap-1">
+          <H2>Quy ra thang điểm {e?.name ?? "của kỳ thi"}</H2>
+          {p.attempt.sectionScores.map((x) => (
+            <ListRow
+              key={x.skillCode}
+              icon={Target}
+              title={x.score != null ? `${SKILL_VI[skillOf(x.skillCode) ?? ""] ?? x.skillCode}: ${x.isApproximate ? `khoảng ${vn(x.score)} trở lên` : vn(x.score)}` : `${SKILL_VI[skillOf(x.skillCode) ?? ""] ?? x.skillCode}: dưới mức thấp nhất trong bảng công bố`}
+              desc={`Đúng ${x.correct} trên ${x.total} câu.${x.nextScore != null && x.nextCorrect != null ? ` Đúng ${x.nextCorrect} câu thì tới ${vn(x.nextScore)}.` : ""}`}
+              right={
+                x.sourceUrl ? (
+                  <a href={x.sourceUrl} target="_blank" rel="noreferrer" className="text-sm font-semibold text-brand underline">
+                    Nguồn
+                  </a>
+                ) : undefined
+              }
+            />
+          ))}
+        </Card>
+      )}
       <Card className="flex flex-col gap-1">
         <H2>Nên làm gì tiếp</H2>
         {weak && weak.pc! < 100 && (
@@ -153,7 +174,9 @@ export function ExamResult({ id }: { id: string }) {
 function OpenAnswer({ slot: s, id }: { slot: Slot; id: string }) {
   const toast = useToastStore((x) => x.addToast);
   const a = s.row.answer?.answerJson as SpeakAnswer | undefined;
-  const f = s.row.answer?.feedbackJson as { generalFeedback?: string; items?: { code: string; name?: string; score?: number; comment?: string }[] } | null | undefined;
+  const g = s.row.grading;
+  const old = s.row.answer?.feedbackJson as { generalFeedback?: string; items?: { code: string; name?: string; score?: number; comment?: string }[] } | null | undefined;
+  const f: { text?: string | null; items?: { code?: string; name?: string; score?: number; max?: number; comment?: string }[] } = g ? { text: g.feedback, items: g.criteria } : { text: old?.generalFeedback, items: old?.items };
   return (
     <>
       <div className="p-4 rounded-[14px] bg-ground text-base leading-[1.7] whitespace-pre-line">{a?.text || a?.transcript || (a?.hasAudio ? "Máy chưa chép được lời, bạn nghe lại bản ghi." : "Bỏ trống")}</div>
@@ -169,15 +192,17 @@ function OpenAnswer({ slot: s, id }: { slot: Slot; id: string }) {
           Điểm ước lượng: <b>{vn(Number(s.row.answer.scoreAwarded))}</b>
         </p>
       )}
-      {f?.items?.map((c) => (
-        <p key={c.code} className="text-[15px] leading-[1.55]">
+      {f.items?.map((c) => (
+        <p key={c.code ?? c.name} className="text-[15px] leading-[1.55]">
           <b>
-            {c.name ?? c.code}: {c.score}
+            {c.name ?? c.code}: {c.score != null ? vn(c.score) : ""}
+            {c.max ? `/${vn(c.max)}` : ""}
           </b>{" "}
           {c.comment}
         </p>
       ))}
-      {f?.generalFeedback && <P>{f.generalFeedback}</P>}
+      {f.text && <P>{f.text}</P>}
+      {g?.graderType && <span className="text-sm text-ink-3">{g.graderType === "TEACHER" ? "Giáo viên chấm" : "AI chấm, điểm chỉ để tham khảo"}</span>}
     </>
   );
 }

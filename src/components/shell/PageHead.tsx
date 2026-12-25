@@ -37,11 +37,11 @@ export function PageHead({
 }
 
 /** Hai cột: nội dung chính rộng, cột phụ hẹp; xếp dọc trên màn nhỏ. */
-export function TwoCol({ children, side, className }: { children: ReactNode; side: ReactNode; className?: string }) {
+export function TwoCol({ children, side, sideFirst, className }: { children: ReactNode; side: ReactNode; /** Trên điện thoại đưa cột phụ lên trước. */ sideFirst?: boolean; className?: string }) {
   return (
     <div className={cn("grid items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]", className)}>
       <div className="flex flex-col gap-6 min-w-0">{children}</div>
-      <aside className="flex flex-col gap-4 xl:gap-6 min-w-0">{side}</aside>
+      <aside className={cn("flex flex-col gap-4 xl:gap-6 min-w-0", sideFirst && "order-first xl:order-none")}>{side}</aside>
     </div>
   );
 }

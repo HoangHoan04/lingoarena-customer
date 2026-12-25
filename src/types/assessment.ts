@@ -44,6 +44,24 @@ export interface AttemptQuestion {
   points: number;
   sortOrder: number;
   answer?: AttemptAnswer | null;
+  grading?: {
+    status: string;
+    graderType: "AI" | "TEACHER" | null;
+    feedback?: string | null;
+    criteria?: { code?: string; name: string; score: number; max: number; comment?: string }[];
+    evaluatedAt?: string | null;
+  } | null;
+}
+export interface SectionScore {
+  skillCode: string;
+  correct: number;
+  total: number;
+  score: number | null;
+  nextScore: number | null;
+  nextCorrect: number | null;
+  /** Nguồn chỉ công bố mức gần đúng: hiện "khoảng ... trở lên", không coi là điểm chính thức. */
+  isApproximate: boolean;
+  sourceUrl?: string | null;
 }
 
 export interface AttemptAnswer {
@@ -73,6 +91,7 @@ export interface AssessmentAttempt {
   assessment?: AssessmentSummary | null;
   attemptSections?: AssessmentSection[];
   attemptQuestions?: AttemptQuestion[];
+  sectionScores?: SectionScore[];
 }
 
 export interface AssessmentPageResponse {
