@@ -69,13 +69,13 @@ export const EXAM_LIST: Exam[] = [
   {
     slug: "hsk",
     code: "HSK",
-    name: "HSK 1 đến 3",
+    name: "HSK 1 đến 6",
     tone: "plum",
     icon: Languages,
     who: "Du học Trung Quốc, đi làm",
-    score: "Đề mới từ 13/12/2026. HSK 1 đạt từ 120 trên 200, HSK 2 và 3 đạt từ 180 trên 300",
-    parts: [p("LISTENING", "Nghe", "20 đến 30 câu", "12 đến 23 phút"), p("READING", "Đọc", "20 đến 30 câu", "20 đến 30 phút"), p("WRITING", "Viết", "10 câu, từ HSK 2", "10 đến 20 phút")],
-    goal: { min: 0, max: 300, step: 5, hint: "HSK 1 tối đa 200, HSK 2 và 3 tối đa 300", preset: 180 },
+    score: "Đề mới từ 13/12/2026. HSK 1 đạt từ 120 trên 200, HSK 2 đến 4 đạt từ 180 trên 300",
+    parts: [p("LISTENING", "Nghe", "20 đến 40 câu", "12 đến 30 phút"), p("READING", "Đọc", "20 đến 40 câu", "20 đến 40 phút"), p("WRITING", "Viết", "Từ HSK 2", "10 đến 45 phút")],
+    goal: { min: 0, max: 300, step: 5, hint: "HSK 1 tối đa 200, các cấp khác tối đa 300", preset: 180 },
   },
 ];
 
@@ -84,6 +84,9 @@ export const HSK_LEVELS = [
   ["HSK 1", "20 câu, 12 phút", "20 câu, 20 phút", "Không có", "120 trên 200"],
   ["HSK 2", "25 câu, 17 phút", "25 câu, 25 phút", "10 câu, 10 phút", "180 trên 300"],
   ["HSK 3", "30 câu, 23 phút", "30 câu, 30 phút", "10 câu, 20 phút", "180 trên 300"],
+  ["HSK 4", "32 câu, 20 phút", "32 câu, 30 phút", "6 câu, 25 phút", "180 trên 300"],
+  ["HSK 5", "35 câu, 25 phút", "35 câu, 35 phút", "2 câu, 40 phút", "Chưa công bố"],
+  ["HSK 6", "40 câu, 30 phút", "40 câu, 40 phút", "2 câu, 45 phút", "Chưa công bố"],
 ];
 
 export const examOf = (v?: string | null) => {

@@ -57,7 +57,7 @@ function Palette({ p, l, at, open, onClose, onGo, onSubmit }: { p: Paper; l: Loc
                       disabled={i < l.locked}
                       aria-label={`Câu ${s.no}${done(s) ? ", đã làm" : ""}${flag ? ", gắn cờ" : ""}`}
                       onClick={() => onGo(s)}
-                      className={cn("h-11 rounded-[10px] text-[15px] font-semibold tabular-nums disabled:opacity-45", flag ? "bg-gold text-[#17203a]" : done(s) ? "bg-brand text-on-brand" : "bg-surface border border-line text-ink-2", now.includes(s.id) && "outline-2 outline-offset-1 outline-brand")}
+                      className={cn("h-11 rounded-[10px] text-[15px] font-semibold tabular-nums disabled:opacity-45", flag ? "bg-gold text-ink-fixed" : done(s) ? "bg-brand text-on-brand" : "bg-surface border border-line text-ink-2", now.includes(s.id) && "outline-2 outline-offset-1 outline-brand")}
                     >
                       {s.no}
                     </button>
@@ -313,7 +313,7 @@ function Hall({ p, id }: { p: Paper; id: string }) {
           </Btn>
           <IconBtn icon={ArrowLeft} label="Câu trước" size={52} className="sm:hidden bg-line-2" disabled={l.at === 0 || p.steps[l.at - 1].section !== step.section} onClick={() => go(l.at - 1)} />
           <div className="hidden sm:block min-w-0 flex-1" />
-          <IconBtn icon={Flag} label={step.slots.every((s) => l.flags.includes(s.id)) ? "Bỏ cờ" : "Gắn cờ"} size={52} aria-pressed={step.slots.every((s) => l.flags.includes(s.id))} className={step.slots.every((s) => l.flags.includes(s.id)) ? "bg-gold text-[#17203a]" : "bg-line-2"} onClick={flag} />
+          <IconBtn icon={Flag} label={step.slots.every((s) => l.flags.includes(s.id)) ? "Bỏ cờ" : "Gắn cờ"} size={52} aria-pressed={step.slots.every((s) => l.flags.includes(s.id))} className={step.slots.every((s) => l.flags.includes(s.id)) ? "bg-gold text-ink-fixed" : "bg-line-2"} onClick={flag} />
           <Btn className="flex-1 sm:flex-none" onClick={next}>
             {l.at + 1 >= p.steps.length ? "Nộp bài" : p.steps[l.at + 1].section !== step.section ? "Xong phần này" : p.steps[l.at + 1].slots.length > 1 ? "Nhóm tiếp" : "Câu tiếp"}
           </Btn>

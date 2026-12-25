@@ -175,7 +175,7 @@ export function ExamReady({ slug }: { slug: string }) {
                 ["drill", "Luyện tập", "Không tính giờ, xem giải thích sau mỗi câu"],
               ] as const
             ).map(([v, t, d]) => (
-              <button key={v} type="button" role="radio" aria-checked={mode === v} onClick={() => setMode(v)} className={cn("flex items-center justify-between gap-3 p-4.5 rounded-[16px] bg-surface text-ink text-left border-2", mode === v ? "border border-brand" : "border-line")}>
+              <button key={v} type="button" role="radio" aria-checked={mode === v} onClick={() => setMode(v)} className={cn("flex items-center justify-between gap-3 p-4.5 rounded-[16px] bg-surface text-ink text-left border-2", mode === v ? "border-brand" : "border-line")}>
                 <span className="flex flex-col gap-1">
                   <span className="text-base font-bold">{t}</span>
                   <span className="text-sm text-ink-2 leading-[1.5]">{d}</span>

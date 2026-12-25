@@ -227,7 +227,7 @@ export function ExamHistory() {
           setCode(v);
           setPage(0);
         }}
-        items={[{ value: "ALL", label: "Tất cả" }, ...EXAM_LIST.flatMap((e) => (e.code === "HSK" ? ["HSK1", "HSK2", "HSK3"].map((c) => ({ value: c, label: `HSK ${c[3]}` })) : [{ value: e.code, label: e.name.split(" ")[0] }]))]}
+        items={[{ value: "ALL", label: "Tất cả" }, ...EXAM_LIST.flatMap((e) => (e.code === "HSK" ? ["HSK1", "HSK2", "HSK3", "HSK4", "HSK5", "HSK6"].map((c) => ({ value: c, label: `HSK ${c[3]}` })) : [{ value: e.code, label: e.name.split(" ")[0] }]))]}
       />
       {q.isPending ? (
         <SkeletonList rows={5} />

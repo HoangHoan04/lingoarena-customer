@@ -1,3 +1,4 @@
+import type { Person } from "./v2";
 import type { PublicQuestion, QuestionLookup } from "./question";
 
 export interface LearningGoal {
@@ -107,6 +108,8 @@ export interface Order {
 }
 
 export interface LeaderboardRow {
+  person?: Person | null;
+  isMe?: boolean;
   id: string;
   rank: number;
   userId: string;

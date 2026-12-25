@@ -3,11 +3,12 @@
 import { Btn, Card, Empty, ErrorState, Field, GuestGate, H2, IconBtn, ListRow, Notice, P, Pills, RouteLine, Segmented, SkeletonList, Table, Tabs, errorMessage } from "@/components/kit";
 import { Pager } from "@/components/review/Items";
 import { PageHead, TwoCol } from "@/components/shell";
+import { useHome } from "@/hooks/useLearn";
 import { EXAM_LIST, examOf } from "@/lib/exams";
 import { cn } from "@/lib/utils";
 import { learningService } from "@/services/learning.service";
 import { questionService } from "@/services/question.service";
-import { examApi, learnApi } from "@/services/v2";
+import { examApi } from "@/services/v2";
 import { useToastStore } from "@/stores/useToastStore";
 import type { LearningGoal, LearningPathItem, UserErrorItem } from "@/types/learning";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -131,7 +132,7 @@ function PathBody({ goal, onEdit }: { goal: LearningGoal; onEdit: () => void }) 
   const qc = useQueryClient();
   const toast = useToastStore((s) => s.addToast);
   const path = useQuery({ queryKey: ["path"], queryFn: () => orNull(learningService.currentPath()) });
-  const due = useQuery({ queryKey: ["learn-home"], queryFn: () => learnApi.home(), retry: 0 });
+  const due = useHome();
   const errs = useQuery({ queryKey: ["errors", false, 0, 3], queryFn: () => learningService.errors(0, 3, false) });
   const e = examOf(goal.examType?.code);
   const done = useMutation({
@@ -173,7 +174,7 @@ function PathBody({ goal, onEdit }: { goal: LearningGoal; onEdit: () => void }) 
           <span>{goal.currentScore ? `Lần gần nhất: ${vn(Number(goal.currentScore))}` : "Chưa có điểm lần trước"}</span>
           <span>Mục tiêu: {vn(Number(goal.targetScore))}</span>
         </div>
-        <RouteLine total={end ? Math.max(2, weeks) : 4} current={end ? week : 1} tone={e?.tone} />
+        <RouteLine total={end ? Math.max(2, weeks) : 4} current={end ? week - 1 : 0} tone={e?.tone} />
         <span className="text-[15px] text-ink-2 leading-[1.5]">{end ? "Mỗi ga là một tuần. Cứ bốn tuần nên làm một đề thi thử để xem mình đang ở đâu." : "Thêm ngày thi để xem lộ trình chia theo tuần."}</span>
       </section>
       <TwoCol
