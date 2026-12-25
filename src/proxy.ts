@@ -8,6 +8,9 @@ const handleI18nRouting = createMiddleware(routing);
 /** Trang cần đăng nhập. Trang luyện thi (/practice/toeic…) và từ vựng vẫn xem được khi chưa đăng nhập. */
 const PROTECTED_PREFIXES = [
   "/learn",
+  "/start/finish",
+  "/placement-test/run",
+  "/placement-test/result",
   "/review",
   "/league",
   "/quests",
@@ -86,6 +89,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|images|icons|favicon.ico|manifest.webmanifest|manifest.json|robots.txt|sitemap.xml|sw.js|icon.svg).*)",
+    "/((?!api|_next/static|_next/image|images|icons|hanzi/|favicon.ico|manifest.webmanifest|manifest.json|robots.txt|sitemap.xml|sw.js|icon.svg).*)",
   ],
 };

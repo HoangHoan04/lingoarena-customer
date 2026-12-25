@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   agentRules: false,
+  // Dữ liệu nét chữ Hán đọc lúc chạy, cần chép vào gói standalone
+  outputFileTracingIncludes: {
+    "/hanzi/[char]": ["./node_modules/hanzi-writer-data/*.json"],
+  },
   experimental: {
     optimizePackageImports: ["lucide-react", "@base-ui/react"],
   },

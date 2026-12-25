@@ -273,3 +273,12 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@keyframes la-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+@utility animate-shake {
+  animation: la-shake 0.2s ease-in-out 2;
+}

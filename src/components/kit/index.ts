@@ -6,3 +6,4 @@ export * from "./overlay";
 export * from "./state";
 export * from "./table";
 export * from "./toaster";
+export * from "./mixed";
