@@ -14,9 +14,10 @@ type Recognition = {
 export type Recording = { base64: string; mimeType: "audio/wav"; url: string; durationMs: number; transcript: string };
 export type Recorder = { stop: () => Promise<Recording>; cancel: () => void };
 
-const RATE = 16000;
-
 function encodeWav(chunks: Float32Array[], from: number) {
+  // Máy chủ nhận tối đa 4 MB, nên bài nói dài hơn 90 giây ghi ở 8 kHz
+  const secs = chunks.reduce((n, c) => n + c.length, 0) / from;
+  const RATE = secs > 90 ? 8000 : 16000;
   const total = chunks.reduce((n, c) => n + c.length, 0);
   const all = new Float32Array(total);
   let o = 0;

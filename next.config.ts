@@ -35,6 +35,13 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "lh3.googleusercontent.com" },
     ],
   },
+  // Đường dẫn bản 1.0 còn nằm trong lộ trình và thông báo cũ
+  async redirects() {
+    return [
+      { source: "/questions", destination: "/exams", permanent: false },
+      { source: "/questions/:path*", destination: "/exams", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

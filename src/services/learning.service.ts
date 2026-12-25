@@ -41,8 +41,8 @@ export const learningService = {
     return extractApiData(res);
   },
 
-  errors: async (skip = 0, take = 10) => {
-    const res = await apiService.post("/user/learning/errors", { skip, take, where: {} });
+  errors: async (skip = 0, take = 10, isResolved?: boolean) => {
+    const res = await apiService.post("/user/learning/errors", { skip, take, where: isResolved === undefined ? {} : { isResolved } });
     return paginationPayload<UserErrorItem>(res);
   },
 

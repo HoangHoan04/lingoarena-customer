@@ -1,3 +1,4 @@
+import apiService from "../api.service";
 import type * as T from "@/types/v2";
 import { http } from "./http";
 
@@ -196,10 +197,16 @@ export const billingApi = {
 };
 
 export const examApi = {
+  saveAudio: (attemptId: string, body: { attemptQuestionId: string; audioBase64: string; mimeType?: string; transcript?: string }) =>
+    http.post<{ audioAssetId: string; transcript: string }>(`/user/assessment/attempts/${attemptId}/audio`, body),
+  audio: async (attemptId: string, attemptQuestionId: string) =>
+    URL.createObjectURL(
+      (await apiService.get(`/user/assessment/attempts/${attemptId}/audio/${attemptQuestionId}`, { responseType: "blob" })).data as Blob,
+    ),
   attempts: (skip: number, take: number, where: { examCode?: string; status?: string } = {}) =>
     http.page<T.AttemptRow>("/user/assessment/me/attempts/pagination", skip, take, where),
   practiceError: (id: string, correct: boolean) =>
-    http.post(`/user/learning/errors/${id}/practice`, { correct }),
+    http.post<{ remainingDays?: number; isResolved?: boolean }>(`/user/learning/errors/${id}/practice`, { correct }),
   errorSummary: () => http.get<{ open: number; resolved: number }>("/user/learning/errors/summary"),
 };
 

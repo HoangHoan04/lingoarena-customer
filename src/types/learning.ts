@@ -52,14 +52,15 @@ export interface UserDailyActivity {
 
 export interface UserErrorItem {
   id: string;
-  questionId: string;
+  questionId?: string | null;
   errorType: string;
-  errorReason?: string | null;
-  userNote?: string | null;
-  wrongCount: number;
-  lastWrongAt: string;
+  sourceType?: string | null;
+  description?: string | null;
+  wrongText?: string | null;
+  correctedText?: string | null;
+  occurrenceCount: number;
+  lastOccurredAt: string;
   isResolved: boolean;
-  question?: PublicQuestion;
 }
 
 export interface ProductPrice {

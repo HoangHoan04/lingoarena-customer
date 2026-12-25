@@ -49,7 +49,7 @@ export const isAnswered = (q: PublicQuestion, a?: PracticeAnswer | null) => {
     case "ESSAY":
       return !!a.text?.trim();
     default:
-      return !!(a.optionKey || a.value || (a as { audioUrl?: string }).audioUrl || a.text);
+      return !!(a.optionKey || a.value || (a as { hasAudio?: boolean }).hasAudio || a.text);
   }
 };
 

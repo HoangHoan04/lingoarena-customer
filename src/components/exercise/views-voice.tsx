@@ -46,6 +46,27 @@ export function VoiceConsent({
   );
 }
 
+/** Hỏi đồng ý ghi âm một lần, rồi mới chạy việc cần micro. */
+export function useVoiceConsent() {
+  const { settings, save } = useSettings();
+  const [next, setNext] = useState<(() => void) | null>(null);
+  const agreed = useRef(false);
+  return {
+    ask: (go: () => void) => (settings.privacy.voiceConsent || agreed.current ? go() : setNext(() => go)),
+    modal: (
+      <VoiceConsent
+        open={!!next}
+        onSkip={() => setNext(null)}
+        onAgree={(keepRecordings) => {
+          agreed.current = true;
+          save.mutate({ privacy: { voiceConsent: true, keepRecordings } }, { onSuccess: () => next?.() });
+          setNext(null);
+        }}
+      />
+    ),
+  };
+}
+
 export function useVoice({ lang, onDone, maxSeconds = 20 }: { lang: string; onDone: (r: Recording) => void; maxSeconds?: number }) {
   const { settings, save } = useSettings();
   const toast = useToastStore((s) => s.addToast);
