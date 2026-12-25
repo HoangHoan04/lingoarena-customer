@@ -6,6 +6,7 @@ import { useSaveWord } from "@/hooks/useSaveWord";
 import { hasHan } from "@/lib/lang";
 import { speak } from "@/lib/speech";
 import { cn } from "@/lib/utils";
+import { formatIpa } from "@/lib/vocab";
 import { dictApi } from "@/services/v2";
 import { vocabularyService } from "@/services/vocabulary.service";
 import { translateService } from "@/services/translate.service";
@@ -27,7 +28,7 @@ async function look(text: string, known: Gloss[]): Promise<Gloss | null> {
     const r = await vocabularyService.paginationWords(0, 10, { keyword: w });
     const forms = [w, w.replace(/s$/, ""), w.replace(/e?d$/, ""), w.replace(/ing$/, ""), w.replace(/ing$/, "e"), w.replace(/ies$/, "y"), w.replace(/es$/, "")];
     const v = r.data.find((x) => forms.includes(x.headword.toLowerCase()));
-    if (v) return { id: v.id, text: v.headword, reading: v.ipaUs || v.ipaUk || undefined, meaningVi: v.meaningVi, pos: posVi(v.partOfSpeech), examples: v.examples?.map((x) => ({ text: x.sentence, translation: x.translation })) };
+    if (v) return { id: v.id, text: v.headword, reading: formatIpa(v) || undefined, meaningVi: v.meaningVi, pos: posVi(v.partOfSpeech), examples: v.examples?.map((x) => ({ text: x.sentence, translation: x.translation })) };
   }
   if (k) return k;
   const t = await translateService.translate({ text, sourceLang: hasHan(text) ? "zh" : "en", targetLang: "vi" }).catch(() => null);

@@ -162,17 +162,17 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
     let clozeAfter = "";
 
     if (chosenType === "EN_TO_VI") {
-      badgeLabel = "Anh ➔ Việt";
+      badgeLabel = "Anh sang Việt";
       promptText = randomWord.headword;
       const ipa = formatIpa(randomWord);
-      if (ipa) promptSubtext = `[${ipa}] · ${randomWord.partOfSpeech || "từ vựng"}`;
+      if (ipa) promptSubtext = `${ipa} · ${randomWord.partOfSpeech || "từ vựng"}`;
 
       options = shuffleArray([
         { id: randomWord.id, text: randomWord.meaningVi, isCorrect: true },
         ...distractors.map((d) => ({ id: d.id, text: d.meaningVi, isCorrect: false })),
       ]);
     } else if (chosenType === "VI_TO_EN") {
-      badgeLabel = "Việt ➔ Anh";
+      badgeLabel = "Việt sang Anh";
       promptText = randomWord.meaningVi;
       if (randomWord.partOfSpeech) promptSubtext = `(${randomWord.partOfSpeech})`;
 
@@ -275,7 +275,7 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
   if (!eligibleWords.length || eligibleWords.length < 4) {
     return (
       <div className="rounded-3xl border border-dashed p-10 text-center text-slate-500">
-        Bộ từ vựng này không có đủ từ thích hợp để chơi Đua Tốc Độ 60 Giây (cần tối thiểu 4 từ).
+        Bộ từ vựng này không có đủ từ thích hợp để chơi Đua 60 giây (cần tối thiểu 4 từ).
       </div>
     );
   }
@@ -285,29 +285,29 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
   // 1. READY SCREEN (Màn hình chuẩn bị)
   if (gameState === "ready") {
     return (
-      <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-12 text-center space-y-8 shadow-2xl relative overflow-hidden">
+      <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-12 text-center space-y-8 relative overflow-hidden">
         {/* Glow effect */}
         <div className="absolute -top-24 -right-24 w-80 h-80 bg-orange-500/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
 
         {/* Icon & Title */}
         <div className="space-y-3 relative z-10">
-          <div className="w-20 h-20 mx-auto rounded-3xl bg-linear-to-tr from-orange-500 to-amber-500 text-white flex items-center justify-center shadow-xl shadow-orange-500/30 animate-pulse">
+          <div className="w-20 h-20 mx-auto rounded-3xl bg-orange-500 text-white flex items-center justify-center animate-pulse">
             <Timer className="size-10" />
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-            Đua Tốc Độ 60 Giây
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+            Đua 60 giây
           </h2>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-lg mx-auto leading-relaxed">
-            Trong 60 giây, trả lời càng nhiều câu hỏi càng tốt. Trả lời đúng liên tiếp để kích hoạt hệ số nhân Combo <strong>x1 ➔ x3</strong>!
+            Trong 60 giây, trả lời càng nhiều câu hỏi càng tốt. Trả lời đúng liên tiếp để kích hoạt hệ số nhân <strong>x1 đến x3</strong>!
           </p>
         </div>
 
         {/* 3 Core Rules Card Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto relative z-10 text-left">
           <div className="p-4 rounded-2xl bg-orange-50/70 dark:bg-slate-800/60 border border-orange-200/60 dark:border-slate-700/60 space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-black uppercase text-orange-600 dark:text-orange-400">
-              <Clock className="size-4" /> 60s Đếm Ngược
+            <div className="flex items-center gap-1.5 text-xs font-bold text-orange-600 dark:text-orange-400">
+              <Clock className="size-4" /> 60 giây đếm ngược
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400">
               Không giới hạn số câu. Tốc độ chuyển câu tức thì không có độ trễ.
@@ -315,20 +315,20 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
           </div>
 
           <div className="p-4 rounded-2xl bg-amber-50/70 dark:bg-slate-800/60 border border-amber-200/60 dark:border-slate-700/60 space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-black uppercase text-amber-600 dark:text-amber-400">
-              <Flame className="size-4" /> Combo x1 ➔ x3
+            <div className="flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400">
+              <Flame className="size-4" /> Nhân điểm x1 đến x3
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              Cứ 3 câu đúng liên tiếp: x1.5 ➔ x2 ➔ x2.5 ➔ x3 điểm. Sai reset về x1.
+              Cứ 3 câu đúng liên tiếp: x1.5, x2, x2.5 rồi x3 điểm. Sai thì về x1.
             </p>
           </div>
 
           <div className="p-4 rounded-2xl bg-purple-50/70 dark:bg-slate-800/60 border border-purple-200/60 dark:border-slate-700/60 space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-black uppercase text-purple-600 dark:text-purple-400">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-purple-600 dark:text-purple-400">
               <Sparkles className="size-4" /> 3 Dạng Đố
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              Xoay vòng ngẫu nhiên: Anh ➔ Việt, Việt ➔ Anh, Điền vào câu.
+              Xoay vòng ngẫu nhiên: Anh sang Việt, Việt sang Anh, Điền vào câu.
             </p>
           </div>
         </div>
@@ -336,7 +336,7 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
         {/* Previous Best Record Badge */}
         {previousBest > 0 && (
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs font-bold text-amber-600 dark:text-amber-400">
-            <Trophy className="size-4 text-amber-500" />
+            <Trophy className="size-4 text-amber-500 dark:text-amber-300" />
             <span>Kỷ lục cao nhất của bạn: <strong>{previousBest} điểm</strong></span>
           </div>
         )}
@@ -346,10 +346,10 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
           <button
             type="button"
             onClick={handleStartGame}
-            className="inline-flex items-center gap-3 px-8 sm:px-10 py-4 rounded-2xl bg-linear-to-r from-orange-500 via-amber-500 to-yellow-500 hover:from-orange-600 hover:to-amber-600 text-white font-black text-base uppercase tracking-wider shadow-xl shadow-orange-500/30 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-3 px-8 sm:px-10 py-4 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-base transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <Play className="size-5 fill-current" />
-            <span>Bắt Đầu Đua Ngay (60s)</span>
+            <span>Bắt đầu</span>
           </button>
         </div>
       </div>
@@ -362,26 +362,26 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
     const difference = score - previousBest;
 
     return (
-      <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-2xl space-y-8 animate-in zoom-in-95 duration-300 relative overflow-hidden text-center">
+      <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 space-y-8 animate-in zoom-in-95 duration-300 relative overflow-hidden text-center">
         {/* Top Celebration */}
         <div className="space-y-3">
-          <div className="w-20 h-20 mx-auto rounded-3xl bg-linear-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-xl shadow-amber-500/25 animate-bounce">
+          <div className="w-20 h-20 mx-auto rounded-3xl bg-amber-400 text-white flex items-center justify-center animate-bounce">
             <Trophy className="size-10" />
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
             Hết Giờ! Đua Tốc Độ Hoàn Thành
           </h2>
 
           {/* Personal Record Notification */}
           {isNewRecord && difference > 0 ? (
-            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-500/10 border-2 border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-black text-sm animate-pulse">
-              <Crown className="size-5 text-emerald-500" />
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-500/10 border-2 border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-bold text-sm animate-pulse">
+              <Crown className="size-5 text-emerald-500 dark:text-emerald-300" />
               <span>KỶ LỤC MỚI! Bạn vừa vượt kỷ lục cũ +{difference} điểm!</span>
             </div>
           ) : previousBest > 0 ? (
             <p className="text-xs font-bold text-slate-400">
-              Kỷ lục cao nhất của bạn: <strong className="text-amber-500">{previousBest} điểm</strong>
+              Kỷ lục cao nhất của bạn: <strong className="text-amber-500 dark:text-amber-300">{previousBest} điểm</strong>
             </p>
           ) : null}
         </div>
@@ -390,30 +390,30 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
           {/* Total Score */}
           <div className="p-4 rounded-2xl bg-orange-50/70 dark:bg-slate-800/60 border border-orange-200/70 dark:border-slate-700 space-y-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-slate-400 block">
               Tổng Điểm
             </span>
-            <span className="text-2xl sm:text-3xl font-black text-orange-600 dark:text-orange-400 font-mono">
+            <span className="text-2xl sm:text-3xl font-bold text-orange-600 dark:text-orange-400 font-mono">
               {score}
             </span>
           </div>
 
           {/* Accuracy */}
           <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-slate-800/60 border border-emerald-200/70 dark:border-slate-700 space-y-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-slate-400 block">
               Đúng / Trả lời
             </span>
-            <span className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
+            <span className="text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400 font-mono">
               {correctCount} / {answeredCount}
             </span>
           </div>
 
           {/* Max Combo */}
           <div className="p-4 rounded-2xl bg-amber-50/70 dark:bg-slate-800/60 border border-amber-200/70 dark:border-slate-700 space-y-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
-              Combo Cao Nhất
+            <span className="text-xs font-bold text-slate-400 block">
+              Chuỗi dài nhất
             </span>
-            <span className="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400 font-mono flex items-center justify-center gap-1">
+            <span className="text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400 font-mono flex items-center justify-center gap-1">
               <Flame className="size-5 fill-current" />
               {maxStreak}
             </span>
@@ -421,10 +421,10 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
 
           {/* Pace */}
           <div className="p-4 rounded-2xl bg-blue-50/70 dark:bg-slate-800/60 border border-blue-200/70 dark:border-slate-700 space-y-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-slate-400 block">
               Tỉ lệ chính xác
             </span>
-            <span className="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400 font-mono">
+            <span className="text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400 font-mono">
               {accuracy}%
             </span>
           </div>
@@ -432,17 +432,17 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
 
         {/* Mini Leaderboard simulation (Bảng xếp hạng tuần) */}
         <div className="p-5 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 max-w-md mx-auto space-y-3 text-left">
-          <div className="flex items-center justify-between text-xs font-black text-slate-700 dark:text-slate-200">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
             <span className="flex items-center gap-1.5">
               <Users className="size-4 text-primary" /> Bảng Xếp Hạng Tuần Này
             </span>
-            <span className="text-slate-400 font-normal text-[11px]">Top Tay Đua</span>
+            <span className="text-slate-400 font-normal text-xs">Top Tay Đua</span>
           </div>
 
           <div className="space-y-1.5 text-xs font-bold">
             <div className="flex items-center justify-between p-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-300">
               <span className="flex items-center gap-2">
-                <Medal className="size-4 text-amber-500" /> 1. Hoàng Minh (Pro)
+                <Medal className="size-4 text-amber-500 dark:text-amber-300" /> 1. Hoàng Minh (Pro)
               </span>
               <span>380 đ</span>
             </div>
@@ -454,9 +454,9 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
             </div>
             <div className="flex items-center justify-between p-2 rounded-xl bg-amber-700/10 text-amber-800 dark:text-amber-400">
               <span className="flex items-center gap-2">
-                <Medal className="size-4 text-amber-700" /> 3. Bạn (Hôm nay)
+                <Medal className="size-4 text-amber-700 dark:text-amber-300" /> 3. Bạn (Hôm nay)
               </span>
-              <span className="text-primary font-black">{Math.max(score, previousBest)} đ</span>
+              <span className="text-primary font-bold">{Math.max(score, previousBest)} đ</span>
             </div>
           </div>
         </div>
@@ -466,7 +466,7 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
           <button
             type="button"
             onClick={handleStartGame}
-            className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl bg-linear-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-black text-sm uppercase tracking-wider shadow-xl shadow-orange-500/25 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <RotateCcw className="size-4" /> Đua Lại Lượt Mới
           </button>
@@ -481,15 +481,15 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
   const isLowTime = timeLeft <= 10;
 
   return (
-    <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 shadow-xl space-y-6 select-none">
+    <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 space-y-6 select-none">
       {/* Top Header: Timer Bar, Combo Multiplier, Live Score */}
       <div className="space-y-3 pb-3 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center justify-between">
           {/* Big Countdown Timer */}
           <div
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl font-mono text-base font-black transition-all ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl font-mono text-base font-bold transition-all ${
               isLowTime
-                ? "bg-rose-500 text-white shadow-lg shadow-rose-500/30 animate-pulse scale-105"
+                ? "bg-rose-500 text-white animate-pulse scale-105"
                 : "bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20"
             }`}
           >
@@ -500,11 +500,11 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
           {/* Dynamic Combo Multiplier Badge */}
           <div className="flex items-center gap-2">
             <div
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl text-xs font-black transition-all ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl text-xs font-bold transition-all ${
                 currentMultiplier >= 3
-                  ? "bg-linear-to-r from-amber-500 to-rose-500 text-white shadow-lg shadow-amber-500/30 animate-bounce"
+                  ? "bg-amber-500 text-white animate-bounce"
                   : currentMultiplier >= 2
-                    ? "bg-linear-to-r from-amber-400 to-orange-500 text-white shadow-md shadow-orange-500/20 scale-105"
+                    ? "bg-amber-400 text-white scale-105"
                     : currentMultiplier > 1
                       ? "bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30"
                       : "bg-slate-100 dark:bg-slate-800 text-slate-400"
@@ -512,13 +512,13 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
             >
               <Flame className="size-4 fill-current" />
               <span>
-                {currentMultiplier > 1 ? `x${currentMultiplier} Nhân Điểm` : `Combo ${streak}/3`}
+                {currentMultiplier > 1 ? `x${currentMultiplier} điểm` : `Chuỗi ${streak}/3`}
               </span>
             </div>
 
             {/* Streak Counter */}
             {streak > 0 && (
-              <span className="text-xs font-mono font-bold text-amber-500">
+              <span className="text-xs font-mono font-bold text-amber-500 dark:text-amber-300">
                 ({streak} câu liên tiếp)
               </span>
             )}
@@ -526,10 +526,10 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
 
           {/* Live Score */}
           <div className="text-right">
-            <span className="text-[11px] font-bold text-slate-400 block uppercase tracking-wider">
+            <span className="text-xs font-bold text-slate-400 block">
               Điểm số
             </span>
-            <span className="text-xl sm:text-2xl font-black text-primary font-mono">
+            <span className="text-xl sm:text-2xl font-bold text-primary font-mono">
               {score}
             </span>
           </div>
@@ -541,7 +541,7 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
             className={`h-full transition-all duration-1000 rounded-full ${
               isLowTime
                 ? "bg-rose-500"
-                : "bg-linear-to-r from-orange-500 via-amber-400 to-emerald-400"
+                : "bg-orange-500"
             }`}
             style={{ width: `${(timeLeft / 60) * 100}%` }}
           />
@@ -551,10 +551,10 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
       {/* Main Question Card Area */}
       <div className="space-y-6">
         {/* Question Prompt Stage */}
-        <div className="text-center py-7 px-4 rounded-3xl bg-linear-to-b from-orange-50/70 via-amber-50/30 to-white dark:from-slate-800/80 dark:via-slate-800/40 dark:to-slate-900 border border-orange-200/60 dark:border-slate-800 space-y-3 relative overflow-hidden shadow-sm">
+        <div className="text-center py-7 px-4 rounded-3xl bg-orange-50/70 dark:bg-slate-800/80 border border-orange-200/60 dark:border-slate-800 space-y-3 relative overflow-hidden">
           {/* Badge Question Type */}
           <div className="flex items-center justify-center">
-            <span className="text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-orange-500/10 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400 border border-orange-500/20">
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-orange-500/10 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400 border border-orange-500/20">
               {currentQuestion.badgeLabel}
             </span>
           </div>
@@ -564,7 +564,7 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
             <div className="space-y-2">
               <p className="text-lg sm:text-2xl font-bold text-slate-800 dark:text-slate-100 max-w-xl mx-auto leading-relaxed">
                 <span>{currentQuestion.clozeBefore}</span>
-                <span className="inline-block px-3 py-1 mx-1.5 rounded-xl border-2 border-dashed border-amber-500 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 font-mono font-black">
+                <span className="inline-block px-3 py-1 mx-1.5 rounded-xl border-2 border-dashed border-amber-500 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 font-mono font-bold">
                   ? ? ?
                 </span>
                 <span>{currentQuestion.clozeAfter}</span>
@@ -578,7 +578,7 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
           ) : (
             // EN_TO_VI or VI_TO_EN Mode
             <div className="space-y-2">
-              <h2 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
+              <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white">
                 {currentQuestion.promptText}
               </h2>
               {currentQuestion.promptSubtext && (
@@ -602,10 +602,10 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
             if (isAnswered) {
               if (option.isCorrect) {
                 btnStyle =
-                  "border-emerald-500 bg-emerald-500 text-white font-black shadow-lg shadow-emerald-500/30 scale-102";
+                  "border-emerald-500 bg-emerald-500 text-white font-bold scale-102";
               } else if (isPicked && !option.isCorrect) {
                 btnStyle =
-                  "border-rose-500 bg-rose-500 text-white font-black shadow-lg shadow-rose-500/30 animate-shake";
+                  "border-rose-500 bg-rose-500 text-white font-bold animate-shake";
               } else {
                 btnStyle = "border-slate-200 dark:border-slate-800 opacity-40";
               }
@@ -617,11 +617,11 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
                 type="button"
                 disabled={isAnswered}
                 onClick={() => handleSelectOption(option)}
-                className={`p-4 min-h-[64px] rounded-2xl border-2 font-bold text-sm sm:text-base transition-all duration-100 flex items-center justify-between gap-3 cursor-pointer select-none active:scale-95 shadow-sm ${btnStyle}`}
+                className={`p-4 min-h-[64px] rounded-2xl border-2 font-bold text-sm sm:text-base transition-all duration-100 flex items-center justify-between gap-3 cursor-pointer select-none active:scale-95 ${btnStyle}`}
               >
                 <div className="flex items-center gap-3">
                   <span
-                    className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 ${
+                    className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${
                       isAnswered && option.isCorrect
                         ? "bg-white/20 text-white"
                         : "bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300"
@@ -644,7 +644,7 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
         </div>
 
         {/* Keyboard shortcut hint */}
-        <p className="text-center text-[11px] font-semibold text-slate-400">
+        <p className="text-center text-xs font-semibold text-slate-400">
           Mẹo: Bấm phím <strong>1, 2, 3, 4</strong> hoặc <strong>A, B, C, D</strong> trên bàn phím để chọn siêu tốc!
         </p>
       </div>

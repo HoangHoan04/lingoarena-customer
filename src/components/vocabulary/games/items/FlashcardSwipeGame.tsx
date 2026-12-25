@@ -333,17 +333,17 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
     const accuracy = Math.round((knownCount / deckQueue.length) * 100);
 
     return (
-      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-2xl space-y-6 animate-in fade-in zoom-in-95 duration-200 max-w-xl mx-auto text-center">
-        <div className="w-20 h-20 rounded-3xl bg-gradient-to-tr from-violet-500 to-indigo-600 text-white flex items-center justify-center mx-auto shadow-xl shadow-indigo-500/30">
+      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 space-y-6 animate-in fade-in zoom-in-95 duration-200 max-w-xl mx-auto text-center">
+        <div className="w-20 h-20 rounded-3xl bg-violet-500 text-white flex items-center justify-center mx-auto">
           <Sparkles className="size-10" />
         </div>
 
         <div className="space-y-1.5">
-          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-            Hoàn Thành Phiên Ôn Tập! 🎉
+          <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            Xong lượt quẹt thẻ
           </h3>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Dữ liệu tự đánh giá đã được ghi nhận để tối ưu hóa chu kỳ lặp lại SRS cho bạn.
+            Phần tự đánh giá này chỉ tính trong ván chơi.
           </p>
         </div>
 
@@ -353,7 +353,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
             <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 block">
               Đã nhớ
             </span>
-            <strong className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
+            <strong className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
               {knownCount}
             </strong>
           </div>
@@ -362,7 +362,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
             <span className="text-xs font-bold text-rose-700 dark:text-rose-300 block">
               Chưa thuộc
             </span>
-            <strong className="text-2xl font-black text-rose-600 dark:text-rose-400">
+            <strong className="text-2xl font-bold text-rose-600 dark:text-rose-400">
               {unknownCount}
             </strong>
           </div>
@@ -371,7 +371,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
             <span className="text-xs font-bold text-amber-700 dark:text-amber-300 block">
               Cần ôn kỹ
             </span>
-            <strong className="text-2xl font-black text-amber-600 dark:text-amber-400">
+            <strong className="text-2xl font-bold text-amber-600 dark:text-amber-400">
               {starredCount}
             </strong>
           </div>
@@ -379,13 +379,13 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
 
         <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 flex items-center justify-between text-xs font-bold">
           <span className="text-slate-500">Tỷ lệ thuộc bài:</span>
-          <span className="text-base font-black text-primary">{accuracy}%</span>
+          <span className="text-base font-bold text-primary">{accuracy}%</span>
         </div>
 
         {/* Review Weak Words Breakdown */}
         {unknownCount + starredCount > 0 && (
           <div className="text-left space-y-2 max-h-48 overflow-y-auto pr-1">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <p className="text-xs font-bold text-slate-400">
               Từ cần củng cố ({unknownCount + starredCount}):
             </p>
             <div className="space-y-1.5">
@@ -394,7 +394,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
                 .map(({ word, status }) => (
                   <div
                     key={word.id}
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-xs shadow-2xs"
+                    className="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-xs"
                   >
                     <div className="flex items-center gap-2">
                       <span
@@ -406,7 +406,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
                         {word.headword}
                       </strong>
                       <span className="text-slate-400 font-mono hidden sm:inline">
-                        [{formatIpa(word)}]
+                        {formatIpa(word)}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -427,7 +427,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
             <button
               type="button"
               onClick={handleReviewWeakWords}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-700 hover:to-amber-700 text-white font-black text-sm cursor-pointer shadow-lg shadow-rose-500/25 transition-all hover:scale-105 active:scale-95"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer transition-all hover:scale-105 active:scale-95"
             >
               <RotateCcw className="size-4" />
               <span>Ôn lại ngay {unknownCount + starredCount} từ này</span>
@@ -439,7 +439,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
             onClick={handleStartNewSession}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-sm cursor-pointer border border-slate-200 dark:border-slate-700 transition-all hover:scale-105 active:scale-95"
           >
-            <Sparkles className="size-4 text-violet-500" />
+            <Sparkles className="size-4 text-violet-500 dark:text-violet-300" />
             <span>Phiên mới (15 từ ngẫu nhiên)</span>
           </button>
         </div>
@@ -451,23 +451,23 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
   const ipa = currentWord ? formatIpa(currentWord) : "";
 
   return (
-    <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-hidden transition-all max-w-xl mx-auto">
+    <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden transition-all max-w-xl mx-auto">
       {/* Top Header & Session Progress */}
       <div className="p-4 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/50 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-xl text-xs font-black uppercase tracking-wider bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20">
+            <span className="px-3 py-1 rounded-xl text-xs font-bold bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20">
               Thẻ {currentIndex + 1} / {deckQueue.length}
             </span>
             <span className="text-xs font-semibold text-slate-400 hidden sm:inline">
-              Ôn tập SRS
+              Quẹt thẻ
             </span>
           </div>
 
           {/* Quick Counter Badges */}
           <div className="flex items-center gap-2">
             <span
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-black bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/60"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/60"
               title="Chưa thuộc (Quẹt Trái)"
             >
               <X className="size-3 stroke-[3]" />
@@ -475,15 +475,15 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
             </span>
 
             <span
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-black bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60"
               title="Cần ôn kỹ (Quẹt Lên)"
             >
-              <Star className="size-3 fill-amber-500 text-amber-500" />
+              <Star className="size-3 fill-amber-500 text-amber-500 dark:text-amber-300" />
               {starredCount}
             </span>
 
             <span
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-black bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60"
               title="Đã nhớ (Quẹt Phải)"
             >
               <Check className="size-3 stroke-[3]" />
@@ -495,7 +495,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
         {/* Progress Bar */}
         <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-violet-500 via-indigo-500 to-emerald-500 transition-all duration-300 rounded-full"
+            className="h-full bg-violet-500 transition-all duration-300 rounded-full"
             style={{ width: `${((currentIndex) / deckQueue.length) * 100}%` }}
           />
         </div>
@@ -505,7 +505,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
       <div className="relative p-5 sm:p-8 flex flex-col items-center justify-center min-h-[440px] select-none touch-none overflow-hidden">
         {/* Flip Tip Notification Banner (enforcing flip before swipe) */}
         {showFlipTip && (
-          <div className="absolute top-2 z-30 px-4 py-2 rounded-2xl bg-indigo-600 text-white text-xs font-bold shadow-lg animate-in fade-in slide-in-from-top-2 duration-200 flex items-center gap-2">
+          <div className="absolute top-2 z-30 px-4 py-2 rounded-2xl bg-indigo-600 text-white text-xs font-bold animate-in fade-in slide-in-from-top-2 duration-200 flex items-center gap-2">
             <Sparkles className="size-4 text-amber-300" />
             <span>Đã lật thẻ! Hãy kiểm tra nghĩa trước khi đánh giá nhé.</span>
           </div>
@@ -514,7 +514,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
         {/* Stacked Card 3 (Bottom) */}
         {thirdWord && (
           <div
-            className="absolute w-[90%] max-w-sm h-88 rounded-3xl bg-slate-100 dark:bg-slate-800/40 border border-slate-200/50 dark:border-slate-700/40 shadow-sm pointer-events-none transition-all duration-300"
+            className="absolute w-[90%] max-w-sm h-88 rounded-3xl bg-slate-100 dark:bg-slate-800/40 border border-slate-200/50 dark:border-slate-700/40 pointer-events-none transition-all duration-300"
             style={{
               transform: "translateY(24px) scale(0.90)",
               opacity: 0.35,
@@ -526,7 +526,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
         {/* Stacked Card 2 (Middle) */}
         {nextWord && (
           <div
-            className="absolute w-[94%] max-w-sm h-88 rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60 shadow-md pointer-events-none transition-all duration-300"
+            className="absolute w-[94%] max-w-sm h-88 rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60 pointer-events-none transition-all duration-300"
             style={{
               transform: isDragging
                 ? `translateY(${12 - Math.min(12, Math.abs(dragX) / 10)}px) scale(${0.95 + Math.min(0.05, Math.abs(dragX) / 2000)})`
@@ -570,34 +570,34 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
             >
               {/* ==================== FRONT FACE ==================== */}
               <div
-                className="absolute inset-0 w-full h-full rounded-3xl p-6 sm:p-7 border-2 border-slate-200/90 dark:border-slate-700/90 bg-white dark:bg-slate-800 flex flex-col justify-between items-center text-center shadow-2xl [backface-visibility:hidden] [WebkitBackfaceVisibility:hidden] overflow-hidden"
+                className="absolute inset-0 w-full h-full rounded-3xl p-6 sm:p-7 border-2 border-slate-200/90 dark:border-slate-700/90 bg-white dark:bg-slate-800 flex flex-col justify-between items-center text-center [backface-visibility:hidden] [WebkitBackfaceVisibility:hidden] overflow-hidden"
               >
                 {/* Front Tinder Stamps */}
                 <div
-                  className="absolute top-6 left-6 z-20 pointer-events-none px-3 py-1.5 rounded-xl border-4 border-emerald-500 text-emerald-600 dark:text-emerald-400 font-black text-lg tracking-wider uppercase -rotate-12 bg-white/95 dark:bg-slate-900/95 shadow-md transition-opacity duration-75"
+                  className="absolute top-6 left-6 z-20 pointer-events-none px-3 py-1.5 rounded-xl border-4 border-emerald-500 text-emerald-600 dark:text-emerald-400 font-bold text-lg -rotate-12 bg-white/95 dark:bg-slate-900/95 transition-opacity duration-75"
                   style={{ opacity: rightOpacity }}
                 >
-                  ĐÃ NHỚ ✓
+                  Đã nhớ
                 </div>
                 <div
-                  className="absolute top-6 right-6 z-20 pointer-events-none px-3 py-1.5 rounded-xl border-4 border-rose-500 text-rose-600 dark:text-rose-400 font-black text-lg tracking-wider uppercase rotate-12 bg-white/95 dark:bg-slate-900/95 shadow-md transition-opacity duration-75"
+                  className="absolute top-6 right-6 z-20 pointer-events-none px-3 py-1.5 rounded-xl border-4 border-rose-500 text-rose-600 dark:text-rose-400 font-bold text-lg rotate-12 bg-white/95 dark:bg-slate-900/95 transition-opacity duration-75"
                   style={{ opacity: leftOpacity }}
                 >
-                  CHƯA THUỘC ✗
+                  Chưa nhớ
                 </div>
                 <div
-                  className="absolute bottom-16 left-1/2 -translate-x-1/2 z-20 pointer-events-none px-3.5 py-1.5 rounded-xl border-4 border-amber-500 text-amber-600 dark:text-amber-400 font-black text-base tracking-wider uppercase bg-white/95 dark:bg-slate-900/95 shadow-md transition-opacity duration-75"
+                  className="absolute bottom-16 left-1/2 -translate-x-1/2 z-20 pointer-events-none px-3.5 py-1.5 rounded-xl border-4 border-amber-500 text-amber-600 dark:text-amber-400 font-bold text-base bg-white/95 dark:bg-slate-900/95 transition-opacity duration-75"
                   style={{ opacity: upOpacity }}
                 >
-                  CẦN ÔN KỸ ⭐
+                  Cần ôn kỹ
                 </div>
 
                 {/* Top Bar on Front */}
                 <div className="w-full flex items-center justify-between text-xs text-slate-400">
-                  <span className="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300">
                     {formatPartOfSpeech(currentWord.partOfSpeech)}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-violet-600 dark:text-violet-400 animate-pulse">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-violet-600 dark:text-violet-400 animate-pulse">
                     <Rotate3D className="size-3.5" />
                     Chạm để lật xem nghĩa
                   </span>
@@ -606,7 +606,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
                 {/* Front Content */}
                 <div className="space-y-3.5 my-auto w-full px-2">
                   {wordImage && (
-                    <div className="relative w-20 h-20 mx-auto rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm">
+                    <div className="relative w-20 h-20 mx-auto rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700">
                       <Image
                         src={wordImage}
                         alt={currentWord.headword}
@@ -619,12 +619,12 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
                   )}
 
                   <div className="space-y-1">
-                    <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+                    <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
                       {currentWord.headword}
                     </h2>
                     {ipa && (
                       <p className="text-sm font-semibold font-mono text-slate-400">
-                        /{ipa}/
+                        {ipa}
                       </p>
                     )}
                   </div>
@@ -640,43 +640,43 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
                 </div>
 
                 {/* Bottom Card Footer hint */}
-                <div className="w-full flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div className="w-full flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <span>← Chưa thuộc</span>
-                  <span className="font-bold text-violet-500">Space: Lật</span>
+                  <span className="font-bold text-violet-500 dark:text-violet-300">Space: Lật</span>
                   <span>Đã nhớ →</span>
                 </div>
               </div>
 
               {/* ==================== BACK FACE ==================== */}
               <div
-                className="absolute inset-0 w-full h-full rounded-3xl p-6 sm:p-7 border-2 border-violet-400/90 bg-gradient-to-b from-violet-50/80 via-white to-violet-50/40 dark:from-violet-950/40 dark:via-slate-900 dark:to-slate-900 flex flex-col justify-between items-center text-center shadow-2xl [backface-visibility:hidden] [WebkitBackfaceVisibility:hidden] overflow-hidden"
+                className="absolute inset-0 w-full h-full rounded-3xl p-6 sm:p-7 border-2 border-violet-400/90 bg-violet-50/80 dark:bg-violet-950/40 flex flex-col justify-between items-center text-center [backface-visibility:hidden] [WebkitBackfaceVisibility:hidden] overflow-hidden"
                 style={{
                   transform: "rotateY(180deg)",
                 }}
               >
                 {/* Back Tinder Stamps */}
                 <div
-                  className="absolute top-6 left-6 z-20 pointer-events-none px-3 py-1.5 rounded-xl border-4 border-emerald-500 text-emerald-600 dark:text-emerald-400 font-black text-lg tracking-wider uppercase -rotate-12 bg-white/95 dark:bg-slate-900/95 shadow-md transition-opacity duration-75"
+                  className="absolute top-6 left-6 z-20 pointer-events-none px-3 py-1.5 rounded-xl border-4 border-emerald-500 text-emerald-600 dark:text-emerald-400 font-bold text-lg -rotate-12 bg-white/95 dark:bg-slate-900/95 transition-opacity duration-75"
                   style={{ opacity: rightOpacity }}
                 >
-                  ĐÃ NHỚ ✓
+                  Đã nhớ
                 </div>
                 <div
-                  className="absolute top-6 right-6 z-20 pointer-events-none px-3 py-1.5 rounded-xl border-4 border-rose-500 text-rose-600 dark:text-rose-400 font-black text-lg tracking-wider uppercase rotate-12 bg-white/95 dark:bg-slate-900/95 shadow-md transition-opacity duration-75"
+                  className="absolute top-6 right-6 z-20 pointer-events-none px-3 py-1.5 rounded-xl border-4 border-rose-500 text-rose-600 dark:text-rose-400 font-bold text-lg rotate-12 bg-white/95 dark:bg-slate-900/95 transition-opacity duration-75"
                   style={{ opacity: leftOpacity }}
                 >
-                  CHƯA THUỘC ✗
+                  Chưa nhớ
                 </div>
                 <div
-                  className="absolute bottom-16 left-1/2 -translate-x-1/2 z-20 pointer-events-none px-3.5 py-1.5 rounded-xl border-4 border-amber-500 text-amber-600 dark:text-amber-400 font-black text-base tracking-wider uppercase bg-white/95 dark:bg-slate-900/95 shadow-md transition-opacity duration-75"
+                  className="absolute bottom-16 left-1/2 -translate-x-1/2 z-20 pointer-events-none px-3.5 py-1.5 rounded-xl border-4 border-amber-500 text-amber-600 dark:text-amber-400 font-bold text-base bg-white/95 dark:bg-slate-900/95 transition-opacity duration-75"
                   style={{ opacity: upOpacity }}
                 >
-                  CẦN ÔN KỸ ⭐
+                  Cần ôn kỹ
                 </div>
 
                 {/* Top Bar on Back */}
                 <div className="w-full flex items-center justify-between text-xs text-slate-400">
-                  <span className="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300">
                     {formatPartOfSpeech(currentWord.partOfSpeech)}
                   </span>
                   <div
@@ -687,7 +687,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
                   >
                     <VocabAudioButton word={currentWord} compact />
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-violet-600 dark:text-violet-400">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-violet-600 dark:text-violet-400">
                     <Rotate3D className="size-3.5" />
                     Mặt sau (Nghĩa)
                   </span>
@@ -695,7 +695,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
 
                 {/* Back Content */}
                 <div className="space-y-3 my-auto w-full px-2">
-                  <h3 className="text-2xl sm:text-3xl font-black text-violet-700 dark:text-violet-300 leading-tight">
+                  <h3 className="text-2xl sm:text-3xl font-bold text-violet-700 dark:text-violet-300 leading-tight">
                     {currentWord.meaningVi}
                   </h3>
 
@@ -712,7 +712,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
                         &ldquo;{currentWord.exampleEn || currentWord.examples?.[0]?.sentence}&rdquo;
                       </p>
                       {(currentWord.exampleVi || currentWord.examples?.[0]?.translation) && (
-                        <p className="text-[11px] text-slate-400">
+                        <p className="text-xs text-slate-400">
                           {currentWord.exampleVi || currentWord.examples?.[0]?.translation}
                         </p>
                       )}
@@ -721,18 +721,18 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
 
                   {/* Collocation chip if available */}
                   {currentWord.collocations && currentWord.collocations.length > 0 && (
-                    <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-violet-100/60 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300">
-                      <Sparkles className="size-3 text-violet-500" />
+                    <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-violet-100/60 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300">
+                      <Sparkles className="size-3 text-violet-500 dark:text-violet-300" />
                       <span>Cụm từ: {currentWord.collocations[0].collocation}</span>
                     </div>
                   )}
                 </div>
 
                 {/* Bottom Card Footer hint */}
-                <div className="w-full flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
-                  <span className="font-bold text-rose-500">← Chưa thuộc</span>
-                  <span className="font-bold text-violet-500">Space: Lật</span>
-                  <span className="font-bold text-emerald-500">Đã nhớ →</span>
+                <div className="w-full flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <span className="font-bold text-rose-500 dark:text-rose-300">← Chưa thuộc</span>
+                  <span className="font-bold text-violet-500 dark:text-violet-300">Space: Lật</span>
+                  <span className="font-bold text-emerald-500 dark:text-emerald-300">Đã nhớ →</span>
                 </div>
               </div>
             </div>
@@ -741,7 +741,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
       </div>
 
       {/* Floating Action Island / Tinder Dock */}
-      <div className="p-4 sm:p-6 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/70 backdrop-blur-sm">
+      <div className="p-4 sm:p-6 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/70">
         <div className="flex items-end justify-center gap-2.5 sm:gap-6 max-w-md mx-auto">
           {/* 1. Undo Button */}
           <div className="flex flex-col items-center gap-1.5">
@@ -749,13 +749,13 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
               type="button"
               disabled={currentIndex === 0 || history.length === 0}
               onClick={handleUndo}
-              className="group relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white dark:bg-slate-800 text-amber-500 dark:text-amber-400 border border-amber-200/80 dark:border-amber-900/60 shadow-md shadow-amber-500/10 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-90 hover:shadow-lg hover:shadow-amber-500/20 disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:scale-100 cursor-pointer"
+              className="group relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white dark:bg-slate-800 text-amber-500 dark:text-amber-400 border border-amber-200/80 dark:border-amber-900/60 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-90 disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:scale-100 cursor-pointer"
               title="Hoàn tác thẻ vừa quẹt (Z hoặc Backspace)"
             >
               <Undo2 className="size-5 transition-transform group-hover:-rotate-45" />
             </button>
-            <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 tracking-tight">
-              Hoàn tác <kbd className="font-mono text-[9px] px-1 py-0.2 rounded bg-slate-200/70 dark:bg-slate-700">Z</kbd>
+            <span className="text-xs font-bold text-slate-400 dark:text-slate-500">
+              Hoàn tác <kbd className="font-mono text-xs px-1 py-0.2 rounded bg-slate-200/70 dark:bg-slate-700">Z</kbd>
             </span>
           </div>
 
@@ -764,13 +764,13 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
             <button
               type="button"
               onClick={() => executeSwipe("left")}
-              className="group relative w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-white dark:bg-slate-800 text-rose-500 hover:text-white hover:bg-gradient-to-tr hover:from-rose-600 hover:to-red-500 border-2 border-rose-200 dark:border-rose-900/80 shadow-xl shadow-rose-500/15 hover:shadow-2xl hover:shadow-rose-500/35 flex items-center justify-center transition-all duration-200 hover:scale-108 active:scale-92 cursor-pointer ring-0 hover:ring-4 hover:ring-rose-500/20"
+              className="group relative w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-white dark:bg-slate-800 text-rose-500 dark:text-rose-300 hover:text-white hover: hover:bg-rose-600 border-2 border-rose-200 dark:border-rose-900/80 flex items-center justify-center transition-all duration-200 hover:scale-108 active:scale-92 cursor-pointer ring-0 hover:ring-4 hover:ring-rose-500/20"
               title="Chưa nhớ - Quẹt Trái (Phím ← hoặc A)"
             >
               <X className="size-8 sm:size-9 stroke-[2.8] transition-transform group-hover:rotate-90 duration-200" />
             </button>
-            <span className="text-[11px] font-black text-rose-600 dark:text-rose-400 tracking-tight">
-              Chưa thuộc <kbd className="font-mono text-[9px] px-1 py-0.2 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-600">A</kbd>
+            <span className="text-xs font-bold text-rose-600 dark:text-rose-400">
+              Chưa thuộc <kbd className="font-mono text-xs px-1 py-0.2 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300">A</kbd>
             </span>
           </div>
 
@@ -779,13 +779,13 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
             <button
               type="button"
               onClick={() => setIsFlipped((f) => !f)}
-              className="group relative w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-gradient-to-tr from-violet-600 to-indigo-600 text-white shadow-lg shadow-indigo-500/25 hover:shadow-xl hover:shadow-indigo-500/40 flex items-center justify-center transition-all duration-200 hover:scale-112 active:scale-90 cursor-pointer ring-0 hover:ring-4 hover:ring-indigo-500/20"
+              className="group relative w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-violet-600 text-white flex items-center justify-center transition-all duration-200 hover:scale-112 active:scale-90 cursor-pointer ring-0 hover:ring-4 hover:ring-indigo-500/20"
               title="Lật thẻ xem nghĩa (Phím Space hoặc Enter)"
             >
               <Rotate3D className="size-6 transition-transform group-hover:rotate-180 duration-300" />
             </button>
-            <span className="text-[10px] font-bold text-violet-600 dark:text-violet-400 tracking-tight">
-              Lật thẻ <kbd className="font-mono text-[9px] px-1 py-0.2 rounded bg-violet-100 dark:bg-violet-950/60 text-violet-700">Space</kbd>
+            <span className="text-xs font-bold text-violet-600 dark:text-violet-400">
+              Lật thẻ <kbd className="font-mono text-xs px-1 py-0.2 rounded bg-violet-100 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300">Space</kbd>
             </span>
           </div>
 
@@ -794,13 +794,13 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
             <button
               type="button"
               onClick={() => executeSwipe("up")}
-              className="group relative w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-white dark:bg-slate-800 text-amber-500 hover:text-white hover:bg-gradient-to-tr hover:from-amber-500 hover:to-yellow-500 border-2 border-amber-200 dark:border-amber-900/80 shadow-lg shadow-amber-500/15 hover:shadow-xl hover:shadow-amber-500/30 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer ring-0 hover:ring-4 hover:ring-amber-500/20"
+              className="group relative w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-white dark:bg-slate-800 text-amber-500 dark:text-amber-300 hover:text-white hover: hover:bg-amber-500 border-2 border-amber-200 dark:border-amber-900/80 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer ring-0 hover:ring-4 hover:ring-amber-500/20"
               title="Đánh dấu cần ôn kỹ sau (Phím ↑ hoặc S)"
             >
               <Star className="size-6 fill-amber-500 group-hover:fill-white transition-transform group-hover:scale-110 duration-200" />
             </button>
-            <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 tracking-tight">
-              Ôn kỹ <kbd className="font-mono text-[9px] px-1 py-0.2 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700">S</kbd>
+            <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
+              Ôn kỹ <kbd className="font-mono text-xs px-1 py-0.2 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">S</kbd>
             </span>
           </div>
 
@@ -809,13 +809,13 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
             <button
               type="button"
               onClick={() => executeSwipe("right")}
-              className="group relative w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-white dark:bg-slate-800 text-emerald-500 hover:text-white hover:bg-gradient-to-tr hover:from-emerald-600 hover:to-teal-500 border-2 border-emerald-200 dark:border-emerald-900/80 shadow-xl shadow-emerald-500/15 hover:shadow-2xl hover:shadow-emerald-500/35 flex items-center justify-center transition-all duration-200 hover:scale-108 active:scale-92 cursor-pointer ring-0 hover:ring-4 hover:ring-emerald-500/20"
+              className="group relative w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-white dark:bg-slate-800 text-emerald-500 dark:text-emerald-300 hover:text-white hover: hover:bg-emerald-600 border-2 border-emerald-200 dark:border-emerald-900/80 flex items-center justify-center transition-all duration-200 hover:scale-108 active:scale-92 cursor-pointer ring-0 hover:ring-4 hover:ring-emerald-500/20"
               title="Đã nhớ - Quẹt Phải (Phím → hoặc D)"
             >
               <Check className="size-8 sm:size-9 stroke-[2.8] transition-transform group-hover:scale-115 duration-200" />
             </button>
-            <span className="text-[11px] font-black text-emerald-600 dark:text-emerald-400 tracking-tight">
-              Đã nhớ <kbd className="font-mono text-[9px] px-1 py-0.2 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700">D</kbd>
+            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              Đã nhớ <kbd className="font-mono text-xs px-1 py-0.2 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">D</kbd>
             </span>
           </div>
         </div>

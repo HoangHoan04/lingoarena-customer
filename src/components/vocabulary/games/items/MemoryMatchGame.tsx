@@ -189,11 +189,11 @@ export default function MemoryMatchGame({ words, onFinish }: GameProps) {
   const isCompleted = matchedWordIds.size === eligibleWords.length && eligibleWords.length > 0;
 
   return (
-    <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 shadow-xl space-y-6">
+    <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 space-y-6">
       {/* Header HUD: Matches, Lives Hearts, Score */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-3">
-          <span className="text-xs font-black uppercase tracking-wider text-pink-500">
+          <span className="text-xs font-bold text-pink-500 dark:text-pink-300">
             Ghép đúng: {matchedWordIds.size} / {eligibleWords.length} cặp
           </span>
           <span className="text-slate-300 dark:text-slate-700">·</span>
@@ -213,7 +213,7 @@ export default function MemoryMatchGame({ words, onFinish }: GameProps) {
                   key={i}
                   className={`size-4 sm:size-5 transition-all duration-300 ${
                     hasLife
-                      ? "text-rose-500 fill-rose-500 scale-100 drop-shadow-xs"
+                      ? "text-rose-500 dark:text-rose-300 fill-rose-500 scale-100 drop-shadow-xs"
                       : "text-slate-300 dark:text-slate-700 scale-90"
                   }`}
                 />
@@ -229,17 +229,17 @@ export default function MemoryMatchGame({ words, onFinish }: GameProps) {
 
       {/* 10s Preview Announcement Banner */}
       {isPreviewing && (
-        <div className="p-4 sm:p-5 rounded-3xl bg-linear-to-r from-amber-500/15 via-pink-500/15 to-purple-500/15 border-2 border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 animate-in fade-in duration-300">
+        <div className="p-4 sm:p-5 rounded-3xl bg-amber-500/15 border-2 border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 animate-in fade-in duration-300">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-black text-lg shadow-md shadow-amber-500/20 animate-pulse">
+            <div className="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold text-lg animate-pulse">
               <Eye className="size-6" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
                   Giai đoạn ghi nhớ mặt thẻ
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-black">
+                <span className="px-2 py-0.5 rounded-full bg-amber-500 text-white text-xs font-bold">
                   {previewTimer}s
                 </span>
               </div>
@@ -252,7 +252,7 @@ export default function MemoryMatchGame({ words, onFinish }: GameProps) {
           <button
             type="button"
             onClick={handleStartImmediately}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white text-xs font-black shadow-md shadow-primary/20 cursor-pointer transition-transform hover:scale-102 shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-on-brand text-xs font-bold cursor-pointer transition-transform hover:scale-102 shrink-0"
           >
             <Play className="size-3.5 fill-current" />
             <span>Bắt đầu ngay</span>
@@ -262,16 +262,16 @@ export default function MemoryMatchGame({ words, onFinish }: GameProps) {
 
       {/* Out of Lives (Game Over) Banner */}
       {isGameOver && (
-        <div className="p-6 rounded-3xl bg-linear-to-r from-rose-600 to-red-700 text-white shadow-xl text-center space-y-3 animate-in zoom-in-95 duration-300">
+        <div className="p-6 rounded-3xl bg-rose-600 text-white text-center space-y-3 animate-in zoom-in-95 duration-300">
           <Skull className="size-12 mx-auto text-rose-200" />
-          <h3 className="text-2xl font-black">Hết Trái Tim Cơ Hội!</h3>
+          <h3 className="text-2xl font-bold">Hết lượt sai</h3>
           <p className="text-xs sm:text-sm text-rose-100">
             Bạn đã dùng hết {MAX_LIVES} lượt đoán sai. Bạn ghép được {matchedWordIds.size} / {eligibleWords.length} cặp.
           </p>
           <button
             type="button"
             onClick={initGame}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-rose-800 text-xs font-black shadow-md hover:bg-slate-100 cursor-pointer transition-transform hover:scale-102"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-rose-800 text-xs font-bold hover:bg-slate-100 cursor-pointer transition-transform hover:scale-102"
           >
             <RotateCcw className="size-4" /> Thử lại với 10s ghi nhớ mới
           </button>
@@ -293,18 +293,18 @@ export default function MemoryMatchGame({ words, onFinish }: GameProps) {
               onClick={() => handleCardClick(card)}
               className={`h-24 sm:h-28 rounded-2xl sm:rounded-3xl p-3 flex flex-col items-center justify-center text-center font-bold text-xs sm:text-sm border-2 transition-all duration-300 select-none cursor-pointer ${
                 isMatched
-                  ? "border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 opacity-70 shadow-2xs scale-98"
+                  ? "border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 opacity-70 scale-98"
                   : isFlipped
                     ? isPreviewing
-                      ? "border-amber-400/80 bg-amber-50/70 dark:bg-amber-950/30 text-slate-800 dark:text-slate-100 shadow-sm"
-                      : "border-primary bg-primary/10 text-primary dark:text-[#7b9bee] shadow-md scale-102"
-                    : "border-slate-200/90 dark:border-slate-800 bg-linear-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 hover:border-pink-400 hover:scale-102 shadow-2xs"
+                      ? "border-amber-400/80 bg-amber-50/70 dark:bg-amber-950/30 text-slate-800 dark:text-slate-100"
+                      : "border-primary bg-primary/10 text-primary dark:text-[#7b9bee] scale-102"
+                    : "border-slate-200/90 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 hover:border-pink-400 hover:scale-102"
               }`}
             >
               {isFlipped ? (
                 <div className="space-y-1">
                   <span
-                    className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded-full ${
+                    className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${
                       card.kind === "headword"
                         ? "bg-primary/20 text-primary"
                         : "bg-amber-500/20 text-amber-700 dark:text-amber-300"
@@ -312,12 +312,12 @@ export default function MemoryMatchGame({ words, onFinish }: GameProps) {
                   >
                     {card.kind === "headword" ? "Từ vựng" : "Nghĩa"}
                   </span>
-                  <p className="line-clamp-2 font-black text-slate-900 dark:text-white">
+                  <p className="line-clamp-2 font-bold text-slate-900 dark:text-white">
                     {card.text}
                   </p>
                 </div>
               ) : (
-                <div className="w-8 h-8 rounded-full bg-slate-300/40 dark:bg-slate-700/50 flex items-center justify-center font-black text-slate-400">
+                <div className="w-8 h-8 rounded-full bg-slate-300/40 dark:bg-slate-700/50 flex items-center justify-center font-bold text-slate-400">
                   ?
                 </div>
               )}

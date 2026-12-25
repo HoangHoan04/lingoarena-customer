@@ -325,7 +325,7 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
 
       setFeedback({
         type: "success",
-        message: `🎉 Chính xác! Bạn đã ghép đúng từ "${targetWord}" (+${earned} điểm)!`,
+        message: `Chính xác! Bạn đã ghép đúng từ "${targetWord}" (+${earned} điểm)!`,
       });
 
       // Auto advance after 1.2 seconds
@@ -645,17 +645,17 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
   }, [currentWord, targetWord]);
 
   return (
-    <div className="w-full rounded-3xl border border-slate-200/90 dark:border-slate-800/80 bg-white dark:bg-slate-900 shadow-xl overflow-hidden">
+    <div className="w-full rounded-3xl border border-slate-200/90 dark:border-slate-800/80 bg-white dark:bg-slate-900 overflow-hidden">
       {/* 1. Header Toolbar */}
       <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-3">
         {/* Left info badge */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-inner">
+          <div className="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
             <Shuffle className="size-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+              <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
                 Word Scramble
               </span>
               <span className="text-slate-300 dark:text-slate-700">·</span>
@@ -684,7 +684,7 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
                   }}
                   className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                     difficulty === lvl
-                      ? "bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-400 shadow-2xs font-black"
+                      ? "bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-400 font-bold"
                       : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
                   }`}
                 >
@@ -701,16 +701,16 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
           </div>
 
           {/* Streak Combo Badge */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-black">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold">
             <Flame
-              className={`size-4 ${streak > 0 ? "text-amber-500 fill-amber-500 animate-pulse" : "text-slate-400"}`}
+              className={`size-4 ${streak > 0 ? "text-amber-500 dark:text-amber-300 fill-amber-500 animate-pulse" : "text-slate-400"}`}
             />
-            <span>{streak} Streak</span>
+            <span>{streak} liên tiếp</span>
           </div>
 
           {/* Score Badge */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300 text-xs font-black">
-            <Zap className="size-4 text-blue-500 fill-blue-500" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300 text-xs font-bold">
+            <Zap className="size-4 text-blue-500 dark:text-blue-300 fill-blue-500" />
             <span>{score} Điểm</span>
           </div>
         </div>
@@ -753,13 +753,13 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
       <div className="p-4 sm:p-6 lg:p-8 space-y-6">
         {/* Victory Completion Dialog */}
         {isCompleted && (
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-amber-50 to-white dark:from-amber-950/30 dark:to-slate-900 border-2 border-amber-400 dark:border-amber-700/80 text-center space-y-4 shadow-xl animate-in zoom-in-95 duration-200">
-            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-amber-400 to-yellow-300 text-amber-950 flex items-center justify-center mx-auto shadow-lg shadow-amber-500/30">
+          <div className="p-6 sm:p-8 rounded-3xl bg-amber-50 dark:bg-amber-950/30 border-2 border-amber-400 dark:border-amber-700/80 text-center space-y-4 animate-in zoom-in-95 duration-200">
+            <div className="w-16 h-16 rounded-3xl bg-amber-400 text-amber-950 flex items-center justify-center mx-auto">
               <Trophy className="size-8 fill-current" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-xl sm:text-2xl font-black text-amber-900 dark:text-amber-300">
-                Chúc Mừng Bạn Đã Phá Đảo Word Scramble! 🎉
+              <h3 className="text-xl sm:text-2xl font-bold text-amber-900 dark:text-amber-300">
+                Bạn đã ghép xong
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                 Bạn đã sắp xếp thành công toàn bộ {eligibleWords.length} câu đố từ vựng!
@@ -768,20 +768,20 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
 
             <div className="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
               <div className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span className="text-[11px] text-slate-400 block font-medium">Từ giải đúng</span>
-                <strong className="text-base font-black text-emerald-600 font-mono">
+                <span className="text-xs text-slate-400 block font-medium">Từ giải đúng</span>
+                <strong className="text-base font-bold text-emerald-600 dark:text-emerald-300 font-mono">
                   {correctWordsCount}/{eligibleWords.length}
                 </strong>
               </div>
               <div className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span className="text-[11px] text-slate-400 block font-medium">Streak đỉnh nhất</span>
-                <strong className="text-base font-black text-amber-600 font-mono">
+                <span className="text-xs text-slate-400 block font-medium">Chuỗi đỉnh nhất</span>
+                <strong className="text-base font-bold text-amber-600 dark:text-amber-300 font-mono">
                   {maxStreak}
                 </strong>
               </div>
               <div className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span className="text-[11px] text-slate-400 block font-medium">Tổng điểm</span>
-                <strong className="text-base font-black text-blue-600 font-mono">
+                <span className="text-xs text-slate-400 block font-medium">Tổng điểm</span>
+                <strong className="text-base font-bold text-blue-600 dark:text-blue-300 font-mono">
                   {score}
                 </strong>
               </div>
@@ -791,7 +791,7 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
               <button
                 type="button"
                 onClick={handleRestart}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-amber-950 font-black text-sm cursor-pointer shadow-lg shadow-amber-500/25 transition-all hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-amber-950 font-bold text-sm cursor-pointer transition-all hover:scale-105 active:scale-95"
               >
                 <RotateCcw className="size-4" />
                 <span>Chơi lại ván mới</span>
@@ -803,7 +803,7 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
         {/* Clue Prompt & Image Card */}
         <div className="p-5 sm:p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 space-y-3 relative">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+            <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
               Gợi ý nghĩa & ngữ cảnh
             </span>
             <div className="flex items-center gap-2">
@@ -816,7 +816,7 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
             {!isMeaningHidden && currentWord && (
               <VocabWordImage
                 word={currentWord}
-                className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0 relative shadow-sm"
+                className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0 relative"
               />
             )}
 
@@ -836,7 +836,7 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
                         message: "Đã mở nghĩa tiếng Việt & ảnh minh họa (-5 điểm)",
                       });
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300 text-xs font-bold border border-amber-300 dark:border-amber-700 cursor-pointer shadow-2xs transition-all"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300 text-xs font-bold border border-amber-300 dark:border-amber-700 cursor-pointer transition-all"
                   >
                     <Eye className="size-3.5" />
                     <span>Xem gợi ý nghĩa & hình ảnh (-5đ)</span>
@@ -844,15 +844,15 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
                 </div>
               ) : (
                 <div className="space-y-1">
-                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
                     {currentWord.meaningVi}
                   </h3>
                   <p className="text-xs text-slate-500">
                     Từ loại:{" "}
-                    <strong className="uppercase text-slate-700 dark:text-slate-300">
+                    <strong className="text-slate-700 dark:text-slate-300">
                       {currentWord.partOfSpeech || "từ vựng"}
                     </strong>{" "}
-                    {ipa && `· [${ipa}]`}
+                    {ipa && `· ${ipa}`}
                   </p>
                   {maskedExample && (
                     <p className="text-xs text-slate-500 italic mt-1 max-w-xl">
@@ -897,7 +897,7 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
           <div
             className={`flex flex-wrap gap-2 sm:gap-3 justify-center p-4 sm:p-6 rounded-3xl border-2 transition-all min-h-[92px] items-center ${
               isSolved
-                ? "border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/20 shadow-lg shadow-emerald-500/10"
+                ? "border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/20"
                 : isWrong
                   ? "border-rose-400 bg-rose-500/10 animate-shake"
                   : "border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/30"
@@ -924,13 +924,13 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
                       });
                     }
                   }}
-                  className={`w-12 h-15 sm:w-15 sm:h-18 rounded-2xl flex flex-col items-center justify-center font-black text-xl sm:text-3xl transition-all duration-200 select-none relative ${
+                  className={`w-12 h-15 sm:w-15 sm:h-18 rounded-2xl flex flex-col items-center justify-center font-bold text-xl sm:text-3xl transition-all duration-200 select-none relative ${
                     placed
                       ? isSolved
-                        ? "bg-gradient-to-tr from-emerald-500 to-teal-400 text-white shadow-md shadow-emerald-500/30 scale-105"
+                        ? " bg-emerald-500 text-white scale-105"
                         : isLocked
-                          ? "bg-amber-100 dark:bg-amber-950/80 border-2 border-amber-400 text-amber-900 dark:text-amber-200 shadow-sm"
-                          : "bg-white dark:bg-slate-800 border-2 border-primary dark:border-[#7b9bee] text-primary dark:text-[#7b9bee] hover:border-rose-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer shadow-md active:scale-95"
+                          ? "bg-amber-100 dark:bg-amber-950/80 border-2 border-amber-400 text-amber-900 dark:text-amber-200"
+                          : "bg-white dark:bg-slate-800 border-2 border-primary dark:border-[#7b9bee] text-primary dark:text-[#7b9bee] hover:border-rose-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer active:scale-95"
                       : "border-2 border-dashed border-slate-300 dark:border-slate-700 bg-transparent text-slate-300"
                   }`}
                   title={
@@ -946,7 +946,7 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
                   )}
                   <span className="font-mono">{placed ? placed.char : ""}</span>
                   {!placed && (
-                    <span className="text-[10px] font-sans text-slate-400 dark:text-slate-600 font-bold">
+                    <span className="text-xs font-sans text-slate-400 dark:text-slate-600 font-bold">
                       {index + 1}
                     </span>
                   )}
@@ -989,10 +989,10 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
                     char: entry.char,
                   });
                 }}
-                className={`w-12 h-14 sm:w-15 sm:h-18 rounded-2xl font-black text-xl sm:text-3xl transition-all duration-150 select-none shadow-sm ${
+                className={`w-12 h-14 sm:w-15 sm:h-18 rounded-2xl font-bold text-xl sm:text-3xl transition-all duration-150 select-none ${
                   entry.used
                     ? "border-2 border-slate-200 dark:border-slate-800 bg-slate-100/50 dark:bg-slate-800/30 text-transparent opacity-20 cursor-default"
-                    : "border-2 border-b-4 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:border-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:-translate-y-1 active:translate-y-0 active:scale-95 cursor-pointer shadow-md"
+                    : "border-2 border-b-4 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:border-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:-translate-y-1 active:translate-y-0 active:scale-95 cursor-pointer"
                 }`}
               >
                 <span className="font-mono">{entry.used ? "" : entry.char}</span>
@@ -1012,9 +1012,9 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
               type="button"
               onClick={handleRevealFirstLetter}
               disabled={isSolved || placedSlots[0]?.isLocked}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700 text-xs font-bold transition-all cursor-pointer disabled:opacity-40 shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700 text-xs font-bold transition-all cursor-pointer disabled:opacity-40"
             >
-              <KeyRound className="size-3.5 text-amber-500" />
+              <KeyRound className="size-3.5 text-amber-500 dark:text-amber-300" />
               <span>Chữ cái đầu (-10đ)</span>
             </button>
 
@@ -1023,9 +1023,9 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
               type="button"
               onClick={handleSuggestNextLetter}
               disabled={isSolved || placedSlots.every((s) => s?.isLocked)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-700 text-xs font-bold transition-all cursor-pointer disabled:opacity-40 shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-700 text-xs font-bold transition-all cursor-pointer disabled:opacity-40"
             >
-              <Lightbulb className="size-3.5 text-blue-500" />
+              <Lightbulb className="size-3.5 text-blue-500 dark:text-blue-300" />
               <span>Chữ kế tiếp (-15đ)</span>
             </button>
 
@@ -1048,7 +1048,7 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
                 type="button"
                 onClick={verifySpelling}
                 disabled={placedSlots.some((s) => s === null)}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-amber-950 text-xs font-black shadow-md shadow-amber-500/20 cursor-pointer transition-transform hover:scale-102 active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-amber-950 text-xs font-bold cursor-pointer transition-transform hover:scale-102 active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
               >
                 <Check className="size-4" />
                 <span>Kiểm tra từ này</span>
@@ -1057,7 +1057,7 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
               <button
                 type="button"
                 onClick={handleNextWord}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-md shadow-emerald-600/20 cursor-pointer transition-transform hover:scale-102 active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer transition-transform hover:scale-102 active:scale-95"
               >
                 <span>
                   {currentIndex + 1 < eligibleWords.length
@@ -1071,15 +1071,15 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
         </div>
 
         {/* Bottom instructions badge */}
-        <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2">
+        <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Sparkles className="size-3.5 text-amber-500 shrink-0" />
+            <Sparkles className="size-3.5 text-amber-500 dark:text-amber-300 shrink-0" />
             <span>
-              Mẹo: Bạn có thể gõ trực tiếp từ bàn phím <kbd className="px-1 py-0.5 rounded bg-white dark:bg-slate-700 border text-[10px] font-mono">A-Z</kbd>, phím <kbd className="px-1 py-0.5 rounded bg-white dark:bg-slate-700 border text-[10px] font-mono">Backspace</kbd> để gỡ chữ, hoặc kéo thả các khối vào ô trống!
+              Mẹo: Bạn có thể gõ trực tiếp từ bàn phím <kbd className="px-1 py-0.5 rounded bg-white dark:bg-slate-700 border text-xs font-mono">A-Z</kbd>, phím <kbd className="px-1 py-0.5 rounded bg-white dark:bg-slate-700 border text-xs font-mono">Backspace</kbd> để gỡ chữ, hoặc kéo thả các khối vào ô trống!
             </span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="text-[10px] uppercase font-bold text-slate-400">
+            <span className="text-xs font-bold text-slate-400">
               Kiểm tra tự động:
             </span>
             <input

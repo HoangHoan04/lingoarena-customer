@@ -7,6 +7,7 @@ import { useSaveWord } from "@/hooks/useSaveWord";
 import { Link } from "@/i18n/routing";
 import { hasHan } from "@/lib/lang";
 import { speak } from "@/lib/speech";
+import { formatIpa } from "@/lib/vocab";
 import { dictApi, reviewApi } from "@/services/v2";
 import { vocabularyService } from "@/services/vocabulary.service";
 import { useAuthStore } from "@/stores/useAuthStore";
@@ -172,7 +173,7 @@ export function NotebookView() {
                     </h2>
                     <IconBtn icon={Volume2} label={`Nghe ${w.headword}`} className="bg-brand-soft text-brand" onClick={() => speak(w.headword, hasHan(w.headword) ? "zh-Hans" : "en", { url: w.audioUsUrl || w.audioUkUrl || undefined })} />
                   </div>
-                  {(w.ipaUs || w.ipaUk) && <span className="text-sm text-ink-3">{w.ipaUs || w.ipaUk}</span>}
+                  {formatIpa(w) && <span className="text-sm text-ink-3">{formatIpa(w)}</span>}
                   <span className="text-base font-semibold">{w.meaningVi}</span>
                   {ex && (
                     <p className="text-[15px] leading-[1.55] text-ink-2">

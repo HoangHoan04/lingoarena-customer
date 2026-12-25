@@ -120,10 +120,10 @@ export default function ListenTypeGame({ words, onFinish }: GameProps) {
   if (isGameOver) {
     return (
       <div className="rounded-3xl border border-rose-200 dark:border-rose-900 bg-rose-50/50 dark:bg-rose-950/20 p-8 text-center space-y-4">
-        <div className="w-16 h-16 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-600 flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-300 flex items-center justify-center mx-auto">
           <Skull className="size-8" />
         </div>
-        <h3 className="text-xl font-black text-rose-600 dark:text-rose-400">
+        <h3 className="text-xl font-bold text-rose-600 dark:text-rose-400">
           Hết trái tim cơ hội!
         </h3>
         <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
@@ -141,7 +141,7 @@ export default function ListenTypeGame({ words, onFinish }: GameProps) {
               setIsAnswered(false);
               setTypedInput("");
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer shadow-lg shadow-rose-500/20 transition-all hover:scale-105"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer transition-all hover:scale-105"
           >
             <RotateCcw className="size-4" /> Thử lại
           </button>
@@ -153,10 +153,10 @@ export default function ListenTypeGame({ words, onFinish }: GameProps) {
   const ipa = formatIpa(currentWord);
 
   return (
-    <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 shadow-xl space-y-6">
+    <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-        <span className="text-xs font-black uppercase tracking-wider text-blue-500">
+        <span className="text-xs font-bold text-blue-500 dark:text-blue-300">
           Câu {currentIndex + 1} / {eligibleWords.length}
         </span>
         <div className="flex items-center gap-3">
@@ -166,7 +166,7 @@ export default function ListenTypeGame({ words, onFinish }: GameProps) {
                 key={i}
                 className={`size-4 transition-all ${
                   i < lives
-                    ? "text-rose-500 fill-rose-500 scale-100"
+                    ? "text-rose-500 dark:text-rose-300 fill-rose-500 scale-100"
                     : "text-slate-300 dark:text-slate-700 scale-90"
                 }`}
               />
@@ -180,7 +180,7 @@ export default function ListenTypeGame({ words, onFinish }: GameProps) {
 
       {/* Audio Play Center Stage */}
       <div className="text-center py-8 px-4 rounded-3xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 space-y-5">
-        <div className="w-20 h-20 mx-auto rounded-3xl bg-primary/10 text-primary flex items-center justify-center shadow-lg shadow-primary/10 animate-pulse">
+        <div className="w-20 h-20 mx-auto rounded-3xl bg-primary/10 text-primary flex items-center justify-center animate-pulse">
           <Headphones className="size-10" />
         </div>
 
@@ -193,7 +193,7 @@ export default function ListenTypeGame({ words, onFinish }: GameProps) {
           <button
             type="button"
             onClick={handlePlayNormal}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-primary hover:bg-primary/90 text-white text-xs font-black shadow-md shadow-primary/25 cursor-pointer transition-all hover:scale-105"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-primary hover:bg-primary/90 text-on-brand text-xs font-bold cursor-pointer transition-all hover:scale-105"
           >
             <Volume2 className="size-4" />
             <span>Nghe lại</span>
@@ -204,7 +204,7 @@ export default function ListenTypeGame({ words, onFinish }: GameProps) {
             onClick={handlePlaySlow}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer transition-all"
           >
-            <Snail className="size-4 text-amber-500" />
+            <Snail className="size-4 text-amber-500 dark:text-amber-300" />
             <span>Nghe chậm (0.65x)</span>
           </button>
         </div>
@@ -217,7 +217,7 @@ export default function ListenTypeGame({ words, onFinish }: GameProps) {
             className="text-xs font-bold text-slate-400 hover:text-primary transition-colors cursor-pointer inline-flex items-center gap-1"
           >
             <Lightbulb className="size-3.5" />
-            <span>{showIpa ? `Ẩn IPA [${ipa}]` : "Xem gợi ý phiên âm IPA"}</span>
+            <span>{showIpa ? `Ẩn IPA ${ipa}` : "Xem gợi ý phiên âm IPA"}</span>
           </button>
         </div>
       </div>
@@ -232,14 +232,14 @@ export default function ListenTypeGame({ words, onFinish }: GameProps) {
             value={typedInput}
             onChange={(e) => setTypedInput(e.target.value)}
             placeholder="Gõ từ bạn nghe được tại đây..."
-            className="w-full h-14 px-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-center text-lg sm:text-xl font-black text-slate-900 dark:text-white focus:outline-none focus:border-primary transition-colors shadow-2xs"
+            className="w-full h-14 px-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-center text-lg sm:text-xl font-bold text-slate-900 dark:text-white focus:outline-none focus:border-primary transition-colors"
           />
         </div>
 
         <button
           type="submit"
           disabled={isAnswered || !typedInput.trim()}
-          className="w-full h-12 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-sm shadow-md shadow-primary/25 cursor-pointer transition-all hover:scale-101 disabled:opacity-50"
+          className="w-full h-12 rounded-2xl bg-primary hover:bg-primary/90 text-on-brand font-bold text-sm cursor-pointer transition-all hover:scale-101 disabled:opacity-50"
         >
           Kiểm tra câu trả lời
         </button>
@@ -256,12 +256,12 @@ export default function ListenTypeGame({ words, onFinish }: GameProps) {
         >
           <div className="flex items-center gap-2">
             {isCorrect ? (
-              <CheckCircle2 className="size-5 text-emerald-500 shrink-0" />
+              <CheckCircle2 className="size-5 text-emerald-500 dark:text-emerald-300 shrink-0" />
             ) : (
-              <XCircle className="size-5 text-rose-500 shrink-0" />
+              <XCircle className="size-5 text-rose-500 dark:text-rose-300 shrink-0" />
             )}
             <div>
-              <p className="text-xs font-black">
+              <p className="text-xs font-bold">
                 {isCorrect ? "Chính xác tuyệt đối!" : "Chưa chính xác!"}
               </p>
               <p className="text-sm font-bold">

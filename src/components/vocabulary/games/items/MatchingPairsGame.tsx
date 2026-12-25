@@ -320,7 +320,7 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
     return (
       <div className="rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 p-10 text-center text-slate-500 bg-white/50 dark:bg-slate-900/50">
         <p className="font-semibold text-base">
-          Bộ từ vựng này không có đủ từ thích hợp để chơi Nối Nghĩa Tốc Độ Cao.
+          Bộ từ vựng này không có đủ từ thích hợp để chơi Nối nghĩa.
         </p>
       </div>
     );
@@ -333,20 +333,20 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
   const isTimeCritical = timeLeft <= 10;
 
   return (
-    <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-hidden transition-all max-w-3xl mx-auto">
+    <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden transition-all max-w-3xl mx-auto">
       {/* Top HUD Header: Timer, Combo, Hearts, Score */}
       <div className="p-4 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/70 space-y-3">
         <div className="flex items-center justify-between gap-3">
           {/* Left: Timer Badge */}
           <div className="flex items-center gap-2">
             <div
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl border font-black text-sm sm:text-base transition-all ${
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl border font-bold text-sm sm:text-base transition-all ${
                 isTimeCritical
-                  ? "bg-rose-500 text-white border-rose-600 shadow-lg shadow-rose-500/30 animate-pulse"
-                  : "bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700 shadow-xs"
+                  ? "bg-rose-500 text-white border-rose-600 animate-pulse"
+                  : "bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700"
               }`}
             >
-              <Clock className={`size-4 sm:size-5 ${isTimeCritical ? "text-white animate-spin" : "text-teal-500"}`} />
+              <Clock className={`size-4 sm:size-5 ${isTimeCritical ? "text-white animate-spin" : "text-teal-500 dark:text-teal-300"}`} />
               <span className="font-mono">{timeLeft}s</span>
             </div>
 
@@ -357,7 +357,7 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
                   key={i}
                   className={`size-3.5 sm:size-4 transition-all duration-200 ${
                     i < lives
-                      ? "text-rose-500 fill-rose-500 scale-100"
+                      ? "text-rose-500 dark:text-rose-300 fill-rose-500 scale-100"
                       : "text-slate-300 dark:text-slate-700 scale-85 opacity-40"
                   }`}
                 />
@@ -368,10 +368,10 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
           {/* Center: Combo Multiplier Banner */}
           <div className="flex items-center gap-1.5">
             {combo >= 2 ? (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-linear-to-r from-amber-500 to-orange-500 text-white font-black text-xs sm:text-sm shadow-md shadow-orange-500/25 animate-bounce">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500 text-white font-bold text-xs sm:text-sm animate-bounce">
                 <Flame className="size-4 fill-white" />
                 <span>COMBO x{multiplier.toFixed(1)}</span>
-                <span className="text-[11px] opacity-80">({combo})</span>
+                <span className="text-xs opacity-80">({combo})</span>
               </div>
             ) : (
               <span className="text-xs font-semibold text-slate-400">
@@ -383,7 +383,7 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
           {/* Right: Score */}
           <div className="text-right">
             <span className="text-xs text-slate-400 font-medium block">Điểm số</span>
-            <span className="text-lg sm:text-2xl font-black text-teal-600 dark:text-teal-400 font-mono">
+            <span className="text-lg sm:text-2xl font-bold text-teal-600 dark:text-teal-400 font-mono">
               {score}
             </span>
           </div>
@@ -395,7 +395,7 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
             className={`h-full transition-all duration-1000 rounded-full ${
               isTimeCritical
                 ? "bg-rose-500"
-                : "bg-linear-to-r from-teal-500 via-emerald-500 to-amber-500"
+                : "bg-teal-500"
             }`}
             style={{ width: `${(timeLeft / GAME_DURATION) * 100}%` }}
           />
@@ -407,13 +407,13 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
         {/* State: Ready Screen */}
         {gameState === "ready" && (
           <div className="py-10 px-4 text-center space-y-6 animate-in fade-in zoom-in-95 duration-200">
-            <div className="w-20 h-20 rounded-3xl bg-linear-to-tr from-teal-500 to-emerald-600 text-white flex items-center justify-center mx-auto shadow-xl shadow-teal-500/25">
+            <div className="w-20 h-20 rounded-3xl bg-teal-500 text-white flex items-center justify-center mx-auto">
               <Zap className="size-10 fill-white" />
             </div>
 
             <div className="space-y-2 max-w-md mx-auto">
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-                Nối Nghĩa Tốc Độ Cao ⚡
+              <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                Nối nghĩa
               </h3>
               <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
                 Trong <strong>60 giây</strong>, hãy nối càng nhiều cặp từ tiếng Anh và nghĩa tiếng Việt càng tốt. Các cặp mới sẽ <strong>liên tục trồi lên thay thế</strong>!
@@ -421,8 +421,8 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
             </div>
 
             {bestScore > 0 && (
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs font-bold shadow-xs">
-                <Trophy className="size-4 text-amber-500" />
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs font-bold">
+                <Trophy className="size-4 text-amber-500 dark:text-amber-300" />
                 <span>Kỷ lục hiện tại: <strong className="font-mono text-sm">{bestScore}</strong> điểm</span>
               </div>
             )}
@@ -431,7 +431,7 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
               <button
                 type="button"
                 onClick={handleStartGame}
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-linear-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-black text-base cursor-pointer shadow-xl shadow-teal-500/30 transition-all hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-base cursor-pointer transition-all hover:scale-105 active:scale-95"
               >
                 <Play className="size-5 fill-white" />
                 <span>Bắt đầu thử thách 60s</span>
@@ -443,9 +443,9 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
         {/* State: Active Matching Board */}
         {gameState === "playing" && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-400 uppercase tracking-wider px-1">
+            <div className="flex items-center justify-between text-xs font-bold text-slate-400 px-1">
               <span>Cột Từ Tiếng Anh ({leftCards.length})</span>
-              <span>Cột Nghĩa Tiếng Việt ({rightCards.length})</span>
+              <span>Cột Nghĩa tiếng Việt ({rightCards.length})</span>
             </div>
 
             {/* 2 Parallel Matching Columns */}
@@ -464,14 +464,14 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
                       type="button"
                       disabled={evaluating !== null}
                       onClick={() => handleSelectLeft(card.uid)}
-                      className={`w-full min-h-[64px] sm:min-h-[72px] px-4 py-3 rounded-2xl border-2 font-black text-sm sm:text-base flex items-center justify-between transition-all duration-150 cursor-pointer select-none active:scale-[0.98] ${
+                      className={`w-full min-h-[64px] sm:min-h-[72px] px-4 py-3 rounded-2xl border-2 font-bold text-sm sm:text-base flex items-center justify-between transition-all duration-150 cursor-pointer select-none active:scale-[0.98] ${
                         isSuccess
-                          ? "border-emerald-500 bg-emerald-500 text-white shadow-lg shadow-emerald-500/30 scale-102"
+                          ? "border-emerald-500 bg-emerald-500 text-white scale-102"
                           : isWrong
-                            ? "border-rose-500 bg-rose-500 text-white shadow-lg shadow-rose-500/30 animate-shake"
+                            ? "border-rose-500 bg-rose-500 text-white animate-shake"
                             : isSelected
-                              ? "border-teal-500 bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-200 ring-4 ring-teal-500/20 shadow-md scale-[1.02]"
-                              : "border-slate-200/90 dark:border-slate-700/90 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:border-teal-400 hover:bg-slate-50 dark:hover:bg-slate-750 shadow-xs"
+                              ? "border-teal-500 bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-200 ring-4 ring-teal-500/20 scale-[1.02]"
+                              : "border-slate-200/90 dark:border-slate-700/90 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:border-teal-400 hover:bg-slate-50 dark:hover:bg-slate-700"
                       }`}
                     >
                       <span className="truncate pr-1">{card.text}</span>
@@ -501,12 +501,12 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
                       onClick={() => handleSelectRight(card.uid)}
                       className={`w-full min-h-[64px] sm:min-h-[72px] px-4 py-3 rounded-2xl border-2 font-bold text-xs sm:text-sm flex items-center justify-between transition-all duration-150 cursor-pointer select-none active:scale-[0.98] text-left ${
                         isSuccess
-                          ? "border-emerald-500 bg-emerald-500 text-white shadow-lg shadow-emerald-500/30 scale-102"
+                          ? "border-emerald-500 bg-emerald-500 text-white scale-102"
                           : isWrong
-                            ? "border-rose-500 bg-rose-500 text-white shadow-lg shadow-rose-500/30 animate-shake"
+                            ? "border-rose-500 bg-rose-500 text-white animate-shake"
                             : isSelected
-                              ? "border-teal-500 bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-200 ring-4 ring-teal-500/20 shadow-md scale-[1.02]"
-                              : "border-slate-200/90 dark:border-slate-700/90 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400 hover:bg-slate-50 dark:hover:bg-slate-750 shadow-xs"
+                              ? "border-teal-500 bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-200 ring-4 ring-teal-500/20 scale-[1.02]"
+                              : "border-slate-200/90 dark:border-slate-700/90 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400 hover:bg-slate-50 dark:hover:bg-slate-700"
                       }`}
                     >
                       <span className="line-clamp-2 pr-1">{card.text}</span>
@@ -522,7 +522,7 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
             </div>
 
             <p className="text-center text-xs text-slate-400 pt-2 font-medium">
-              💡 Chạm 1 từ tiếng Anh và 1 nghĩa tương ứng để nối. Nối đúng liên tiếp để nhân điểm!
+              Chạm 1 từ tiếng Anh và 1 nghĩa tương ứng để nối. Nối đúng liên tiếp để nhân điểm!
             </p>
           </div>
         )}
@@ -530,18 +530,18 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
         {/* State: Ended Summary Screen */}
         {gameState === "ended" && (
           <div className="py-6 px-2 text-center space-y-6 animate-in fade-in zoom-in-95 duration-200">
-            <div className="w-20 h-20 rounded-3xl bg-linear-to-tr from-teal-500 to-emerald-600 text-white flex items-center justify-center mx-auto shadow-xl shadow-teal-500/30">
+            <div className="w-20 h-20 rounded-3xl bg-teal-500 text-white flex items-center justify-center mx-auto">
               {isNewRecord ? <Trophy className="size-10" /> : <Award className="size-10" />}
             </div>
 
             <div className="space-y-1.5">
               {isNewRecord && (
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-black bg-amber-500 text-white shadow-md shadow-amber-500/30 animate-bounce">
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-white animate-bounce">
                   <Sparkles className="size-3.5" /> KỶ LỤC MỚI!
                 </span>
               )}
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-                {lives <= 0 ? "Hết Trái Tim Cơ Hội!" : "Hết Giờ! Hoàn Thành Xuất Sắc"}
+              <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                {lives <= 0 ? "Hết lượt sai" : "Hết Giờ! Hoàn Thành Xuất Sắc"}
               </h3>
               <p className="text-sm text-slate-500 dark:text-slate-400">
                 {lives <= 0
@@ -554,31 +554,31 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto py-2">
               <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
                 <span className="text-xs text-slate-400 block font-medium">Tổng điểm</span>
-                <strong className="text-xl sm:text-2xl font-black text-teal-600 dark:text-teal-400 font-mono">
+                <strong className="text-xl sm:text-2xl font-bold text-teal-600 dark:text-teal-400 font-mono">
                   {score}
                 </strong>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
                 <span className="text-xs text-slate-400 block font-medium">Cặp đúng</span>
-                <strong className="text-xl sm:text-2xl font-black text-emerald-600 font-mono">
+                <strong className="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-300 font-mono">
                   {correctCount}
                 </strong>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
-                <span className="text-xs text-slate-400 block font-medium">Combo cao nhất</span>
-                <strong className="text-xl sm:text-2xl font-black text-amber-500 font-mono">
+                <span className="text-xs text-slate-400 block font-medium">Chuỗi dài nhất</span>
+                <strong className="text-xl sm:text-2xl font-bold text-amber-500 dark:text-amber-300 font-mono">
                   {maxCombo}x
                 </strong>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
                 <span className="text-xs text-slate-400 block font-medium">Tốc độ</span>
-                <strong className="text-xl sm:text-2xl font-black text-indigo-600 dark:text-indigo-400 font-mono">
+                <strong className="text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400 font-mono">
                   {correctCount > 0 ? (GAME_DURATION / correctCount).toFixed(1) : "0"}s
                 </strong>
-                <span className="text-[10px] text-slate-400 block">/ cặp</span>
+                <span className="text-xs text-slate-400 block">/ cặp</span>
               </div>
             </div>
 
@@ -587,7 +587,7 @@ export default function MatchingPairsGame({ words, onFinish }: GameProps) {
               <button
                 type="button"
                 onClick={handleStartGame}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-linear-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-black text-sm cursor-pointer shadow-lg shadow-teal-500/25 transition-all hover:scale-105 active:scale-95"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm cursor-pointer transition-all hover:scale-105 active:scale-95"
               >
                 <RotateCcw className="size-4" />
                 <span>Thử lại ngay (60s)</span>

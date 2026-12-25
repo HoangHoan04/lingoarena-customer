@@ -478,16 +478,16 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
   };
 
   return (
-    <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-hidden transition-all max-w-xl mx-auto">
+    <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden transition-all max-w-xl mx-auto">
       {/* Top Header: Objective, Difficulty, Lives, Score */}
       <div className="p-4 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/70 space-y-3">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Puzzle count */}
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-xl text-xs font-black uppercase tracking-wider bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+            <span className="whitespace-nowrap px-3 py-1 rounded-xl text-xs font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
               Câu đố {(puzzleIndex % CURATED_PUZZLES.length) + 1} / {CURATED_PUZZLES.length}
             </span>
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span className="whitespace-nowrap text-xs font-semibold text-slate-500 dark:text-slate-400">
               {wordLength} ký tự
             </span>
           </div>
@@ -499,7 +499,7 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
               onClick={() => setDifficulty("easy")}
               className={`px-2.5 py-0.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 difficulty === "easy"
-                  ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300 shadow-2xs"
+                  ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300"
                   : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
@@ -510,7 +510,7 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
               onClick={() => setDifficulty("medium")}
               className={`px-2.5 py-0.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 difficulty === "medium"
-                  ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300 shadow-2xs"
+                  ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300"
                   : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
@@ -521,7 +521,7 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
               onClick={() => setDifficulty("hard")}
               className={`px-2.5 py-0.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 difficulty === "hard"
-                  ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300 shadow-2xs"
+                  ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300"
                   : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
@@ -537,7 +537,7 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
                   key={i}
                   className={`size-3.5 sm:size-4 transition-all duration-200 ${
                     i < lives
-                      ? "text-rose-500 fill-rose-500 scale-100"
+                      ? "text-rose-500 dark:text-rose-300 fill-rose-500 scale-100"
                       : "text-slate-300 dark:text-slate-700 scale-85 opacity-40"
                   }`}
                 />
@@ -545,8 +545,8 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
             </div>
 
             <div className="text-right pl-1">
-              <span className="text-[10px] text-slate-400 font-medium block">Điểm</span>
-              <span className="text-sm font-black text-cyan-600 dark:text-cyan-400 font-mono">
+              <span className="text-xs text-slate-400 font-medium block">Điểm</span>
+              <span className="text-sm font-bold text-cyan-600 dark:text-cyan-400 font-mono">
                 {score}
               </span>
             </div>
@@ -554,20 +554,20 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
         </div>
 
         {/* Start -> Target Path Banner */}
-        <div className="p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-emerald-500/10 border border-cyan-500/20 flex items-center justify-between gap-3">
+        <div className="p-3 sm:p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <div className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border-2 border-cyan-500 text-cyan-700 dark:text-cyan-300 font-black text-base sm:text-lg tracking-widest shadow-2xs">
+            <div className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border-2 border-cyan-500 text-cyan-700 dark:text-cyan-300 font-bold text-base sm:text-lg">
               {currentPuzzle.startWord}
             </div>
             <ArrowRight className="size-4 text-slate-400" />
-            <div className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border-2 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-black text-base sm:text-lg tracking-widest shadow-2xs">
+            <div className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border-2 border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold text-base sm:text-lg">
               {currentPuzzle.targetWord}
             </div>
           </div>
 
           <div className="text-right text-xs">
             <span className="text-slate-400 block font-medium">Đường tối ưu</span>
-            <strong className="text-primary font-black text-sm">{optimalSteps} bước</strong>
+            <strong className="text-primary font-bold text-sm">{optimalSteps} bước</strong>
           </div>
         </div>
       </div>
@@ -576,12 +576,12 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
       <div className="p-5 sm:p-8 space-y-6">
         {/* Game Over Banner */}
         {isGameOver && (
-          <div className="p-6 rounded-3xl bg-gradient-to-b from-rose-50 to-white dark:from-rose-950/30 dark:to-slate-900 border-2 border-rose-200 dark:border-rose-900/60 text-center space-y-3 shadow-lg animate-in zoom-in-95 duration-200">
-            <div className="w-14 h-14 rounded-2xl bg-rose-100 dark:bg-rose-900/50 text-rose-600 flex items-center justify-center mx-auto shadow-md shadow-rose-500/20">
+          <div className="p-6 rounded-3xl bg-rose-50 dark:bg-rose-950/30 border-2 border-rose-200 dark:border-rose-900/60 text-center space-y-3 animate-in zoom-in-95 duration-200">
+            <div className="w-14 h-14 rounded-2xl bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-300 flex items-center justify-center mx-auto">
               <Skull className="size-7" />
             </div>
-            <h3 className="text-xl font-black text-rose-600 dark:text-rose-400">
-              Hết Trái Tim Cơ Hội!
+            <h3 className="text-xl font-bold text-rose-600 dark:text-rose-400">
+              Hết lượt sai
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400 max-w-sm mx-auto">
               Bạn đã nhập sai từ {MAX_LIVES} lần. Bấm xem đáp án để khám phá chuỗi từ nhé!
@@ -597,7 +597,7 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
               <button
                 type="button"
                 onClick={() => initializePuzzle(currentPuzzle)}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer shadow-md shadow-rose-500/20 transition-all hover:scale-105 active:scale-95"
+                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer transition-all hover:scale-105 active:scale-95"
               >
                 Thử lại nấc thang
               </button>
@@ -607,13 +607,13 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
 
         {/* Victory Banner */}
         {isCompleted && (
-          <div className="p-6 rounded-3xl bg-gradient-to-b from-emerald-50 to-white dark:from-emerald-950/30 dark:to-slate-900 border-2 border-emerald-300 dark:border-emerald-800/80 text-center space-y-4 shadow-xl animate-in zoom-in-95 duration-200">
-            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-emerald-500 to-teal-600 text-white flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/30">
+          <div className="p-6 rounded-3xl bg-emerald-50 dark:bg-emerald-950/30 border-2 border-emerald-300 dark:border-emerald-800/80 text-center space-y-4 animate-in zoom-in-95 duration-200">
+            <div className="w-16 h-16 rounded-3xl bg-emerald-500 text-white flex items-center justify-center mx-auto">
               <Trophy className="size-8 text-amber-300" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-xl sm:text-2xl font-black text-emerald-700 dark:text-emerald-300">
-                Leo Thang Thành Công! 🎉
+              <h3 className="text-xl sm:text-2xl font-bold text-emerald-700 dark:text-emerald-300">
+                Bạn đã tới đích
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400">
                 Bạn đã biến đổi từ <strong>{currentPuzzle.startWord}</strong> thành <strong>{currentPuzzle.targetWord}</strong> trong {userPath.length - 1} bước!
@@ -622,14 +622,14 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
 
             <div className="grid grid-cols-2 gap-3 max-w-xs mx-auto py-1">
               <div className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span className="text-[11px] text-slate-400 block font-medium">Bước của bạn</span>
-                <strong className="text-base font-black text-primary">
+                <span className="text-xs text-slate-400 block font-medium">Bước của bạn</span>
+                <strong className="text-base font-bold text-primary">
                   {userPath.length - 1} bước
                 </strong>
               </div>
               <div className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span className="text-[11px] text-slate-400 block font-medium">Tối ưu BFS</span>
-                <strong className="text-base font-black text-emerald-600">
+                <span className="text-xs text-slate-400 block font-medium">Tối ưu BFS</span>
+                <strong className="text-base font-bold text-emerald-600 dark:text-emerald-300">
                   {optimalSteps} bước
                 </strong>
               </div>
@@ -639,7 +639,7 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
               <button
                 type="button"
                 onClick={handleNextPuzzle}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-sm cursor-pointer shadow-lg shadow-emerald-500/25 transition-all hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer transition-all hover:scale-105 active:scale-95"
               >
                 <span>Câu đố tiếp theo</span>
                 <ChevronRight className="size-4" />
@@ -660,12 +660,12 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
             return (
               <div key={idx + word} className="flex flex-col items-center gap-1.5 w-full max-w-xs">
                 {idx > 0 && (
-                  <div className="w-0.5 h-3.5 bg-gradient-to-b from-cyan-400 to-blue-500 rounded-full opacity-60" />
+                  <div className="w-0.5 h-3.5 bg-cyan-400 rounded-full opacity-60" />
                 )}
 
                 <div className="flex items-center justify-center gap-2">
-                  <span className="w-6 text-right text-[11px] font-mono font-bold text-slate-400 shrink-0">
-                    {isStart ? "S" : isTarget ? "★" : `${idx}`}
+                  <span className="w-6 text-right text-xs font-mono font-bold text-slate-400 shrink-0">
+                    {isStart ? "S" : isTarget ? "" : `${idx}`}
                   </span>
 
                   {/* Word letter tiles */}
@@ -676,7 +676,7 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
                       return (
                         <div
                           key={cIdx}
-                          className={`w-12 h-13 sm:w-14 sm:h-15 rounded-2xl border-2 font-black text-xl sm:text-2xl flex items-center justify-center shadow-xs select-none transition-all ${
+                          className={`w-12 h-13 sm:w-14 sm:h-15 rounded-2xl border-2 font-bold text-xl sm:text-2xl flex items-center justify-center select-none transition-all ${
                             isTarget
                               ? "border-emerald-500 bg-emerald-100/70 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 ring-2 ring-emerald-400/20"
                               : isStart
@@ -696,7 +696,7 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
                 </div>
 
                 {isStart && (
-                  <span className="text-[11px] text-slate-400 font-medium">
+                  <span className="text-xs text-slate-400 font-medium">
                     {currentPuzzle.startMeaning}
                   </span>
                 )}
@@ -707,10 +707,10 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
           {/* 2. Active Input Step Tiles */}
           {!isCompleted && !isGameOver && (
             <div className="flex flex-col items-center gap-2 w-full max-w-xs pt-1 animate-in fade-in duration-200">
-              <div className="w-0.5 h-3.5 bg-gradient-to-b from-cyan-400 to-blue-500 rounded-full opacity-60" />
+              <div className="w-0.5 h-3.5 bg-cyan-400 rounded-full opacity-60" />
 
               <div className="flex items-center justify-center gap-2">
-                <span className="w-6 text-right text-[11px] font-mono font-bold text-cyan-500 animate-pulse shrink-0">
+                <span className="w-6 text-right text-xs font-mono font-bold text-cyan-500 dark:text-cyan-300 animate-pulse shrink-0">
                   {userPath.length}
                 </span>
 
@@ -746,7 +746,7 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
                     return (
                       <div
                         key={cIdx}
-                        className={`w-12 h-13 sm:w-14 sm:h-15 rounded-2xl border-2 font-black text-xl sm:text-2xl flex items-center justify-center shadow-xs select-none transition-all ${
+                        className={`w-12 h-13 sm:w-14 sm:h-15 rounded-2xl border-2 font-bold text-xl sm:text-2xl flex items-center justify-center select-none transition-all ${
                           char
                             ? "border-cyan-500 bg-cyan-50 dark:bg-cyan-950/40 text-cyan-700 dark:text-cyan-200 scale-102"
                             : isFocus
@@ -783,7 +783,7 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
                   type="button"
                   disabled={currentInput.length !== wordLength}
                   onClick={handleSubmitWord}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-black bg-cyan-600 hover:bg-cyan-700 text-white shadow-md shadow-cyan-500/20 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all active:scale-95"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-700 text-white disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all active:scale-95"
                   title="Nộp nấc thang (Enter)"
                 >
                   <Send className="size-3.5" />
@@ -794,7 +794,7 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
               {/* Inline Error Toast */}
               {errorMessage && (
                 <div className="p-2 px-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-300 text-xs font-bold flex items-center gap-1.5 animate-shake">
-                  <AlertCircle className="size-3.5 shrink-0 text-rose-500" />
+                  <AlertCircle className="size-3.5 shrink-0 text-rose-500 dark:text-rose-300" />
                   <span>{errorMessage}</span>
                 </div>
               )}
@@ -808,14 +808,14 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
 
               <div className="flex items-center justify-center gap-2">
                 <span className="w-6 text-right text-xs shrink-0">
-                  🏁
+                  
                 </span>
 
                 <div className="flex items-center gap-2">
                   {currentPuzzle.targetWord.split("").map((char, cIdx) => (
                     <div
                       key={cIdx}
-                      className="w-12 h-13 sm:w-14 sm:h-15 rounded-2xl border-2 border-dashed border-emerald-400/80 bg-emerald-50/40 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-300 font-black text-xl sm:text-2xl flex items-center justify-center shadow-2xs select-none"
+                      className="w-12 h-13 sm:w-14 sm:h-15 rounded-2xl border-2 border-dashed border-emerald-400/80 bg-emerald-50/40 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-300 font-bold text-xl sm:text-2xl flex items-center justify-center select-none"
                     >
                       {char}
                     </div>
@@ -825,7 +825,7 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
                 <span className="w-6 shrink-0" />
               </div>
 
-              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+              <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium">
                 Đích: {currentPuzzle.targetMeaning}
               </span>
             </div>
@@ -837,9 +837,9 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
           {/* Easy mode clue */}
           {difficulty === "easy" && nextOptimalStep && !isCompleted && !isGameOver && (
             <div className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-start gap-3">
-              <Lightbulb className="size-4.5 text-amber-500 shrink-0 mt-0.5" />
+              <Lightbulb className="size-4.5 text-amber-500 dark:text-amber-300 shrink-0 mt-0.5" />
               <div className="space-y-0.5 text-xs">
-                <span className="font-black uppercase text-amber-700 dark:text-amber-300 block">
+                <span className="font-bold text-amber-700 dark:text-amber-300 block">
                   Gợi ý nghĩa từ kế tiếp:
                 </span>
                 <p className="font-bold text-slate-700 dark:text-slate-300">
@@ -865,7 +865,7 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
                   onClick={handleUseHint}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 hover:bg-amber-100 cursor-pointer transition-all hover:scale-105 active:scale-95"
                 >
-                  <Sparkles className="size-3.5 text-amber-500" />
+                  <Sparkles className="size-3.5 text-amber-500 dark:text-amber-300" />
                   <span>Điền gợi ý (-40đ)</span>
                 </button>
               )}
@@ -893,7 +893,7 @@ export default function WordLadderGame({ words, onFinish }: GameProps) {
           {/* Solution Modal / Card */}
           {showSolution && (
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2 animate-in fade-in duration-200">
-              <span className="text-xs font-black uppercase text-teal-600 dark:text-teal-400 block">
+              <span className="text-xs font-bold text-teal-600 dark:text-teal-400 block">
                 Đường đi tối ưu mẫu (Optimal Path):
               </span>
               <div className="flex flex-wrap items-center gap-2 text-xs font-bold">

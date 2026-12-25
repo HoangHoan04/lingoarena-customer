@@ -285,7 +285,7 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
         const keyChar = currentBoard.rows[rowIndex].keyChar;
         setFeedback({
           type: "success",
-          message: `🎉 Chính xác hàng #${rowIndex + 1}! Đã mở ký tự '${keyChar}' của từ khóa dọc (+20 điểm)!`,
+          message: `Chính xác hàng #${rowIndex + 1}! Đã mở ký tự '${keyChar}' của từ khóa dọc (+20 điểm)!`,
         });
 
         // Check if all rows are now solved
@@ -299,7 +299,7 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
           setScore(finalScore);
           setFeedback({
             type: "success",
-            message: "🏆 Xuất sắc! Bạn đã giải trọn vẹn toàn bộ các hàng ngang và từ khóa bí ẩn!",
+            message: "Xuất sắc! Bạn đã giải trọn vẹn toàn bộ các hàng ngang và từ khóa bí ẩn!",
           });
 
           if (onFinishRef.current && !hasFinishedRef.current) {
@@ -334,7 +334,7 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
         setWrongCells(nextWrong);
         setFeedback({
           type: "error",
-          message: `❌ Hàng #${rowIndex + 1} chưa chính xác, có ${errorCount} chữ cái sai!`,
+          message: `Hàng #${rowIndex + 1} chưa chính xác, có ${errorCount} chữ cái sai!`,
         });
       }
     },
@@ -591,7 +591,7 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
 
       setFeedback({
         type: "success",
-        message: `🎉 XUẤT SẮC! Bạn đã đoán chính xác từ khóa bí ẩn "${correctKeyword}" sớm và nhận thêm +${bonus} điểm thưởng!`,
+        message: `Chính xác. Bạn đã đoán chính xác từ khóa bí ẩn "${correctKeyword}" sớm và nhận thêm +${bonus} điểm thưởng!`,
       });
 
       if (onFinishRef.current && !hasFinishedRef.current) {
@@ -623,12 +623,12 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
 
   if (!boards.length || !currentBoard) {
     return (
-      <div className="w-full p-8 sm:p-12 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-4 max-w-lg mx-auto shadow-xl">
-        <div className="w-16 h-16 rounded-3xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 flex items-center justify-center mx-auto shadow-md">
+      <div className="w-full p-8 sm:p-12 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-4 max-w-lg mx-auto">
+        <div className="w-16 h-16 rounded-3xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 flex items-center justify-center mx-auto">
           <HelpCircle className="size-8" />
         </div>
-        <h3 className="text-lg sm:text-xl font-black text-slate-800 dark:text-slate-100">
-          Chưa đủ từ vựng để tạo Ô Chữ Từ Khóa Dọc
+        <h3 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">
+          Chưa đủ từ vựng để tạo ô chữ từ khóa dọc
         </h3>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
           Trò chơi ô chữ từ khóa dọc yêu cầu bộ từ vựng có các từ độ dài 3-8 chữ cái và có chữ cái chung để ghép thành từ khóa dọc. Vui lòng chọn bộ bài học có nhiều từ vựng phong phú hơn!
@@ -644,20 +644,20 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
   return (
     <div className="w-full space-y-6">
       {/* Top Header Card */}
-      <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-hidden">
+      <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
         <div className="p-4 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/70 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Title & Theme */}
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-amber-500 to-yellow-400 text-amber-950 flex items-center justify-center shadow-md">
+              <div className="w-10 h-10 rounded-2xl bg-amber-500 text-amber-950 flex items-center justify-center">
                 <Key className="size-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
-                    Ô Chữ Từ Khóa Dọc
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                    Ô chữ từ khóa dọc
                   </h3>
-                  <span className="px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-xs font-black">
+                  <span className="px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-xs font-bold">
                     {currentBoard.keyword.length} hàng ngang
                   </span>
                 </div>
@@ -673,10 +673,10 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
                 <button
                   type="button"
                   onClick={() => setBoardIndex((prev) => prev + 1)}
-                  className="px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 inline-flex items-center gap-1 cursor-pointer transition-all hover:scale-105 active:scale-95 shadow-2xs"
+                  className="px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 inline-flex items-center gap-1 cursor-pointer transition-all hover:scale-105 active:scale-95"
                   title="Đổi sang ô chữ từ khóa khác"
                 >
-                  <RotateCcw className="size-3.5 text-blue-500" />
+                  <RotateCcw className="size-3.5 text-blue-500 dark:text-blue-300" />
                   <span className="hidden sm:inline">Đổi ván</span>
                 </button>
               )}
@@ -688,7 +688,7 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
                     key={i}
                     className={`size-4 sm:size-4.5 transition-all duration-200 ${
                       i < lives
-                        ? "text-rose-500 fill-rose-500 scale-100"
+                        ? "text-rose-500 dark:text-rose-300 fill-rose-500 scale-100"
                         : "text-slate-300 dark:text-slate-700 scale-85 opacity-40"
                     }`}
                   />
@@ -696,15 +696,15 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
               </div>
 
               {/* Timer */}
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold text-slate-700 dark:text-slate-200 shadow-2xs">
-                <Clock className="size-3.5 text-blue-500" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold text-slate-700 dark:text-slate-200">
+                <Clock className="size-3.5 text-blue-500 dark:text-blue-300" />
                 <span>{formatTimer(elapsedSeconds)}</span>
               </div>
 
               {/* Score */}
               <div className="text-right">
-                <span className="text-[10px] text-slate-400 font-medium block">Điểm</span>
-                <span className="text-sm sm:text-base font-black text-amber-600 dark:text-amber-400 font-mono">
+                <span className="text-xs text-slate-400 font-medium block">Điểm</span>
+                <span className="text-sm sm:text-base font-bold text-amber-600 dark:text-amber-400 font-mono">
                   {score}
                 </span>
               </div>
@@ -714,12 +714,12 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
           {/* Feedback Toast Notification Banner */}
           {feedback && (
             <div
-              className={`p-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-3 shadow-md animate-in fade-in slide-in-from-top-1 duration-200 ${
+              className={`p-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-3 animate-in fade-in slide-in-from-top-1 duration-200 ${
                 feedback.type === "success"
-                  ? "bg-emerald-500/15 border-2 border-emerald-500/40 text-emerald-800 dark:text-emerald-200 shadow-emerald-500/10"
+                  ? "bg-emerald-500/15 border-2 border-emerald-500/40 text-emerald-800 dark:text-emerald-200"
                   : feedback.type === "error"
-                    ? "bg-rose-500/15 border-2 border-rose-500/40 text-rose-800 dark:text-rose-200 animate-shake shadow-rose-500/10"
-                    : "bg-blue-500/15 border-2 border-blue-500/40 text-blue-800 dark:text-blue-200 shadow-blue-500/10"
+                    ? "bg-rose-500/15 border-2 border-rose-500/40 text-rose-800 dark:text-rose-200 animate-shake"
+                    : "bg-blue-500/15 border-2 border-blue-500/40 text-blue-800 dark:text-blue-200"
               }`}
             >
               <div className="flex items-center gap-2">
@@ -745,12 +745,12 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
           )}
 
           {/* KHU VỰC 1: TỪ KHÓA DỌC (VERTICAL KEYWORD SHOWCASE) */}
-          <div className="p-4 sm:p-5 rounded-3xl bg-linear-to-r from-amber-500/10 via-yellow-500/10 to-amber-500/10 border-2 border-amber-500/30 shadow-sm space-y-3.5">
+          <div className="p-4 sm:p-5 rounded-3xl bg-amber-500/10 border-2 border-amber-500/30 space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-xl bg-amber-500 text-amber-950 font-black text-xs uppercase tracking-wider shadow-xs flex items-center gap-1.5">
+                <span className="px-3 py-1 rounded-xl bg-amber-500 text-amber-950 font-bold text-xs flex items-center gap-1.5">
                   <Key className="size-3.5" />
-                  Từ Khóa Dọc Bí Ẩn
+                  Từ khóa dọc
                 </span>
                 <span className="text-xs text-slate-500 font-bold hidden sm:inline">
                   (Chủ đề: {currentBoard.keywordWord.meaningVi || currentBoard.keywordWord.definitionEn})
@@ -766,11 +766,11 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
                     setGuessError("");
                     setGuessModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-linear-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-600 hover:to-yellow-500 text-amber-950 font-black text-xs sm:text-sm cursor-pointer shadow-md shadow-amber-500/25 transition-all hover:scale-105 active:scale-95"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-amber-950 font-bold text-xs sm:text-sm cursor-pointer transition-all hover:scale-105 active:scale-95"
                 >
                   <Unlock className="size-4" />
                   <span>Đoán từ khóa ngay</span>
-                  <span className="px-1.5 py-0.2 rounded-md bg-amber-900/20 text-amber-950 text-[10px] font-mono">
+                  <span className="px-1.5 py-0.2 rounded-md bg-amber-900/20 text-amber-950 text-xs font-mono">
                     +{potentialBonus}đ bonus
                   </span>
                 </button>
@@ -785,13 +785,13 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
                 return (
                   <div
                     key={`key-slot-${idx}`}
-                    className={`relative w-10 h-12 sm:w-12 sm:h-14 rounded-2xl flex flex-col items-center justify-center font-black text-lg sm:text-2xl transition-all duration-300 shadow-md ${
+                    className={`relative w-10 h-12 sm:w-12 sm:h-14 rounded-2xl flex flex-col items-center justify-center font-bold text-lg sm:text-2xl transition-all duration-300 ${
                       isRevealed
-                        ? "bg-linear-to-b from-amber-300 via-yellow-400 to-amber-500 text-amber-950 border-2 border-amber-500 ring-4 ring-amber-400/40 scale-105"
+                        ? "bg-amber-300 text-amber-950 border-2 border-amber-500 ring-4 ring-amber-400/40 scale-105"
                         : "bg-white dark:bg-slate-800 border-2 border-dashed border-slate-300 dark:border-slate-700 text-slate-400"
                     }`}
                   >
-                    <span className="text-[9px] font-mono text-slate-400 dark:text-slate-500 absolute top-1">
+                    <span className="text-xs font-mono text-slate-400 dark:text-slate-500 absolute top-1">
                       #{idx + 1}
                     </span>
                     <span className="mt-1">{isRevealed ? char : "?"}</span>
@@ -800,7 +800,7 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
               })}
             </div>
 
-            <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-500 font-semibold px-1">
+            <div className="flex items-center justify-between text-xs sm:text-xs text-slate-500 font-semibold px-1">
               <span>
                 Tiến độ: <strong className="text-amber-600 dark:text-amber-400">{revealedKeyIndices.size}/{currentBoard.keyword.length}</strong> chữ cái đã mở
               </span>
@@ -813,19 +813,19 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
 
         {/* Victory Banner */}
         {isCompleted && (
-          <div className="m-4 sm:m-6 p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-amber-50 to-white dark:from-amber-950/30 dark:to-slate-900 border-2 border-amber-400 dark:border-amber-700/80 text-center space-y-4 shadow-xl animate-in zoom-in-95 duration-200">
-            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-amber-400 to-yellow-300 text-amber-950 flex items-center justify-center mx-auto shadow-lg shadow-amber-500/30">
+          <div className="m-4 sm:m-6 p-6 sm:p-8 rounded-3xl bg-amber-50 dark:bg-amber-950/30 border-2 border-amber-400 dark:border-amber-700/80 text-center space-y-4 animate-in zoom-in-95 duration-200">
+            <div className="w-16 h-16 rounded-3xl bg-amber-400 text-amber-950 flex items-center justify-center mx-auto">
               <Trophy className="size-8 fill-current" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-xl sm:text-2xl font-black text-amber-900 dark:text-amber-300">
-                Xuất Sắc! Giải Thành Công Từ Khóa Dọc! 🎉
+              <h3 className="text-xl sm:text-2xl font-bold text-amber-900 dark:text-amber-300">
+                Bạn đã tìm ra từ khóa
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                Từ khóa bí mật là: <strong className="text-amber-600 text-base">{currentBoard.keyword}</strong> ({currentBoard.keywordWord.meaningVi})
+                Từ khóa bí mật là: <strong className="text-amber-600 dark:text-amber-300 text-base">{currentBoard.keyword}</strong> ({currentBoard.keywordWord.meaningVi})
               </p>
               {earlyWinBonus > 0 && (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 text-xs font-black">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 text-xs font-bold">
                   <Sparkles className="size-3.5" />
                   Đoán từ khóa sớm: Thưởng thêm +{earlyWinBonus} điểm!
                 </div>
@@ -834,20 +834,20 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-md mx-auto py-1">
               <div className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span className="text-[11px] text-slate-400 block font-medium">Thời gian</span>
-                <strong className="text-base font-black text-blue-600 font-mono">
+                <span className="text-xs text-slate-400 block font-medium">Thời gian</span>
+                <strong className="text-base font-bold text-blue-600 dark:text-blue-300 font-mono">
                   {formatTimer(elapsedSeconds)}
                 </strong>
               </div>
               <div className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span className="text-[11px] text-slate-400 block font-medium">Hàng đã giải</span>
-                <strong className="text-base font-black text-emerald-600 font-mono">
+                <span className="text-xs text-slate-400 block font-medium">Hàng đã giải</span>
+                <strong className="text-base font-bold text-emerald-600 dark:text-emerald-300 font-mono">
                   {solvedRowIndices.size}/{currentBoard.rows.length}
                 </strong>
               </div>
               <div className="col-span-2 sm:col-span-1 p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span className="text-[11px] text-slate-400 block font-medium">Tổng điểm</span>
-                <strong className="text-base font-black text-amber-600 font-mono">
+                <span className="text-xs text-slate-400 block font-medium">Tổng điểm</span>
+                <strong className="text-base font-bold text-amber-600 dark:text-amber-300 font-mono">
                   {score}
                 </strong>
               </div>
@@ -857,7 +857,7 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
               <button
                 type="button"
                 onClick={() => setBoardIndex((prev) => prev + 1)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-amber-950 font-black text-sm cursor-pointer shadow-lg shadow-amber-500/25 transition-all hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-amber-950 font-bold text-sm cursor-pointer transition-all hover:scale-105 active:scale-95"
               >
                 <span>Chơi ô chữ tiếp theo</span>
                 <ChevronRight className="size-4" />
@@ -868,12 +868,12 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
 
         {/* Game Over Banner */}
         {isGameOver && (
-          <div className="m-4 sm:m-6 p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-rose-50 to-white dark:from-rose-950/30 dark:to-slate-900 border-2 border-rose-200 dark:border-rose-900/60 text-center space-y-3 shadow-lg animate-in zoom-in-95 duration-200">
-            <div className="w-14 h-14 rounded-2xl bg-rose-100 dark:bg-rose-900/50 text-rose-600 flex items-center justify-center mx-auto shadow-md shadow-rose-500/20">
+          <div className="m-4 sm:m-6 p-6 sm:p-8 rounded-3xl bg-rose-50 dark:bg-rose-950/30 border-2 border-rose-200 dark:border-rose-900/60 text-center space-y-3 animate-in zoom-in-95 duration-200">
+            <div className="w-14 h-14 rounded-2xl bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-300 flex items-center justify-center mx-auto">
               <Skull className="size-7" />
             </div>
-            <h3 className="text-xl font-black text-rose-600 dark:text-rose-400">
-              Hết Lượt Cơ Hội!
+            <h3 className="text-xl font-bold text-rose-600 dark:text-rose-400">
+              Hết lượt sai
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400 max-w-sm mx-auto">
               Bạn đã hết lượt kiểm tra cơ hội hoặc số lần đoán từ khóa. Hãy thử lại ô chữ này nhé!
@@ -882,7 +882,7 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
               <button
                 type="button"
                 onClick={initializeBoard}
-                className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer shadow-md shadow-rose-500/20 transition-all hover:scale-105 active:scale-95"
+                className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer transition-all hover:scale-105 active:scale-95"
               >
                 Thử lại lượt mới
               </button>
@@ -894,17 +894,17 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
         <div className="p-4 sm:p-6 lg:p-8 space-y-6">
           {/* Active Row Clue Box */}
           {activeRowData && (
-            <div className="p-4 sm:p-5 rounded-3xl bg-blue-50/80 dark:bg-slate-800/80 border-2 border-blue-200 dark:border-blue-900/60 shadow-sm space-y-2.5">
+            <div className="p-4 sm:p-5 rounded-3xl bg-blue-50/80 dark:bg-slate-800/80 border-2 border-blue-200 dark:border-blue-900/60 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-lg bg-blue-600 text-white font-black text-xs">
-                    Gợi ý Hàng Ngang #{activeRow + 1}
+                  <span className="px-2.5 py-0.5 rounded-lg bg-blue-600 text-white font-bold text-xs">
+                    Gợi ý Hàng ngang #{activeRow + 1}
                   </span>
                   <span className="text-xs text-slate-500 font-bold">
                     ({activeRowData.word.length} chữ cái · Chữ cái cột vàng ở vị trí số {activeRowData.keyCharIndex + 1})
                   </span>
                   {solvedRowIndices.has(activeRow) && (
-                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 text-xs font-black flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 text-xs font-bold flex items-center gap-1">
                       <CheckCircle2 className="size-3" /> Đã giải đúng
                     </span>
                   )}
@@ -916,10 +916,10 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                <p className="text-base sm:text-xl font-black text-slate-900 dark:text-white">
+                <p className="text-base sm:text-xl font-bold text-slate-900 dark:text-white">
                   {activeRowData.wordObj.meaningVi}
                 </p>
-                <span className="text-xs font-bold text-slate-400 uppercase">
+                <span className="text-xs font-bold text-slate-400">
                   {activeRowData.wordObj.partOfSpeech || "từ vựng"}
                 </span>
               </div>
@@ -958,9 +958,9 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
                     {/* Row Number Badge */}
                     <div className="w-7 text-right pr-1 flex items-center justify-end">
                       {isRowSolved ? (
-                        <CheckCircle2 className="size-4 text-emerald-500 shrink-0" />
+                        <CheckCircle2 className="size-4 text-emerald-500 dark:text-emerald-300 shrink-0" />
                       ) : (
-                        <span className="text-xs font-black text-slate-400 font-mono">
+                        <span className="text-xs font-bold text-slate-400 font-mono">
                           {rIdx + 1}.
                         </span>
                       )}
@@ -986,14 +986,14 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
                       if (isWrong) {
                         cellStyle = "bg-rose-100 dark:bg-rose-950/80 border-2 border-rose-500 text-rose-900 dark:text-rose-100 animate-shake ring-2 ring-rose-400/50";
                       } else if (isSelectedCell) {
-                        cellStyle = "bg-amber-100 dark:bg-amber-400 text-amber-950 border-2 border-amber-500 ring-2 ring-amber-400/60 scale-105 z-10 shadow-md";
+                        cellStyle = "bg-amber-100 dark:bg-amber-400 text-amber-950 border-2 border-amber-500 ring-2 ring-amber-400/60 scale-105 z-10";
                       } else if (isRowSolved) {
                         cellStyle = isKeyCell
-                          ? "bg-linear-to-b from-amber-300 to-yellow-400 text-amber-950 border-2 border-amber-500 font-black shadow-xs"
-                          : "bg-emerald-50 dark:bg-emerald-950/50 border-2 border-emerald-400 text-emerald-800 dark:text-emerald-200 font-black";
+                          ? "bg-amber-300 text-amber-950 border-2 border-amber-500 font-bold"
+                          : "bg-emerald-50 dark:bg-emerald-950/50 border-2 border-emerald-400 text-emerald-800 dark:text-emerald-200 font-bold";
                       } else if (isKeyCell) {
                         // The golden vertical column cell
-                        cellStyle = "bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-400 text-amber-900 dark:text-amber-200 ring-2 ring-amber-400/30 font-black";
+                        cellStyle = "bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-400 text-amber-900 dark:text-amber-200 ring-2 ring-amber-400/30 font-bold";
                       }
 
                       return (
@@ -1003,10 +1003,10 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
                             e.stopPropagation();
                             handleCellClick(rIdx, cIdx);
                           }}
-                          className={`relative w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center font-black text-sm sm:text-base cursor-pointer transition-all select-none shadow-2xs shrink-0 ${cellStyle}`}
+                          className={`relative w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center font-bold text-sm sm:text-base cursor-pointer transition-all select-none shrink-0 ${cellStyle}`}
                         >
                           {isKeyCell && !isRowSolved && (
-                            <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-500 shadow-2xs" />
+                            <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-500" />
                           )}
                           <span className="font-mono">{userVal}</span>
                         </div>
@@ -1037,37 +1037,37 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
             <button
               type="button"
               onClick={handleCheckActiveRow}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 shadow-2xs transition-all cursor-pointer hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 transition-all cursor-pointer hover:scale-105 active:scale-95"
               title="Kiểm tra hàng đang chọn"
             >
-              <CheckCircle2 className="size-3.5 text-blue-500" />
+              <CheckCircle2 className="size-3.5 text-blue-500 dark:text-blue-300" />
               <span>Kiểm tra hàng này</span>
             </button>
 
             <button
               type="button"
               onClick={handleRevealLetter}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-2xs transition-all cursor-pointer hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer hover:scale-105 active:scale-95"
               title="Mở 1 chữ cái trong hàng (-10đ)"
             >
-              <Lightbulb className="size-3.5 text-amber-500" />
+              <Lightbulb className="size-3.5 text-amber-500 dark:text-amber-300" />
               <span>Mở 1 chữ cái (-10đ)</span>
             </button>
 
             <button
               type="button"
               onClick={handleRevealGoldenKey}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-200 border border-amber-300 dark:border-amber-700 shadow-2xs transition-all cursor-pointer hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-200 border border-amber-300 dark:border-amber-700 transition-all cursor-pointer hover:scale-105 active:scale-95"
               title="Mở chữ cái của cột vàng (-20đ)"
             >
-              <Wand2 className="size-3.5 text-amber-600" />
+              <Wand2 className="size-3.5 text-amber-600 dark:text-amber-300" />
               <span>Mở chữ cột vàng (-20đ)</span>
             </button>
 
             <button
               type="button"
               onClick={initializeBoard}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-2xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer"
               title="Làm lại ô chữ này từ đầu"
             >
               <RotateCcw className="size-3.5" />
@@ -1079,26 +1079,26 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
 
       {/* MODAL: ĐOÁN TỪ KHÓA BÍ ẨN (EARLY VICTORY GUESS MODAL) */}
       {guessModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in zoom-in-95 duration-200">
-          <div className="relative w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5">
             <div className="text-center space-y-2">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-linear-to-tr from-amber-400 to-yellow-300 text-amber-950 flex items-center justify-center shadow-lg shadow-amber-500/25">
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-400 text-amber-950 flex items-center justify-center">
                 <Key className="size-7" />
               </div>
-              <h3 className="text-xl font-black text-slate-900 dark:text-white">
-                Đoán Từ Khóa Dọc Bí Ẩn
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                Đoán từ khóa dọc
               </h3>
               <p className="text-xs text-slate-500">
-                Độ dài: <strong className="text-amber-600">{currentBoard.keyword.length} chữ cái</strong> · Còn <strong>{unsolvedRowsCount}</strong> hàng chưa mở
+                Độ dài: <strong className="text-amber-600 dark:text-amber-300">{currentBoard.keyword.length} chữ cái</strong> · Còn <strong>{unsolvedRowsCount}</strong> hàng chưa mở
               </p>
             </div>
 
             <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-800 dark:text-amber-300 font-medium space-y-1">
               <p className="flex items-center gap-1.5 font-bold">
-                <Sparkles className="size-4 text-amber-500" />
+                <Sparkles className="size-4 text-amber-500 dark:text-amber-300" />
                 Thưởng đoán sớm: +{potentialBonus} điểm!
               </p>
-              <p className="text-[11px] opacity-80">
+              <p className="text-xs opacity-80">
                 Nếu đoán đúng, bạn sẽ chiến thắng ngay lập tức mà không cần giải các hàng còn lại. Nếu đoán sai sẽ mất 1 lượt cơ hội.
               </p>
             </div>
@@ -1121,10 +1121,10 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
                   if (e.key === "Enter") handleConfirmGuessKeyword();
                 }}
                 placeholder={`Ví dụ: ${currentBoard.keyword.length} chữ cái...`}
-                className="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-center font-black text-lg uppercase tracking-wider text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+                className="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-center font-bold text-lg text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
               />
               {guessError && (
-                <p className="text-xs font-bold text-rose-500 text-center animate-shake">
+                <p className="text-xs font-bold text-rose-500 dark:text-rose-300 text-center animate-shake">
                   {guessError}
                 </p>
               )}
@@ -1143,7 +1143,7 @@ export default function CrosswordVerticalGame({ words, onFinish }: GameProps) {
                 type="button"
                 onClick={handleConfirmGuessKeyword}
                 disabled={!guessInput.trim()}
-                className="py-3 px-4 rounded-2xl bg-linear-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-amber-950 text-xs font-black shadow-lg shadow-amber-500/25 cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-amber-950 text-xs font-bold cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Xác nhận đoán
               </button>

@@ -473,7 +473,7 @@ export default function HangmanBalloonScene({
   return (
     <div className="relative w-full h-[260px] sm:h-[300px] flex items-center justify-center overflow-hidden select-none">
       {/* Dynamic Sky Backdrop with soft animated gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-sky-100/80 via-sky-50/50 to-white/90 dark:from-sky-950/40 dark:via-slate-900/60 dark:to-slate-900 pointer-events-none" />
+      <div className="absolute inset-0 from-sky-100/80 via-sky-50/50 to-white/90 dark:from-sky-950/40 dark:via-slate-900/60 dark:to-slate-900 pointer-events-none" />
 
       {/* 3D Three.js Container */}
       <div ref={mountRef} className="w-full h-full relative z-10" />
@@ -492,12 +492,12 @@ export default function HangmanBalloonScene({
           }`}
         >
           {isWon
-            ? "🎉 Chúc mừng! Bay vút lên trời xanh!"
+            ? "Chúc mừng! Bay vút lên trời xanh!"
             : isLost
-              ? "💥 Hết bóng! Rơi tự do rồi!"
+              ? "Hết bóng! Rơi tự do rồi!"
               : remainingLives === 1
-                ? "⚠️ Nguy cấp! Chỉ còn 1 quả bóng duy nhất!"
-                : `🎈 Còn ${remainingLives}/${maxWrong} quả bóng`}
+                ? "Nguy cấp! Chỉ còn 1 quả bóng duy nhất!"
+                : `Còn ${remainingLives}/${maxWrong} quả bóng`}
         </span>
       </div>
     </div>

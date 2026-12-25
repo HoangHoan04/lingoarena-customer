@@ -8,7 +8,7 @@ import { useSaveWord } from "@/hooks/useSaveWord";
 import { Link } from "@/i18n/routing";
 import { hasHan } from "@/lib/lang";
 import { speak } from "@/lib/speech";
-import { relationLabel, wordImageUrl } from "@/lib/vocab";
+import { relationLabel, slashIpa, wordImageUrl } from "@/lib/vocab";
 import { dictApi } from "@/services/v2";
 import { vocabularyService } from "@/services/vocabulary.service";
 import type { Hanzi as HanziT } from "@/types/v2";
@@ -53,8 +53,8 @@ async function load(id: string): Promise<View> {
       level: w.cefrLevel,
       pos: posVi(w.partOfSpeech),
       sounds: [
-        ...(w.ipaUs || w.audioUsUrl ? [{ label: `Mỹ ${w.ipaUs ?? ""}`, play: () => hearWord(w) }] : []),
-        ...(w.ipaUk || w.audioUkUrl ? [{ label: `Anh ${w.ipaUk ?? ""}`, play: () => hearWord(w, true) }] : []),
+        ...(w.ipaUs || w.audioUsUrl ? [{ label: `Mỹ ${slashIpa(w.ipaUs)}`, play: () => hearWord(w) }] : []),
+        ...(w.ipaUk || w.audioUkUrl ? [{ label: `Anh ${slashIpa(w.ipaUk)}`, play: () => hearWord(w, true) }] : []),
       ],
       senses: [{ title: w.meaningVi, note: w.definitionVi || w.definitionEn }],
       examples: w.examples?.map((e) => ({ text: e.sentence, translation: e.translation })) ?? (w.exampleEn ? [{ text: w.exampleEn, translation: w.exampleVi ?? "" }] : []),

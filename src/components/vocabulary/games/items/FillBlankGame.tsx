@@ -369,13 +369,13 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
 
   if (isGameOver) {
     return (
-      <div className="rounded-3xl border border-rose-200 dark:border-rose-900/60 bg-gradient-to-b from-rose-50/70 to-white dark:from-rose-950/20 dark:to-slate-900 p-8 sm:p-10 text-center space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
-        <div className="w-20 h-20 rounded-3xl bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto shadow-lg shadow-rose-500/20">
+      <div className="rounded-3xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/20 p-8 sm:p-10 text-center space-y-5 animate-in fade-in zoom-in-95 duration-200">
+        <div className="w-20 h-20 rounded-3xl bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto">
           <Skull className="size-10" />
         </div>
         <div className="space-y-2">
-          <h3 className="text-2xl font-black text-rose-600 dark:text-rose-400">
-            Hết Trái Tim Cơ Hội!
+          <h3 className="text-2xl font-bold text-rose-600 dark:text-rose-400">
+            Hết lượt sai
           </h3>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
             Bạn đã dùng hết {MAX_LIVES} lượt trái tim. Việc học từ vựng qua ngữ cảnh cần sự chú ý tới cụm collocation và ý nghĩa câu. Hãy thử lại để ghi nhớ sâu hơn nhé!
@@ -385,11 +385,11 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
         <div className="grid grid-cols-2 gap-3 max-w-xs mx-auto py-2">
           <div className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
             <span className="text-xs text-slate-500 block font-medium">Điểm số</span>
-            <strong className="text-lg font-black text-primary">{score}</strong>
+            <strong className="text-lg font-bold text-primary">{score}</strong>
           </div>
           <div className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
             <span className="text-xs text-slate-500 block font-medium">Đúng</span>
-            <strong className="text-lg font-black text-emerald-600">
+            <strong className="text-lg font-bold text-emerald-600 dark:text-emerald-300">
               {correctCount} / {currentIndex + 1}
             </strong>
           </div>
@@ -399,7 +399,7 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
           <button
             type="button"
             onClick={handleRestart}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white font-black text-sm cursor-pointer shadow-lg shadow-rose-500/25 transition-all hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer transition-all hover:scale-105 active:scale-95"
           >
             <RotateCcw className="size-4" /> Thử lại ngay
           </button>
@@ -416,13 +416,13 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
       : `${wordAnswer[0].toUpperCase()} _`;
 
   return (
-    <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-hidden transition-all">
+    <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden transition-all">
       {/* Top Bar: Progress, Mode Toggle, Hearts, Score */}
       <div className="p-4 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/50 space-y-3">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Progress & Badge */}
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wider bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+            <span className="whitespace-nowrap px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
               Câu {currentIndex + 1} / {eligibleWords.length}
             </span>
             {currentWord.partOfSpeech && (
@@ -431,7 +431,7 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
               </span>
             )}
             {currentWord.cefrLevel && (
-              <span className="hidden sm:inline-block px-2 py-0.5 rounded-md text-[11px] font-black uppercase bg-primary/10 text-primary border border-primary/20">
+              <span className="hidden sm:inline-block px-2 py-0.5 rounded-md text-xs font-bold bg-primary/10 text-primary border border-primary/20">
                 {currentWord.cefrLevel}
               </span>
             )}
@@ -445,7 +445,7 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
               onClick={() => setPlayMode("quiz")}
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 playMode === "quiz"
-                  ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300 shadow-xs"
+                  ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
@@ -458,7 +458,7 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
               onClick={() => setPlayMode("typing")}
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 playMode === "typing"
-                  ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300 shadow-xs"
+                  ? "bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-300"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
@@ -470,7 +470,7 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
           {/* Lives & Streak & Score */}
           <div className="flex items-center gap-3">
             {streak > 1 && (
-              <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-black bg-amber-500/10 text-amber-600 border border-amber-500/20 animate-pulse">
+              <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-600 dark:text-amber-300 border border-amber-500/20 animate-pulse">
                 <Flame className="size-3.5 fill-amber-500" />
                 {streak}x
               </span>
@@ -481,7 +481,7 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
                   key={i}
                   className={`size-4 sm:size-4.5 transition-all duration-300 ${
                     i < lives
-                      ? "text-rose-500 fill-rose-500 scale-100 drop-shadow-xs"
+                      ? "text-rose-500 dark:text-rose-300 fill-rose-500 scale-100 drop-shadow-xs"
                       : "text-slate-300 dark:text-slate-700 scale-85 opacity-50"
                   }`}
                 />
@@ -489,7 +489,7 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
             </div>
             <div className="text-right">
               <span className="text-xs text-slate-400 font-medium block">Điểm</span>
-              <span className="text-sm font-black text-primary">{score}</span>
+              <span className="text-sm font-bold text-primary">{score}</span>
             </div>
           </div>
         </div>
@@ -497,7 +497,7 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
         {/* Progress Bar */}
         <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-300 rounded-full"
+            className="h-full bg-teal-500 transition-all duration-300 rounded-full"
             style={{ width: `${((currentIndex + 1) / eligibleWords.length) * 100}%` }}
           />
         </div>
@@ -505,11 +505,11 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
 
       <div className="p-5 sm:p-8 space-y-6">
         {/* Context Cloze Sentence Card */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-slate-50/80 to-slate-100/50 dark:from-slate-800/40 dark:to-slate-800/20 border border-slate-200/80 dark:border-slate-800 shadow-inner space-y-4">
+        <div className="p-6 sm:p-8 rounded-3xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 space-y-4">
           <div className="flex items-center justify-between text-xs font-bold text-slate-400 dark:text-slate-500">
             <span className="inline-flex items-center gap-1.5">
-              <BookOpen className="size-4 text-teal-500" />
-              Ngữ cảnh câu (TOEIC / IELTS Context)
+              <BookOpen className="size-4 text-teal-500 dark:text-teal-300" />
+              Câu ví dụ
             </span>
             <span className="text-slate-400">
               {playMode === "quiz" ? "Chọn 1 trong 4 từ" : "Gõ từ chính xác vào ô"}
@@ -523,10 +523,10 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
             {/* If Answered: show result badge */}
             {isAnswered ? (
               <span
-                className={`inline-block px-3.5 py-1.5 mx-1.5 rounded-xl border-2 font-black transition-all ${
+                className={`inline-block px-3.5 py-1.5 mx-1.5 rounded-xl border-2 font-bold transition-all ${
                   isCorrect
-                    ? "border-emerald-500 bg-emerald-100/70 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 ring-4 ring-emerald-400/20 shadow-md"
-                    : "border-rose-500 bg-rose-100/70 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200 ring-4 ring-rose-400/20 line-through shadow-md"
+                    ? "border-emerald-500 bg-emerald-100/70 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 ring-4 ring-emerald-400/20"
+                    : "border-rose-500 bg-rose-100/70 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200 ring-4 ring-rose-400/20 line-through"
                 }`}
               >
                 {selectedWord || currentWord.headword}
@@ -546,14 +546,14 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
                     }
                   }}
                   placeholder={hintLevel >= 1 ? `${wordAnswer[0]}...` : "nhập từ..."}
-                  className="px-3.5 py-1 text-center font-black text-lg sm:text-xl rounded-xl border-2 border-dashed border-teal-500 bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-300 focus:outline-none focus:border-teal-600 focus:ring-4 focus:ring-teal-500/20 w-36 sm:w-48 shadow-inner"
+                  className="px-3.5 py-1 text-center font-bold text-lg sm:text-xl rounded-xl border-2 border-dashed border-teal-500 bg-white dark:bg-slate-900 text-teal-700 dark:text-teal-300 focus:outline-none focus:border-teal-600 focus:ring-4 focus:ring-teal-500/20 w-36 sm:w-48"
                   autoComplete="off"
                   spellCheck="false"
                 />
               </span>
             ) : (
               /* Quiz mode: Dashed blank indicator */
-              <span className="inline-block px-4 py-1 mx-1.5 rounded-xl border-2 border-dashed border-teal-500 text-teal-600 dark:text-teal-400 bg-teal-50/50 dark:bg-teal-950/30 min-w-[120px] font-black animate-pulse">
+              <span className="inline-block px-4 py-1 mx-1.5 rounded-xl border-2 border-dashed border-teal-500 text-teal-600 dark:text-teal-400 bg-teal-50/50 dark:bg-teal-950/30 min-w-[120px] font-bold animate-pulse">
                 {hintLevel >= 1 ? hint1Pattern : "________"}
               </span>
             )}
@@ -571,10 +571,10 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   hintLevel >= 3
                     ? "bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed border border-slate-200 dark:border-slate-700"
-                    : "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 hover:bg-amber-100 hover:scale-105 active:scale-95 shadow-xs"
+                    : "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 hover:bg-amber-100 hover:scale-105 active:scale-95"
                 }`}
               >
-                <Lightbulb className="size-3.5 text-amber-500 fill-amber-500" />
+                <Lightbulb className="size-3.5 text-amber-500 dark:text-amber-300 fill-amber-500" />
                 <span>
                   {hintLevel === 0 && "Gợi ý 1: Chữ cái đầu (-25đ)"}
                   {hintLevel === 1 && "Gợi ý 2: Nghĩa từ (-50đ)"}
@@ -612,7 +612,7 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
               /* Quiz 4 Options Grid */
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <p className="text-xs font-bold text-slate-400">
                     Chọn từ phù hợp nhất với ngữ cảnh câu:
                   </p>
                   <span className="text-xs text-slate-400 font-medium hidden sm:inline">
@@ -634,19 +634,19 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
                         className={`group flex items-center justify-between p-4 rounded-2xl border-2 text-left font-bold transition-all duration-150 cursor-pointer select-none active:scale-[0.98] ${
                           isEliminated
                             ? "opacity-35 bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 cursor-not-allowed line-through text-slate-400"
-                            : "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:bg-teal-50/40 dark:hover:bg-teal-950/30 hover:shadow-md hover:scale-[1.01]"
+                            : "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:bg-teal-50/40 dark:hover:bg-teal-950/30 hover:scale-[1.01]"
                         }`}
                       >
                         <div className="flex items-center gap-3">
-                          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-black text-sm flex items-center justify-center group-hover:bg-teal-500 group-hover:text-white transition-colors">
+                          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm flex items-center justify-center group-hover:bg-teal-500 group-hover:text-white transition-colors">
                             {labelLetter}
                           </span>
                           <div>
-                            <span className="text-base sm:text-lg font-black text-slate-800 dark:text-slate-100 block">
+                            <span className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 block">
                               {opt.headword}
                             </span>
                             {opt.partOfSpeech && (
-                              <span className="text-[11px] text-slate-400 font-medium">
+                              <span className="text-xs text-slate-400 font-medium">
                                 {formatPartOfSpeech(opt.partOfSpeech)}
                               </span>
                             )}
@@ -673,7 +673,7 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
                       if (e.key === "Enter") handleSubmitAnswer(typedInput);
                     }}
                     placeholder="Gõ từ vựng tiếng Anh vào đây..."
-                    className="w-full px-5 py-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-base focus:border-teal-500 focus:ring-4 focus:ring-teal-500/20 outline-none shadow-sm transition-all"
+                    className="w-full px-5 py-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-base focus:border-teal-500 focus:ring-4 focus:ring-teal-500/20 outline-none transition-all"
                   />
                   {typedInput && (
                     <button
@@ -689,7 +689,7 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
                   type="button"
                   disabled={!typedInput.trim()}
                   onClick={() => handleSubmitAnswer(typedInput)}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-base cursor-pointer shadow-lg shadow-teal-500/20 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-base cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95"
                 >
                   <Send className="size-4" />
                   <span>Kiểm tra</span>
@@ -704,8 +704,8 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
           <div
             className={`rounded-3xl border-2 p-5 sm:p-7 space-y-5 animate-in fade-in slide-in-from-bottom-3 duration-200 ${
               isCorrect
-                ? "border-emerald-300 dark:border-emerald-800/80 bg-gradient-to-b from-emerald-50/70 to-white dark:from-emerald-950/30 dark:to-slate-900"
-                : "border-rose-300 dark:border-rose-800/80 bg-gradient-to-b from-rose-50/70 to-white dark:from-rose-950/30 dark:to-slate-900"
+                ? "border-emerald-300 dark:border-emerald-800/80 bg-emerald-50/70 dark:bg-emerald-950/30"
+                : "border-rose-300 dark:border-rose-800/80 bg-rose-50/70 dark:bg-rose-950/30"
             }`}
           >
             {/* Header: Result status + Next Button */}
@@ -714,8 +714,8 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
                 <div
                   className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
                     isCorrect
-                      ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/30"
-                      : "bg-rose-500 text-white shadow-md shadow-rose-500/30"
+                      ? "bg-emerald-500 text-white"
+                      : "bg-rose-500 text-white"
                   }`}
                 >
                   {isCorrect ? <CheckCircle2 className="size-7" /> : <XCircle className="size-7" />}
@@ -723,13 +723,13 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
                 <div>
                   <div className="flex items-center gap-2">
                     <h4
-                      className={`text-lg font-black ${
+                      className={`text-lg font-bold ${
                         isCorrect
                           ? "text-emerald-700 dark:text-emerald-300"
                           : "text-rose-700 dark:text-rose-300"
                       }`}
                     >
-                      {isCorrect ? "Chính xác! Hoàn thành xuất sắc 🎉" : "Chưa chính xác! Cùng xem giải thích nhé"}
+                      {isCorrect ? "Chính xác!  " : "Chưa chính xác! Cùng xem giải thích nhé"}
                     </h4>
                   </div>
                   <p className="text-xs text-slate-500 font-medium">
@@ -745,13 +745,13 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
                 ref={nextButtonRef}
                 type="button"
                 onClick={handleNextQuestion}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-black text-sm cursor-pointer shadow-lg shadow-teal-500/25 transition-all hover:scale-105 active:scale-95"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm cursor-pointer transition-all hover:scale-105 active:scale-95"
               >
                 <span>
                   {currentIndex + 1 < eligibleWords.length ? "Câu tiếp theo" : "Xem tổng kết"}
                 </span>
                 <ArrowRight className="size-4" />
-                <span className="text-[11px] opacity-75 font-normal ml-1 hidden md:inline">
+                <span className="text-xs opacity-75 font-normal ml-1 hidden md:inline">
                   (Enter ↵)
                 </span>
               </button>
@@ -763,7 +763,7 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
               <div className="p-4 rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="text-base font-black text-slate-900 dark:text-white">
+                    <span className="text-base font-bold text-slate-900 dark:text-white">
                       {currentWord.headword}
                     </span>
                     <span className="text-xs text-slate-400 font-mono">
@@ -792,14 +792,14 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
 
               {/* Right Column: Collocation & Context Analysis */}
               <div className="p-4 rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
-                <span className="text-xs font-black uppercase tracking-wider text-teal-600 dark:text-teal-400 block">
+                <span className="text-xs font-bold text-teal-600 dark:text-teal-400 block">
                   Ngữ cảnh & Collocation (Cách dùng từ)
                 </span>
 
                 {matchingCollocation ? (
                   <div className="space-y-1">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 text-xs font-black">
-                      <Sparkles className="size-3 text-teal-500" />
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 text-xs font-bold">
+                      <Sparkles className="size-3 text-teal-500 dark:text-teal-300" />
                       Cụm từ: {matchingCollocation.collocation}
                     </div>
                     {matchingCollocation.meaningVi && (

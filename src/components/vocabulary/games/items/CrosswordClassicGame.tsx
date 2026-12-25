@@ -289,7 +289,7 @@ function generateDynamicCrossword(
 
       return {
         id: `dynamic-${seed}-${attempt}`,
-        title: `Ô Chữ Từ Vựng #${seed + 1}`,
+        title: `Ô chữ #${seed + 1}`,
         theme: `Đan xen ${clues.length} từ vựng từ bài học của bạn`,
         size: finalSize,
         clues,
@@ -600,7 +600,7 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
               }
               setFeedback({
                 type: "success",
-                message: `🎉 Chính xác! Bạn đã giải đúng từ "${clue.word}" (+40 điểm)!`,
+                message: `Chính xác! Bạn đã giải đúng từ "${clue.word}" (+40 điểm)!`,
               });
               // Clean any wrong flags for this clue
               for (let i = 0; i < clue.word.length; i++) {
@@ -623,7 +623,7 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
             setWrongCells(new Set(nextWrong));
             setFeedback({
               type: "error",
-              message: `❌ Từ "${clue.direction === "ACROSS" ? "Hàng Ngang" : "Hàng Dọc"} #${clue.num}" chưa đúng, có chữ cái sai!`,
+              message: `Từ "${clue.direction === "ACROSS" ? "Hàng ngang" : "Hàng dọc"} #${clue.num}" chưa đúng, có chữ cái sai!`,
             });
           }
         }
@@ -641,7 +641,7 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
         setScore(earnedScore);
         setFeedback({
           type: "success",
-          message: "🏆 Xuất sắc! Bạn đã giải trọn vẹn toàn bộ ô chữ!",
+          message: "Xuất sắc! Bạn đã giải trọn vẹn toàn bộ ô chữ!",
         });
 
         if (onFinishRef.current && !hasFinishedRef.current) {
@@ -898,7 +898,7 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
       });
       setFeedback({
         type: "error",
-        message: `❌ Chưa đúng! Từ #${activeClue.num} có ${wordErrors.length} chữ cái bị sai (đã đánh dấu màu đỏ)!`,
+        message: `Chưa đúng! Từ #${activeClue.num} có ${wordErrors.length} chữ cái bị sai (đã đánh dấu màu đỏ)!`,
       });
     } else {
       playSuccessSound();
@@ -906,7 +906,7 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
       setSolvedClueKeys((prev) => new Set([...prev, clueKey]));
       setFeedback({
         type: "success",
-        message: `🎉 Chính xác! Bạn đã giải đúng hoàn toàn từ "${activeClue.word}"!`,
+        message: `Chính xác! Bạn đã giải đúng hoàn toàn từ "${activeClue.word}"!`,
       });
       if (activeClue.wordObj) {
         pronounceWord(activeClue.wordObj);
@@ -987,11 +987,11 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
   // Màn hình thông báo khi chưa đủ từ vựng để tạo ô chữ (Không dùng mock data)
   if (!currentBoard) {
     return (
-      <div className="p-8 sm:p-12 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-4 max-w-lg mx-auto shadow-xl">
-        <div className="w-16 h-16 rounded-3xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 flex items-center justify-center mx-auto shadow-md">
+      <div className="p-8 sm:p-12 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-4 max-w-lg mx-auto">
+        <div className="w-16 h-16 rounded-3xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 flex items-center justify-center mx-auto">
           <HelpCircle className="size-8" />
         </div>
-        <h3 className="text-lg sm:text-xl font-black text-slate-800 dark:text-slate-100">
+        <h3 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">
           Chưa đủ từ vựng để tạo ô chữ
         </h3>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -1002,13 +1002,13 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
   }
 
   return (
-    <div className="w-full rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-hidden transition-all mx-auto">
+    <div className="w-full rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden transition-all mx-auto">
       {/* Top HUD Header: Topic, Timer, Lives, Score */}
       <div className="p-4 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/70 space-y-3">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Theme badge */}
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-xl text-xs font-black uppercase tracking-wider bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="shrink-0 whitespace-nowrap px-3 py-1 rounded-xl text-xs font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
               {currentBoard.title}
             </span>
             <span className="text-xs font-semibold text-slate-400 hidden sm:inline">
@@ -1019,9 +1019,9 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
                 type="button"
                 onClick={() => setBoardIndex((prev) => prev + 1)}
                 title="Đổi sang ô chữ khác"
-                className="px-2.5 py-1 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 inline-flex items-center gap-1 cursor-pointer transition-all hover:scale-105 active:scale-95 shadow-2xs"
+                className="whitespace-nowrap px-2.5 py-1 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 inline-flex items-center gap-1 cursor-pointer transition-all hover:scale-105 active:scale-95"
               >
-                <RotateCcw className="size-3 text-blue-500" />
+                <RotateCcw className="size-3 text-blue-500 dark:text-blue-300" />
                 <span>Đổi ván</span>
               </button>
             )}
@@ -1036,7 +1036,7 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
                   key={i}
                   className={`size-3.5 sm:size-4 transition-all duration-200 ${
                     i < lives
-                      ? "text-rose-500 fill-rose-500 scale-100"
+                      ? "text-rose-500 dark:text-rose-300 fill-rose-500 scale-100"
                       : "text-slate-300 dark:text-slate-700 scale-85 opacity-40"
                   }`}
                 />
@@ -1044,15 +1044,15 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
             </div>
 
             {/* Timer */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold text-slate-700 dark:text-slate-200 shadow-2xs">
-              <Clock className="size-3.5 text-blue-500" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono font-bold text-slate-700 dark:text-slate-200">
+              <Clock className="size-3.5 text-blue-500 dark:text-blue-300" />
               <span>{formatTimer(elapsedSeconds)}</span>
             </div>
 
             {/* Score */}
             <div className="text-right">
-              <span className="text-[10px] text-slate-400 font-medium block">Điểm</span>
-              <span className="text-sm font-black text-blue-600 dark:text-blue-400 font-mono">
+              <span className="text-xs text-slate-400 font-medium block">Điểm</span>
+              <span className="text-sm font-bold text-blue-600 dark:text-blue-400 font-mono">
                 {score}
               </span>
             </div>
@@ -1062,12 +1062,12 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
         {/* Dynamic Status Feedback Notification Banner (Right/Wrong alerts) */}
         {feedback && (
           <div
-            className={`p-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-3 shadow-md animate-in fade-in slide-in-from-top-1 duration-200 ${
+            className={`p-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-3 animate-in fade-in slide-in-from-top-1 duration-200 ${
               feedback.type === "success"
-                ? "bg-emerald-500/15 border-2 border-emerald-500/40 text-emerald-800 dark:text-emerald-200 shadow-emerald-500/10"
+                ? "bg-emerald-500/15 border-2 border-emerald-500/40 text-emerald-800 dark:text-emerald-200"
                 : feedback.type === "error"
-                  ? "bg-rose-500/15 border-2 border-rose-500/40 text-rose-800 dark:text-rose-200 animate-shake shadow-rose-500/10"
-                  : "bg-blue-500/15 border-2 border-blue-500/40 text-blue-800 dark:text-blue-200 shadow-blue-500/10"
+                  ? "bg-rose-500/15 border-2 border-rose-500/40 text-rose-800 dark:text-rose-200 animate-shake"
+                  : "bg-blue-500/15 border-2 border-blue-500/40 text-blue-800 dark:text-blue-200"
             }`}
           >
             <div className="flex items-center gap-2">
@@ -1094,15 +1094,15 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
 
         {/* Current Active Clue Ribbon */}
         {activeClue ? (
-          <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-blue-500/10 via-indigo-500/10 to-teal-500/10 border border-blue-500/25 flex flex-wrap items-center justify-between gap-2 shadow-xs">
+          <div className="p-3 sm:p-3.5 rounded-2xl bg-blue-500/10 border border-blue-500/25 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               {solvedClueKeys.has(`${activeClue.direction}-${activeClue.num}`) ? (
-                <span className="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white font-black text-xs flex items-center gap-1 shadow-xs">
+                <span className="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center gap-1">
                   <CheckCircle2 className="size-3" />
                   #{activeClue.num} {activeClue.direction === "ACROSS" ? "Ngang" : "Dọc"} (ĐÃ GIẢI)
                 </span>
               ) : (
-                <span className="px-2.5 py-0.5 rounded-lg bg-blue-600 text-white font-black text-xs">
+                <span className="px-2.5 py-0.5 rounded-lg bg-blue-600 text-white font-bold text-xs">
                   #{activeClue.num} {activeClue.direction === "ACROSS" ? "Ngang" : "Dọc"}
                 </span>
               )}
@@ -1118,7 +1118,7 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
               <button
                 type="button"
                 onClick={() => setActiveDirection((d) => (d === "ACROSS" ? "DOWN" : "ACROSS"))}
-                className="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-blue-600 cursor-pointer shadow-2xs transition-all"
+                className="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-blue-600 cursor-pointer transition-all"
                 title="Bấm Space để đổi hướng"
               >
                 Đổi hướng ({activeDirection === "ACROSS" ? "Dọc ↵" : "Ngang ↵"})
@@ -1144,12 +1144,12 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
       <div className="p-4 sm:p-6 lg:p-8 space-y-6">
         {/* Game Over Banner */}
         {isGameOver && (
-          <div className="p-6 rounded-3xl bg-gradient-to-b from-rose-50 to-white dark:from-rose-950/30 dark:to-slate-900 border-2 border-rose-200 dark:border-rose-900/60 text-center space-y-3 shadow-lg animate-in zoom-in-95 duration-200">
-            <div className="w-14 h-14 rounded-2xl bg-rose-100 dark:bg-rose-900/50 text-rose-600 flex items-center justify-center mx-auto shadow-md shadow-rose-500/20">
+          <div className="p-6 rounded-3xl bg-rose-50 dark:bg-rose-950/30 border-2 border-rose-200 dark:border-rose-900/60 text-center space-y-3 animate-in zoom-in-95 duration-200">
+            <div className="w-14 h-14 rounded-2xl bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-300 flex items-center justify-center mx-auto">
               <Skull className="size-7" />
             </div>
-            <h3 className="text-xl font-black text-rose-600 dark:text-rose-400">
-              Hết Trái Tim Cơ Hội!
+            <h3 className="text-xl font-bold text-rose-600 dark:text-rose-400">
+              Hết lượt sai
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400 max-w-sm mx-auto">
               Bạn đã dùng hết {MAX_LIVES} lượt kiểm tra sai. Hãy thử lại ô chữ này nhé!
@@ -1158,7 +1158,7 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
               <button
                 type="button"
                 onClick={initializeBoard}
-                className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer shadow-md shadow-rose-500/20 transition-all hover:scale-105 active:scale-95"
+                className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer transition-all hover:scale-105 active:scale-95"
               >
                 Thử lại từ đầu
               </button>
@@ -1168,13 +1168,13 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
 
         {/* Victory Banner */}
         {isCompleted && (
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-emerald-50 to-white dark:from-emerald-950/30 dark:to-slate-900 border-2 border-emerald-300 dark:border-emerald-800/80 text-center space-y-4 shadow-xl animate-in zoom-in-95 duration-200">
-            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-emerald-500 to-teal-600 text-white flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/30">
+          <div className="p-6 sm:p-8 rounded-3xl bg-emerald-50 dark:bg-emerald-950/30 border-2 border-emerald-300 dark:border-emerald-800/80 text-center space-y-4 animate-in zoom-in-95 duration-200">
+            <div className="w-16 h-16 rounded-3xl bg-emerald-500 text-white flex items-center justify-center mx-auto">
               <Trophy className="size-8 text-amber-300" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-xl sm:text-2xl font-black text-emerald-700 dark:text-emerald-300">
-                Hoàn Thành Toàn Bộ Ô Chữ! 🎉
+              <h3 className="text-xl sm:text-2xl font-bold text-emerald-700 dark:text-emerald-300">
+                Bạn đã giải xong ô chữ
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400">
                 Bạn đã giải xong toàn bộ các từ đan xen trong {formatTimer(elapsedSeconds)}!
@@ -1183,14 +1183,14 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
 
             <div className="grid grid-cols-2 gap-3 max-w-xs mx-auto py-1">
               <div className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span className="text-[11px] text-slate-400 block font-medium">Thời gian</span>
-                <strong className="text-base font-black text-blue-600 font-mono">
+                <span className="text-xs text-slate-400 block font-medium">Thời gian</span>
+                <strong className="text-base font-bold text-blue-600 dark:text-blue-300 font-mono">
                   {formatTimer(elapsedSeconds)}
                 </strong>
               </div>
               <div className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span className="text-[11px] text-slate-400 block font-medium">Điểm số</span>
-                <strong className="text-base font-black text-emerald-600 font-mono">
+                <span className="text-xs text-slate-400 block font-medium">Điểm số</span>
+                <strong className="text-base font-bold text-emerald-600 dark:text-emerald-300 font-mono">
                   {score}
                 </strong>
               </div>
@@ -1200,7 +1200,7 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
               <button
                 type="button"
                 onClick={() => setBoardIndex((prev) => prev + 1)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-sm cursor-pointer shadow-lg shadow-emerald-500/25 transition-all hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer transition-all hover:scale-105 active:scale-95"
               >
                 <span>Chơi ô chữ tiếp theo</span>
                 <ChevronRight className="size-4" />
@@ -1215,7 +1215,7 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
             {/* The Grid Box Container - Perfectly responsive, NO scrollbar */}
             <div className="w-full flex justify-center p-0.5 sm:p-2">
               <div
-                className="w-full max-w-[540px] aspect-square grid gap-1 sm:gap-1.5 p-2 sm:p-3.5 rounded-3xl bg-slate-100/90 dark:bg-slate-800/80 border-2 border-slate-200/90 dark:border-slate-700/80 shadow-md select-none"
+                className="w-full max-w-[540px] aspect-square grid gap-1 sm:gap-1.5 p-2 sm:p-3.5 rounded-3xl bg-slate-100/90 dark:bg-slate-800/80 border-2 border-slate-200/90 dark:border-slate-700/80 select-none"
                 style={{
                   gridTemplateColumns: `repeat(${currentBoard.size}, minmax(0, 1fr))`,
                   gridTemplateRows: `repeat(${currentBoard.size}, minmax(0, 1fr))`,
@@ -1270,19 +1270,19 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
                     if (isWrong) {
                       // Wrong letter styling takes absolute priority so user always sees mistakes!
                       if (isSelected) {
-                        cellClasses = "bg-rose-100 dark:bg-rose-950/85 text-rose-900 dark:text-rose-100 border-2 border-rose-500 ring-4 ring-rose-400/60 z-20 scale-105 shadow-md animate-shake";
+                        cellClasses = "bg-rose-100 dark:bg-rose-950/85 text-rose-900 dark:text-rose-100 border-2 border-rose-500 ring-4 ring-rose-400/60 z-20 scale-105 animate-shake";
                       } else {
-                        cellClasses = "bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 border-2 border-rose-500 animate-shake shadow-xs";
+                        cellClasses = "bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 border-2 border-rose-500 animate-shake";
                       }
                     } else if (isSelected) {
                       // Selected cursor
-                      cellClasses = "bg-amber-100 dark:bg-amber-400 text-amber-950 border-2 border-amber-500 ring-2 ring-amber-400/60 z-10 scale-105 shadow-md";
+                      cellClasses = "bg-amber-100 dark:bg-amber-400 text-amber-950 border-2 border-amber-500 ring-2 ring-amber-400/60 z-10 scale-105";
                     } else if (isCellSolved) {
                       // Solved word cells
-                      cellClasses = "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 border-2 border-emerald-400/80 dark:border-emerald-500/70 shadow-2xs";
+                      cellClasses = "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 border-2 border-emerald-400/80 dark:border-emerald-500/70";
                     } else if (inActiveWord) {
                       // Currently active clue letters
-                      cellClasses = "bg-sky-100 dark:bg-sky-950/70 text-sky-900 dark:text-sky-100 border-2 border-sky-400 dark:border-sky-500/70 shadow-xs";
+                      cellClasses = "bg-sky-100 dark:bg-sky-950/70 text-sky-900 dark:text-sky-100 border-2 border-sky-400 dark:border-sky-500/70";
                     } else if (isCorrect) {
                       cellClasses = "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border-2 border-emerald-400";
                     }
@@ -1291,12 +1291,12 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
                       <div
                         key={`${r}-${c}`}
                         onClick={() => handleCellClick(r, c)}
-                        className={`relative w-full h-full aspect-square rounded-lg sm:rounded-xl flex items-center justify-center font-black text-xs sm:text-base md:text-lg cursor-pointer transition-all duration-150 shadow-xs select-none ${cellClasses}`}
+                        className={`relative w-full h-full aspect-square rounded-lg sm:rounded-xl flex items-center justify-center font-bold text-xs sm:text-base md:text-lg cursor-pointer transition-all duration-150 select-none ${cellClasses}`}
                       >
                         {/* Clue Number Badge */}
                         {clueNum && (
                           <span
-                            className={`absolute top-0.5 left-1 text-[7px] sm:text-[9px] font-mono font-bold leading-none ${
+                            className={`absolute top-0.5 left-1 text-[7px] sm:text-xs font-mono font-bold leading-none ${
                               isWrong
                                 ? "text-rose-600 dark:text-rose-400"
                                 : isSelected
@@ -1332,40 +1332,40 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
               <button
                 type="button"
                 onClick={handleCheckCurrentWord}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 shadow-2xs transition-all cursor-pointer hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 transition-all cursor-pointer hover:scale-105 active:scale-95"
                 title="Kiểm tra từ đang chọn"
               >
-                <CheckCircle2 className="size-3.5 text-blue-500" />
+                <CheckCircle2 className="size-3.5 text-blue-500 dark:text-blue-300" />
                 <span>Kiểm tra từ này</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleRevealCell}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-2xs transition-all cursor-pointer hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer hover:scale-105 active:scale-95"
                 title="Tiết lộ chữ cái ở ô này (-20đ)"
               >
-                <Lightbulb className="size-3.5 text-amber-500" />
+                <Lightbulb className="size-3.5 text-amber-500 dark:text-amber-300" />
                 <span>Mở ô này</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleRevealWord}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-2xs transition-all cursor-pointer hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer hover:scale-105 active:scale-95"
                 title="Mở toàn bộ từ đang chọn (-50đ)"
               >
-                <Wand2 className="size-3.5 text-indigo-500" />
+                <Wand2 className="size-3.5 text-indigo-500 dark:text-indigo-300" />
                 <span>Mở cả từ</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleCheckErrors}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-2xs transition-all cursor-pointer hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer hover:scale-105 active:scale-95"
                 title="Kiểm tra các ô sai mà không tiết lộ đáp án (-10đ)"
               >
-                <Eye className="size-3.5 text-rose-500" />
+                <Eye className="size-3.5 text-rose-500 dark:text-rose-300" />
                 <span>Kiểm tra lỗi toàn bảng</span>
               </button>
 
@@ -1374,7 +1374,7 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
                 onClick={() => setAutoCheck((c) => !c)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                   autoCheck
-                    ? "bg-emerald-500 text-white border-emerald-600 shadow-sm"
+                    ? "bg-emerald-500 text-white border-emerald-600"
                     : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700"
                 }`}
                 title="Bật/tắt tự động báo lỗi khi gõ"
@@ -1391,9 +1391,9 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
               {/* ACROSS Clues Panel */}
               <div className="p-3 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-2">
                 <div className="flex items-center justify-between pb-1 border-b border-slate-200 dark:border-slate-700/60">
-                  <h4 className="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
                     <ArrowRight className="size-3.5" />
-                    Hàng Ngang ({acrossClues.length})
+                    Hàng ngang ({acrossClues.length})
                   </h4>
                 </div>
 
@@ -1409,25 +1409,25 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
                         onClick={() => handleSelectClue(clue)}
                         className={`p-2 rounded-xl border text-left text-xs transition-all cursor-pointer select-none ${
                           isSelectedClue
-                            ? "bg-blue-50 dark:bg-blue-950/60 border-blue-400 text-blue-950 dark:text-blue-100 shadow-2xs ring-1 ring-blue-400/50"
+                            ? "bg-blue-50 dark:bg-blue-950/60 border-blue-400 text-blue-950 dark:text-blue-100 ring-1 ring-blue-400/50"
                             : isSolved
-                              ? "bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700/60 text-emerald-950 dark:text-emerald-100 shadow-2xs"
+                              ? "bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700/60 text-emerald-950 dark:text-emerald-100"
                               : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-300 dark:hover:border-blue-600"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-1 mb-0.5">
                           <span
-                            className={`font-black text-[11px] flex items-center gap-1 ${
+                            className={`font-bold text-xs flex items-center gap-1 ${
                               isSolved
                                 ? "text-emerald-600 dark:text-emerald-400"
                                 : "text-blue-600 dark:text-blue-400"
                             }`}
                           >
-                            {isSolved && <CheckCircle2 className="size-3 text-emerald-500 shrink-0" />}
+                            {isSolved && <CheckCircle2 className="size-3 text-emerald-500 dark:text-emerald-300 shrink-0" />}
                             #{clue.num} ({clue.word.length} chữ)
                           </span>
                           <span
-                            className={`text-[9px] uppercase font-bold px-1.5 py-0.2 rounded-md ${
+                            className={`text-xs font-bold px-1.5 py-0.2 rounded-md ${
                               isSolved
                                 ? "bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300"
                                 : "text-slate-400"
@@ -1437,7 +1437,7 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
                           </span>
                         </div>
                         <p
-                          className={`font-semibold line-clamp-2 leading-tight text-[11px] sm:text-xs ${
+                          className={`font-semibold line-clamp-2 leading-tight text-xs sm:text-xs ${
                             isSolved ? "text-emerald-900 dark:text-emerald-200" : ""
                           }`}
                         >
@@ -1452,9 +1452,9 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
               {/* DOWN Clues Panel */}
               <div className="p-3 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-2">
                 <div className="flex items-center justify-between pb-1 border-b border-slate-200 dark:border-slate-700/60">
-                  <h4 className="text-xs font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
                     <ArrowDown className="size-3.5" />
-                    Hàng Dọc ({downClues.length})
+                    Hàng dọc ({downClues.length})
                   </h4>
                 </div>
 
@@ -1470,25 +1470,25 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
                         onClick={() => handleSelectClue(clue)}
                         className={`p-2 rounded-xl border text-left text-xs transition-all cursor-pointer select-none ${
                           isSelectedClue
-                            ? "bg-indigo-50 dark:bg-indigo-950/60 border-indigo-400 text-indigo-950 dark:text-indigo-100 shadow-2xs ring-1 ring-indigo-400/50"
+                            ? "bg-indigo-50 dark:bg-indigo-950/60 border-indigo-400 text-indigo-950 dark:text-indigo-100 ring-1 ring-indigo-400/50"
                             : isSolved
-                              ? "bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700/60 text-emerald-950 dark:text-emerald-100 shadow-2xs"
+                              ? "bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700/60 text-emerald-950 dark:text-emerald-100"
                               : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-indigo-300 dark:hover:border-indigo-600"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-1 mb-0.5">
                           <span
-                            className={`font-black text-[11px] flex items-center gap-1 ${
+                            className={`font-bold text-xs flex items-center gap-1 ${
                               isSolved
                                 ? "text-emerald-600 dark:text-emerald-400"
                                 : "text-indigo-600 dark:text-indigo-400"
                             }`}
                           >
-                            {isSolved && <CheckCircle2 className="size-3 text-emerald-500 shrink-0" />}
+                            {isSolved && <CheckCircle2 className="size-3 text-emerald-500 dark:text-emerald-300 shrink-0" />}
                             #{clue.num} ({clue.word.length} chữ)
                           </span>
                           <span
-                            className={`text-[9px] uppercase font-bold px-1.5 py-0.2 rounded-md ${
+                            className={`text-xs font-bold px-1.5 py-0.2 rounded-md ${
                               isSolved
                                 ? "bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300"
                                 : "text-slate-400"
@@ -1498,7 +1498,7 @@ export default function CrosswordClassicGame({ words, onFinish }: GameProps) {
                           </span>
                         </div>
                         <p
-                          className={`font-semibold line-clamp-2 leading-tight text-[11px] sm:text-xs ${
+                          className={`font-semibold line-clamp-2 leading-tight text-xs sm:text-xs ${
                             isSolved ? "text-emerald-900 dark:text-emerald-200" : ""
                           }`}
                         >

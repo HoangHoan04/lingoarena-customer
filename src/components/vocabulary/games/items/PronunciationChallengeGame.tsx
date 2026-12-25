@@ -165,10 +165,10 @@ export default function PronunciationChallengeGame({ words, onFinish }: GameProp
   if (isGameOver) {
     return (
       <div className="rounded-3xl border border-rose-200 dark:border-rose-900 bg-rose-50/50 dark:bg-rose-950/20 p-8 text-center space-y-4">
-        <div className="w-16 h-16 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-600 flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-300 flex items-center justify-center mx-auto">
           <Skull className="size-8" />
         </div>
-        <h3 className="text-xl font-black text-rose-600 dark:text-rose-400">
+        <h3 className="text-xl font-bold text-rose-600 dark:text-rose-400">
           Hết trái tim cơ hội!
         </h3>
         <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
@@ -185,7 +185,7 @@ export default function PronunciationChallengeGame({ words, onFinish }: GameProp
               setTranscript("");
               setStars(null);
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer shadow-lg shadow-rose-500/20 transition-all hover:scale-105"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer transition-all hover:scale-105"
           >
             <RotateCcw className="size-4" /> Thử lại
           </button>
@@ -197,10 +197,10 @@ export default function PronunciationChallengeGame({ words, onFinish }: GameProp
   const ipa = formatIpa(currentWord);
 
   return (
-    <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 shadow-xl space-y-6">
+    <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-        <span className="text-xs font-black uppercase tracking-wider text-rose-500">
+        <span className="text-xs font-bold text-rose-500 dark:text-rose-300">
           Từ {currentIndex + 1} / {eligibleWords.length}
         </span>
         <div className="flex items-center gap-3">
@@ -210,7 +210,7 @@ export default function PronunciationChallengeGame({ words, onFinish }: GameProp
                 key={i}
                 className={`size-4 transition-all ${
                   i < lives
-                    ? "text-rose-500 fill-rose-500 scale-100"
+                    ? "text-rose-500 dark:text-rose-300 fill-rose-500 scale-100"
                     : "text-slate-300 dark:text-slate-700 scale-90"
                 }`}
               />
@@ -228,11 +228,11 @@ export default function PronunciationChallengeGame({ words, onFinish }: GameProp
           <VocabAudioButton word={currentWord} compact />
         </div>
 
-        <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+        <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
           {currentWord.headword}
         </h2>
 
-        {ipa && <p className="text-sm font-semibold text-slate-400">[{ipa}]</p>}
+        {ipa && <p className="text-sm font-semibold text-slate-400">{ipa}</p>}
 
         <p className="text-sm font-bold text-slate-600 dark:text-slate-300">
           {currentWord.meaningVi}
@@ -247,10 +247,10 @@ export default function PronunciationChallengeGame({ words, onFinish }: GameProp
               type="button"
               onClick={startListening}
               disabled={isRecording}
-              className={`w-24 h-24 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer shadow-xl ${
+              className={`w-24 h-24 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer ${
                 isRecording
                   ? "bg-rose-500 text-white ring-8 ring-rose-500/30 scale-110 animate-pulse"
-                  : "bg-linear-to-tr from-rose-500 to-pink-500 text-white hover:scale-105 active:scale-95 shadow-rose-500/25"
+                  : "bg-rose-500 text-white hover:scale-105 active:scale-95"
               }`}
             >
               <Mic className="size-10" />
@@ -270,21 +270,21 @@ export default function PronunciationChallengeGame({ words, onFinish }: GameProp
                 onClick={() => handleManualPass(1)}
                 className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold"
               >
-                1 sao ⭐
+                1 sao
               </button>
               <button
                 type="button"
                 onClick={() => handleManualPass(2)}
                 className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold"
               >
-                2 sao ⭐⭐
+                2 sao
               </button>
               <button
                 type="button"
                 onClick={() => handleManualPass(3)}
-                className="px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-bold"
+                className="px-3 py-1.5 rounded-xl bg-primary text-on-brand text-xs font-bold"
               >
-                3 sao ⭐⭐⭐
+                3 sao
               </button>
             </div>
           </div>
@@ -294,7 +294,7 @@ export default function PronunciationChallengeGame({ words, onFinish }: GameProp
         {transcript && (
           <div className="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/60 max-w-sm mx-auto">
             <p className="text-xs text-slate-400">Âm thanh AI nhận diện được:</p>
-            <p className="text-sm font-black text-slate-900 dark:text-white mt-0.5">
+            <p className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">
               &ldquo;{transcript}&rdquo;
             </p>
           </div>
@@ -315,7 +315,7 @@ export default function PronunciationChallengeGame({ words, onFinish }: GameProp
               ))}
             </div>
 
-            <p className="text-sm font-black text-slate-800 dark:text-slate-200">
+            <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
               {stars === 3
                 ? "Phát âm xuất sắc chuẩn xác!"
                 : stars === 2
@@ -326,7 +326,7 @@ export default function PronunciationChallengeGame({ words, onFinish }: GameProp
             <button
               type="button"
               onClick={handleNextWord}
-              className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white text-xs font-black shadow-md shadow-primary/25 cursor-pointer mt-2"
+              className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-on-brand text-xs font-bold cursor-pointer mt-2"
             >
               {currentIndex + 1 < eligibleWords.length ? "Từ tiếp theo →" : "Xem kết quả"}
             </button>

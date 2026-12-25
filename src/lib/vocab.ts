@@ -30,8 +30,14 @@ export function deckCefrLevel(
   return deck.cefrLevel || deck.level || "";
 }
 
+/** Dữ liệu phiên âm có dòng kèm dấu gạch chéo, có dòng không, nên luôn đưa về dạng /…/. */
+export function slashIpa(ipa?: string | null) {
+  const core = (ipa ?? "").replace(/^[\s/[\]]+|[\s/[\]]+$/g, "");
+  return core ? `/${core}/` : "";
+}
+
 export function formatIpa(word: Pick<VocabWord, "ipaUs" | "ipaUk">) {
-  return word.ipaUs || word.ipaUk || "";
+  return slashIpa(word.ipaUs || word.ipaUk);
 }
 
 export function resolveMediaUrl(raw?: string | null): string {

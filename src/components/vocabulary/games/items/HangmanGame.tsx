@@ -162,7 +162,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
 
       setFeedback({
         type: "success",
-        message: `🎉 Xuất sắc! Bạn đã giải đúng từ "${targetWord}" (+${earned} điểm)!`,
+        message: `Xuất sắc! Bạn đã giải đúng từ "${targetWord}" (+${earned} điểm)!`,
       });
     } else if (isLost && currentWord) {
       playErrorSound();
@@ -309,7 +309,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
     return (
       <div className="rounded-3xl border-2 border-dashed border-slate-200 dark:border-slate-800 p-10 text-center space-y-4">
         <p className="text-slate-500 font-bold">
-          Bộ từ vựng này không có đủ từ thích hợp để chơi Hangman.
+          Bộ từ vựng này không có đủ từ thích hợp để chơi.
         </p>
       </div>
     );
@@ -328,17 +328,17 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
   }, [currentWord, targetWord]);
 
   return (
-    <div className="w-full rounded-3xl border border-slate-200/90 dark:border-slate-800/80 bg-white dark:bg-slate-900 shadow-xl overflow-hidden">
+    <div className="w-full rounded-3xl border border-slate-200/90 dark:border-slate-800/80 bg-white dark:bg-slate-900 overflow-hidden">
       {/* 1. Header Toolbar */}
       <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-3">
         {/* Left info badge */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shadow-inner">
+          <div className="w-10 h-10 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center">
             <Heart className="size-5 fill-current" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase tracking-wider text-rose-600 dark:text-rose-400">
+              <span className="text-xs font-bold text-rose-600 dark:text-rose-400">
                 Hangman
               </span>
               <span className="text-slate-300 dark:text-slate-700">·</span>
@@ -363,9 +363,9 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer transition-all"
             title="Đổi phong cách hình ảnh"
           >
-            <Palette className="size-3.5 text-amber-500" />
+            <Palette className="size-3.5 text-amber-500 dark:text-amber-300" />
             <span>
-              {visualTheme === "BALLOONS" ? "🎈 Bóng bay" : "🪢 Kinh điển"}
+              {visualTheme === "BALLOONS" ? "Bóng bay" : "Kinh điển"}
             </span>
           </button>
 
@@ -381,7 +381,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                 }}
                 className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                   difficulty === lvl
-                    ? "bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 shadow-2xs font-black"
+                    ? "bg-white dark:bg-slate-700 text-rose-600 dark:text-rose-400 font-bold"
                     : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
                 }`}
               >
@@ -395,16 +395,16 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
           </div>
 
           {/* Streak Combo Badge */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-black">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold">
             <Flame
-              className={`size-4 ${streak > 0 ? "text-amber-500 fill-amber-500 animate-pulse" : "text-slate-400"}`}
+              className={`size-4 ${streak > 0 ? "text-amber-500 dark:text-amber-300 fill-amber-500 animate-pulse" : "text-slate-400"}`}
             />
-            <span>{streak} Streak</span>
+            <span>{streak} liên tiếp</span>
           </div>
 
           {/* Score Badge */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300 text-xs font-black">
-            <Zap className="size-4 text-blue-500 fill-blue-500" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300 text-xs font-bold">
+            <Zap className="size-4 text-blue-500 dark:text-blue-300 fill-blue-500" />
             <span>{score} Điểm</span>
           </div>
         </div>
@@ -447,13 +447,13 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
       <div className="p-4 sm:p-6 lg:p-8 space-y-6">
         {/* Victory Completion Dialog */}
         {isCompleted && (
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-amber-50 to-white dark:from-amber-950/30 dark:to-slate-900 border-2 border-amber-400 dark:border-amber-700/80 text-center space-y-4 shadow-xl animate-in zoom-in-95 duration-200">
-            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-amber-400 to-yellow-300 text-amber-950 flex items-center justify-center mx-auto shadow-lg shadow-amber-500/30">
+          <div className="p-6 sm:p-8 rounded-3xl bg-amber-50 dark:bg-amber-950/30 border-2 border-amber-400 dark:border-amber-700/80 text-center space-y-4 animate-in zoom-in-95 duration-200">
+            <div className="w-16 h-16 rounded-3xl bg-amber-400 text-amber-950 flex items-center justify-center mx-auto">
               <Trophy className="size-8 fill-current" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-xl sm:text-2xl font-black text-amber-900 dark:text-amber-300">
-                Chúc Mừng Bạn Đã Hoàn Thành Hangman! 🎉
+              <h3 className="text-xl sm:text-2xl font-bold text-amber-900 dark:text-amber-300">
+                Bạn đã đoán xong
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                 Bạn đã vượt qua toàn bộ {eligibleWords.length} câu đố từ vựng!
@@ -462,20 +462,20 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
 
             <div className="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
               <div className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span className="text-[11px] text-slate-400 block font-medium">Từ giải đúng</span>
-                <strong className="text-base font-black text-emerald-600 font-mono">
+                <span className="text-xs text-slate-400 block font-medium">Từ giải đúng</span>
+                <strong className="text-base font-bold text-emerald-600 dark:text-emerald-300 font-mono">
                   {solvedCount}/{eligibleWords.length}
                 </strong>
               </div>
               <div className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span className="text-[11px] text-slate-400 block font-medium">Streak cao nhất</span>
-                <strong className="text-base font-black text-amber-600 font-mono">
+                <span className="text-xs text-slate-400 block font-medium">Chuỗi cao nhất</span>
+                <strong className="text-base font-bold text-amber-600 dark:text-amber-300 font-mono">
                   {maxStreak}
                 </strong>
               </div>
               <div className="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <span className="text-[11px] text-slate-400 block font-medium">Tổng điểm</span>
-                <strong className="text-base font-black text-blue-600 font-mono">
+                <span className="text-xs text-slate-400 block font-medium">Tổng điểm</span>
+                <strong className="text-base font-bold text-blue-600 dark:text-blue-300 font-mono">
                   {score}
                 </strong>
               </div>
@@ -485,7 +485,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
               <button
                 type="button"
                 onClick={handleRestart}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-amber-950 font-black text-sm cursor-pointer shadow-lg shadow-amber-500/25 transition-all hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-amber-950 font-bold text-sm cursor-pointer transition-all hover:scale-105 active:scale-95"
               >
                 <RotateCcw className="size-4" />
                 <span>Chơi lại lượt mới</span>
@@ -509,7 +509,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                     key={i}
                     className={`size-4 sm:size-4.5 transition-all duration-300 ${
                       i < remainingLives
-                        ? "text-rose-500 fill-rose-500 scale-100"
+                        ? "text-rose-500 dark:text-rose-300 fill-rose-500 scale-100"
                         : "text-slate-300 dark:text-slate-700 scale-90"
                     }`}
                   />
@@ -572,7 +572,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                     x2="110"
                     y2="45"
                     strokeWidth="2.5"
-                    className="text-amber-600"
+                    className="text-amber-600 dark:text-amber-300"
                     strokeDasharray="2,2"
                   />
 
@@ -584,7 +584,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                       cy="60"
                       r="14"
                       strokeWidth="3"
-                      className="text-rose-500 fill-rose-50 dark:fill-rose-950/40"
+                      className="text-rose-500 dark:text-rose-300 fill-rose-50 dark:fill-rose-950/40"
                     />
                   )}
                   {/* 2. Body */}
@@ -595,7 +595,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                       x2="110"
                       y2="115"
                       strokeWidth="3"
-                      className="text-rose-500"
+                      className="text-rose-500 dark:text-rose-300"
                     />
                   )}
                   {/* 3. Left Arm */}
@@ -607,7 +607,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                       y2="102"
                       strokeWidth="3"
                       strokeLinecap="round"
-                      className="text-rose-500"
+                      className="text-rose-500 dark:text-rose-300"
                     />
                   )}
                   {/* 4. Right Arm */}
@@ -619,7 +619,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                       y2="102"
                       strokeWidth="3"
                       strokeLinecap="round"
-                      className="text-rose-500"
+                      className="text-rose-500 dark:text-rose-300"
                     />
                   )}
                   {/* 5. Left Leg */}
@@ -631,7 +631,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                       y2="145"
                       strokeWidth="3"
                       strokeLinecap="round"
-                      className="text-rose-500"
+                      className="text-rose-500 dark:text-rose-300"
                     />
                   )}
                   {/* 6. Right Leg */}
@@ -643,7 +643,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                       y2="145"
                       strokeWidth="3"
                       strokeLinecap="round"
-                      className="text-rose-500"
+                      className="text-rose-500 dark:text-rose-300"
                     />
                   )}
                 </svg>
@@ -656,7 +656,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
             {/* Clue Box with Image */}
             <div className="p-4 sm:p-5 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 space-y-3 relative">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-black uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                <span className="text-xs font-bold text-rose-600 dark:text-rose-400">
                   Gợi ý nghĩa & ngữ cảnh
                 </span>
                 <div className="flex items-center gap-2">
@@ -668,7 +668,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                 {!isMeaningHidden && currentWord && (
                   <VocabWordImage
                     word={currentWord}
-                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0 relative shadow-sm"
+                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0 relative"
                   />
                 )}
 
@@ -688,7 +688,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                             message: "Đã mở nghĩa tiếng Việt & ảnh minh họa (-5 điểm)",
                           });
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300 text-xs font-bold border border-rose-300 dark:border-rose-700 cursor-pointer shadow-2xs transition-all"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300 text-xs font-bold border border-rose-300 dark:border-rose-700 cursor-pointer transition-all"
                       >
                         <Eye className="size-3.5" />
                         <span>Xem gợi ý nghĩa (-5đ)</span>
@@ -696,15 +696,15 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                     </div>
                   ) : (
                     <>
-                      <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
+                      <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
                         {currentWord.meaningVi}
                       </h3>
                       <p className="text-xs text-slate-500">
                         Từ loại:{" "}
-                        <strong className="uppercase text-slate-700 dark:text-slate-300">
+                        <strong className="text-slate-700 dark:text-slate-300">
                           {currentWord.partOfSpeech || "từ vựng"}
                         </strong>{" "}
-                        {ipa && `· [${ipa}]`}
+                        {ipa && `· ${ipa}`}
                       </p>
                       {maskedExample && (
                         <p className="text-xs text-slate-500 italic mt-1 max-w-lg">
@@ -737,12 +737,12 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                 return (
                   <div
                     key={`slot-${index}`}
-                    className={`w-11 h-14 sm:w-14 sm:h-17 rounded-2xl flex items-center justify-center font-black text-xl sm:text-3xl transition-all duration-200 select-none shadow-sm ${
+                    className={`w-11 h-14 sm:w-14 sm:h-17 rounded-2xl flex items-center justify-center font-bold text-xl sm:text-3xl transition-all duration-200 select-none ${
                       isRevealed
                         ? isMissed
                           ? "bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-400 text-rose-600 dark:text-rose-300 animate-pulse"
                           : isWon
-                            ? "bg-gradient-to-tr from-emerald-500 to-teal-400 text-white shadow-md shadow-emerald-500/30 scale-105"
+                            ? " bg-emerald-500 text-white scale-105"
                             : "bg-white dark:bg-slate-800 border-2 border-primary dark:border-[#7b9bee] text-primary dark:text-[#7b9bee]"
                         : "border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/30 text-transparent"
                     }`}
@@ -769,7 +769,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                     <AlertCircle className="size-6 text-rose-600 dark:text-rose-400 shrink-0" />
                   )}
                   <div>
-                    <p className="text-sm font-black">
+                    <p className="text-sm font-bold">
                       {isWon
                         ? "Chính xác! Bạn đã cứu được người bạn nhỏ!"
                         : "Rất tiếc! Bạn đã hết lượt cơ hội."}
@@ -785,7 +785,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                   <button
                     type="button"
                     onClick={handleNextWord}
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white text-xs font-black shadow-md shadow-primary/20 cursor-pointer transition-transform hover:scale-102"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-on-brand text-xs font-bold cursor-pointer transition-transform hover:scale-102"
                   >
                     <span>
                       {currentIndex + 1 < eligibleWords.length
@@ -812,9 +812,9 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                 type="button"
                 onClick={handleHintRevealLetter}
                 disabled={isWon || isLost}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 text-amber-700 dark:text-amber-300 font-bold transition-all cursor-pointer disabled:opacity-40 shadow-2xs"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 text-amber-700 dark:text-amber-300 font-bold transition-all cursor-pointer disabled:opacity-40"
               >
-                <KeyRound className="size-3 text-amber-500" />
+                <KeyRound className="size-3 text-amber-500 dark:text-amber-300" />
                 <span>Mở 1 chữ (-10đ)</span>
               </button>
 
@@ -823,9 +823,9 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                 type="button"
                 onClick={handleHintEliminateThree}
                 disabled={isWon || isLost}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 text-blue-700 dark:text-blue-300 font-bold transition-all cursor-pointer disabled:opacity-40 shadow-2xs"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 text-blue-700 dark:text-blue-300 font-bold transition-all cursor-pointer disabled:opacity-40"
               >
-                <Sparkles className="size-3 text-blue-500" />
+                <Sparkles className="size-3 text-blue-500 dark:text-blue-300" />
                 <span>Loại 3 chữ sai (-10đ)</span>
               </button>
             </div>
@@ -844,9 +844,9 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
                   type="button"
                   disabled={isGuessed || isDisabled || isWon || isLost}
                   onClick={() => handleGuess(letter)}
-                  className={`w-9 h-11 sm:w-12 sm:h-14 rounded-2xl font-black text-sm sm:text-base transition-all duration-150 select-none shadow-2xs active:scale-95 ${
+                  className={`w-9 h-11 sm:w-12 sm:h-14 rounded-2xl font-bold text-sm sm:text-base transition-all duration-150 select-none active:scale-95 ${
                     isCorrect
-                      ? "bg-emerald-500 text-white shadow-emerald-500/20 cursor-default opacity-90 scale-102"
+                      ? "bg-emerald-500 text-white cursor-default opacity-90 scale-102"
                       : isWrong
                         ? "bg-rose-100 dark:bg-rose-950/40 text-rose-400 border border-rose-300 dark:border-rose-800 line-through opacity-40 cursor-default"
                         : isDisabled

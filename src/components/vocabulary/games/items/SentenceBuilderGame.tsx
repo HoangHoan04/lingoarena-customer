@@ -143,10 +143,10 @@ export default function SentenceBuilderGame({ words, onFinish }: GameProps) {
   if (isGameOver) {
     return (
       <div className="rounded-3xl border border-rose-200 dark:border-rose-900 bg-rose-50/50 dark:bg-rose-950/20 p-8 text-center space-y-4">
-        <div className="w-16 h-16 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-600 flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-300 flex items-center justify-center mx-auto">
           <Skull className="size-8" />
         </div>
-        <h3 className="text-xl font-black text-rose-600 dark:text-rose-400">
+        <h3 className="text-xl font-bold text-rose-600 dark:text-rose-400">
           Hết trái tim cơ hội!
         </h3>
         <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
@@ -165,7 +165,7 @@ export default function SentenceBuilderGame({ words, onFinish }: GameProps) {
               setIsSolved(false);
               setIsWrong(false);
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer shadow-lg shadow-rose-500/20 transition-all hover:scale-105"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer transition-all hover:scale-105"
           >
             <RotateCcw className="size-4" /> Thử lại
           </button>
@@ -175,10 +175,10 @@ export default function SentenceBuilderGame({ words, onFinish }: GameProps) {
   }
 
   return (
-    <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 shadow-xl space-y-6">
+    <div className="rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-        <span className="text-xs font-black uppercase tracking-wider text-emerald-500">
+        <span className="text-xs font-bold text-emerald-500 dark:text-emerald-300">
           Câu {currentIndex + 1} / {eligibleWords.length}
         </span>
         <div className="flex items-center gap-3">
@@ -188,7 +188,7 @@ export default function SentenceBuilderGame({ words, onFinish }: GameProps) {
                 key={i}
                 className={`size-4 transition-all ${
                   i < lives
-                    ? "text-rose-500 fill-rose-500 scale-100"
+                    ? "text-rose-500 dark:text-rose-300 fill-rose-500 scale-100"
                     : "text-slate-300 dark:text-slate-700 scale-90"
                 }`}
               />
@@ -202,10 +202,10 @@ export default function SentenceBuilderGame({ words, onFinish }: GameProps) {
 
       {/* Target Vietnamese Meaning Clue */}
       <div className="text-center py-6 px-4 rounded-3xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 space-y-2">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+        <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
           Nghĩa câu tiếng Việt cần tạo:
         </span>
-        <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+        <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
           &ldquo;{currentWord.exampleVi || currentWord.meaningVi}&rdquo;
         </h3>
         <p className="text-xs text-slate-400">
@@ -221,7 +221,7 @@ export default function SentenceBuilderGame({ words, onFinish }: GameProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="text-rose-500 hover:underline cursor-pointer font-bold inline-flex items-center gap-1"
+              className="text-rose-500 dark:text-rose-300 hover:underline cursor-pointer font-bold inline-flex items-center gap-1"
             >
               <Delete className="size-3" /> Làm lại khay
             </button>
@@ -248,7 +248,7 @@ export default function SentenceBuilderGame({ words, onFinish }: GameProps) {
                 type="button"
                 disabled={isSolved}
                 onClick={() => handleRecallToken(idx)}
-                className={`px-3.5 py-2 rounded-2xl font-black text-sm sm:text-base border-2 transition-all cursor-pointer select-none active:scale-95 shadow-sm ${
+                className={`px-3.5 py-2 rounded-2xl font-bold text-sm sm:text-base border-2 transition-all cursor-pointer select-none active:scale-95 ${
                   isSolved
                     ? "border-emerald-500 bg-emerald-500 text-white"
                     : "border-primary bg-white dark:bg-slate-800 text-primary dark:text-[#7b9bee] hover:border-rose-400 hover:text-rose-500"
@@ -263,7 +263,7 @@ export default function SentenceBuilderGame({ words, onFinish }: GameProps) {
 
       {/* Scrambled Tokens Pool */}
       <div className="space-y-2">
-        <p className="text-xs font-bold uppercase tracking-wider text-slate-400 text-center">
+        <p className="text-xs font-bold text-slate-400 text-center">
           Ngân hàng khối từ:
         </p>
         <div className="flex flex-wrap gap-2.5 justify-center py-2">
@@ -273,10 +273,10 @@ export default function SentenceBuilderGame({ words, onFinish }: GameProps) {
               type="button"
               disabled={token.used || isSolved}
               onClick={() => handlePlaceToken(token)}
-              className={`px-4 py-2.5 rounded-2xl font-black text-sm sm:text-base border-2 transition-all duration-150 select-none active:scale-95 ${
+              className={`px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base border-2 transition-all duration-150 select-none active:scale-95 ${
                 token.used
                   ? "border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/40 text-transparent opacity-20 cursor-default"
-                  : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/20 cursor-pointer shadow-sm"
+                  : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/20 cursor-pointer"
               }`}
             >
               {token.used ? "" : token.text}
@@ -289,9 +289,9 @@ export default function SentenceBuilderGame({ words, onFinish }: GameProps) {
       {isSolved && (
         <div className="p-4 rounded-3xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300">
           <div className="flex items-center gap-3">
-            <CheckCircle2 className="size-6 text-emerald-500 shrink-0" />
+            <CheckCircle2 className="size-6 text-emerald-500 dark:text-emerald-300 shrink-0" />
             <div>
-              <p className="text-sm font-black">Ngữ pháp chính xác tuyệt vời!</p>
+              <p className="text-sm font-bold">Ngữ pháp chính xác tuyệt vời!</p>
               <p className="text-xs font-semibold">
                 {currentWord.exampleEn}
               </p>
@@ -301,7 +301,7 @@ export default function SentenceBuilderGame({ words, onFinish }: GameProps) {
           <button
             type="button"
             onClick={handleNextSentence}
-            className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white text-xs font-black shadow-md shadow-primary/20 cursor-pointer transition-transform hover:scale-102 shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-on-brand text-xs font-bold cursor-pointer transition-transform hover:scale-102 shrink-0"
           >
             {currentIndex + 1 < eligibleWords.length ? "Câu tiếp theo →" : "Xem kết quả"}
           </button>
