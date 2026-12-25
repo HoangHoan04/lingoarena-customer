@@ -70,3 +70,7 @@ export const useAuthStore = create<AuthState>((set) => {
     setLoading: (isLoading) => set({ isLoading }),
   };
 });
+
+/** Trang dựng ở máy chủ luôn là khách. Lượt vẽ đầu ở trình duyệt phải giống vậy, nếu không React báo lệch. */
+const guest: AuthState = { ...useAuthStore.getInitialState(), user: null, token: null, refreshToken: null, isAuthenticated: false };
+useAuthStore.getInitialState = () => guest;
