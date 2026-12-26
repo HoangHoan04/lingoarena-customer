@@ -62,6 +62,8 @@ jobs:
             NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }}
             NEXT_PUBLIC_SUPPORT_EMAIL=${{ vars.NEXT_PUBLIC_SUPPORT_EMAIL }}
             NEXT_PUBLIC_OPERATOR_NAME=${{ vars.NEXT_PUBLIC_OPERATOR_NAME }}
+            NEXT_PUBLIC_ICE_SERVERS=${{ vars.NEXT_PUBLIC_ICE_SERVERS }}
+            NEXT_PUBLIC_LOGIN_FACEBOOK=${{ vars.NEXT_PUBLIC_LOGIN_FACEBOOK }}
           tags: |
             ${{ steps.meta.outputs.image }}:main
             ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.tag }}
