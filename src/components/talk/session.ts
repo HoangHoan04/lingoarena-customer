@@ -1,5 +1,6 @@
 "use client";
 
+import { defaultLook, parseLook } from "@/components/persona/people";
 import { errorMessage } from "@/components/kit";
 import { conversationService } from "@/services/conversation.service";
 import { useToastStore } from "@/stores/useToastStore";
@@ -13,6 +14,11 @@ export type Line = { id: string; mine: boolean; text: string; vi?: string; fix?:
 export type Prompt = { text: string; vi?: string };
 
 export const personaLang = (p?: AiTutorPersonaApi | null): Lang => (p?.voiceLang?.toLowerCase().startsWith("zh") ? "zh-Hans" : "en");
+/** Hình 3D của nhân vật, chưa chọn thì lấy người mặc định theo giới tính. */
+export const lookOf = (p?: AiTutorPersonaApi | null) => parseLook(p?.animeId) || defaultLook(p?.gender?.toUpperCase());
+export const faceOf = (p?: AiTutorPersonaApi | null) => (p ? p.avatarUrl || `/characters/faces/${lookOf(p).id}.webp` : undefined);
+/** Giọng đọc riêng của từng nhân vật. */
+export const voiceOf = (p?: AiTutorPersonaApi | null) => ({ rate: Number(p?.speechRate) || 0.95, pitch: Number(p?.speechPitch) || 1, gender: p?.gender });
 export const promptsOf = (p?: AiTutorPersonaApi | null): Prompt[] =>
   ((p?.samplePromptsJson ?? []) as Record<string, unknown>[]).map((x) => ({ text: String(x.en ?? x.zh ?? x.text ?? ""), vi: x.vi ? String(x.vi) : undefined })).filter((x) => x.text);
 

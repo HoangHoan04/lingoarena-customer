@@ -7,12 +7,18 @@ import { canListen, listenOnce } from "@/lib/listen";
 import { speak, stopSpeaking } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { Box, Captions, CaptionsOff, ChevronDown, Lightbulb, Mic, MicOff, PhoneOff, Send } from "lucide-react";
-import dynamic from "next/dynamic";
+import Person, { type PersonHandle } from "@/components/persona/Person";
 import { useEffect, useRef, useState } from "react";
 import { personaTone } from "./Ai";
-import { promptsOf, useTalk } from "./session";
+import { faceOf, lookOf, promptsOf, useTalk, voiceOf } from "./session";
 
-const Scene = dynamic(() => import("@/components/ai-conversation/AiTutor3DScene"), { ssr: false });
+const KEY = "la-call-3d";
+/** Mặc định hiện hình 3D, trừ khi người học đã tắt hoặc máy đang bật tiết kiệm dữ liệu. */
+const want3d = () => {
+  const saved = localStorage.getItem(KEY);
+  if (saved) return saved === "1";
+  return !(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+};
 type Phase = "speaking" | "listening" | "thinking" | "idle";
 const SAY: Record<Phase, string> = { speaking: "Đang nói", listening: "Đang nghe bạn nói", thinking: "Đang nghĩ", idle: "Chạm micro để nói" };
 const white = "bg-white text-[#17203a]";
@@ -26,6 +32,8 @@ export function AiCall({ id }: { id: string }) {
   const [draft, setDraft] = useState("");
   const [sub, setSub] = useState(true);
   const [d3, setD3] = useState(false);
+  const [no3d, setNo3d] = useState(false);
+  const person = useRef<PersonHandle>(null);
   const [help, setHelp] = useState(false);
   const [sec, setSec] = useState(0);
   const off = useRef<(() => void) | null>(null);
@@ -66,7 +74,13 @@ export function AiCall({ id }: { id: string }) {
   };
   const say = (text: string) => {
     setPhase("speaking");
-    speak(text, t.lang, { rate: Number(t.persona?.speechRate) || 0.95, onEnd: () => live.current && listen() });
+    const voice = voiceOf(t.persona);
+    speak(text, t.lang, {
+      ...voice,
+      onStart: () => person.current?.speak(text, voice.rate),
+      onWord: (at) => person.current?.word(at),
+      onEnd: () => live.current && listen(),
+    });
   };
   const talk = async (text: string) => {
     off.current?.();
@@ -84,6 +98,7 @@ export function AiCall({ id }: { id: string }) {
 
   useEffect(() => {
     live.current = true;
+    setD3(want3d());
     return () => {
       live.current = false;
       off.current?.();
@@ -110,6 +125,13 @@ export function AiCall({ id }: { id: string }) {
     await t.end();
     router.push(`/ai-conversation/${id}/summary`);
   };
+  const toggle3d = () => {
+    localStorage.setItem(KEY, d3 ? "0" : "1");
+    setNo3d(false);
+    setD3(!d3);
+  };
+  const face = <Av name={t.persona?.name} src={faceOf(t.persona)} tone={personaTone(t.persona, 1)} size={132} />;
+  const show3d = d3 && !no3d;
   return (
     <div className="flex flex-col min-h-dvh bg-night text-on-night">
       <header className="flex items-center justify-between p-4">
@@ -118,21 +140,33 @@ export function AiCall({ id }: { id: string }) {
           {clock(sec)}
         </span>
         <div className="flex items-center">
-          <IconBtn icon={Box} label={d3 ? "Tắt hình 3D" : "Bật hình 3D"} aria-pressed={d3} onClick={() => setD3(!d3)} className={cn("text-on-night hover:bg-white/10", d3 && "bg-white/15")} />
+          <IconBtn icon={Box} label={d3 ? "Tắt hình 3D" : "Bật hình 3D"} aria-pressed={d3} onClick={toggle3d} className={cn("text-on-night hover:bg-white/10", d3 && "bg-white/15")} />
           <IconBtn icon={sub ? Captions : CaptionsOff} label={sub ? "Tắt phụ đề" : "Bật phụ đề"} aria-pressed={sub} onClick={() => setSub(!sub)} className="text-on-night hover:bg-white/10" />
         </div>
       </header>
       <main className="flex flex-col items-center justify-center text-center gap-5.5 min-w-0 flex-1 px-5 w-full mx-auto max-w-[560px]">
-        {d3 ? <Scene characterId={t.persona?.animeId || "yuki-sarah"} status={phase} className="h-72 w-full" /> : <Av name={t.persona?.name} src={t.persona?.avatarUrl} tone={personaTone(t.persona, 1)} size={132} />}
+        {show3d ? (
+          <Person ref={person} look={lookOf(t.persona)} state={phase} label={t.persona?.name ?? "Nhân vật AI"} onFail={() => setNo3d(true)} className="w-full flex-1 min-h-[260px] max-h-[460px] rounded-[28px] bg-white/5">
+            {face}
+            <span role="status" className="text-[15px] text-night-2">
+              Đang tải hình 3D
+            </span>
+          </Person>
+        ) : (
+          face
+        )}
+        {d3 && no3d && <p className="text-[15px] text-night-2">Máy này chưa hiện được hình 3D.</p>}
         <div className="flex flex-col gap-1.5">
           <h1 className="font-heading tracking-[-0.01em] text-balance text-[28px] font-bold">{t.persona?.name}</h1>
           <span role="status" className="text-base text-night-2">
             {muted ? "Micro đang tắt" : SAY[phase]}
           </span>
         </div>
-        <div className="flex items-center w-full px-5" aria-hidden>
-          <Wave bars={34} tone="gold" h={64} done={phase === "speaking" || phase === "listening" ? 0.6 : 0} />
-        </div>
+        {!show3d && (
+          <div className="flex items-center w-full px-5" aria-hidden>
+            <Wave bars={34} tone="gold" h={64} done={phase === "speaking" || phase === "listening" ? 0.6 : 0} />
+          </div>
+        )}
         {sub && last && (
           <div className={cn("flex flex-col gap-2 p-4.5 rounded-[20px] w-full text-left", white)}>
             <p className="text-[17px] leading-[1.55]">

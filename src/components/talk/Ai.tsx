@@ -15,7 +15,7 @@ import type { AiTutorPersonaApi } from "@/types/conversation";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Circle, CircleCheck, Languages, MessagesSquare, Mic, Phone, Send, Square, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { personaLang, promptsOf, tried, useTalk } from "./session";
+import { faceOf, personaLang, promptsOf, tried, useTalk, voiceOf } from "./session";
 
 const TONES: Tone[] = ["brand", "ok", "amber", "violet", "bad"];
 export const personaTone = (p?: AiTutorPersonaApi | null, i = 0): Tone => (personaLang(p) === "zh-Hans" ? "plum" : TONES[i % TONES.length]);
@@ -60,8 +60,8 @@ export function AiHome() {
           {q.data.map((p, i) => (
             <section key={p.id} className="flex flex-col gap-4 p-6 rounded-[24px] bg-surface border-2 border-line-2">
               <div className="flex items-center justify-between items-start">
-                <Av name={p.name} src={p.avatarUrl} tone={personaTone(p, i)} size={72} />
-                <IconBtn icon={Volume2} label={`Nghe giọng ${p.name}`} className="bg-line-2" onClick={() => speak(p.welcomeMessage || `Hi, I'm ${p.name}.`, personaLang(p), { rate: Number(p.speechRate) || 1 })} />
+                <Av name={p.name} src={faceOf(p)} tone={personaTone(p, i)} size={72} />
+                <IconBtn icon={Volume2} label={`Nghe giọng ${p.name}`} className="bg-line-2" onClick={() => speak(p.welcomeMessage || `Hi, I'm ${p.name}.`, personaLang(p), voiceOf(p))} />
               </div>
               <div className="flex flex-col gap-1 min-w-0 flex-1">
                 <h2 className="font-heading tracking-[-0.01em] text-balance text-[22px] font-bold">{p.name}</h2>
@@ -187,7 +187,7 @@ export function AiChat({ id }: { id: string }) {
                 <div className={cn("flex items-center gap-1.5 max-w-[88%]", l.mine && "self-end")}>
                   <button
                     type="button"
-                    onClick={() => !l.mine && speak(l.text, t.lang)}
+                    onClick={() => !l.mine && speak(l.text, t.lang, voiceOf(t.persona))}
                     aria-label={l.mine ? undefined : `Nghe: ${l.text}`}
                     className={cn("text-left px-4.5 py-3 rounded-[18px] text-[17px] leading-[1.55] max-w-120", l.mine ? cn("text-on-brand", zh ? "bg-plum" : "bg-brand") : "bg-surface border border-line-2")}
                   >

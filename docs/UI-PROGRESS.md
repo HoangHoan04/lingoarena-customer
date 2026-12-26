@@ -6,6 +6,7 @@
 - 207 màn không có ghi chú: không thấy điểm nào khác bản thiết kế. Phần này được soát theo 73 đường dẫn và các luồng chính trên máy chủ thật ở máy thử, không phải từng trạng thái nhỏ của từng màn. Phần AI chấm và trả lời dùng bản giả lập, chưa gọi AI thật.
 - 73 màn có ghi chú: khác bản vẽ ở một chi tiết, hoặc còn phần chưa thử được. Trong đó 38 màn mới chạy bằng dữ liệu giả vì máy thử chưa có nội dung tương ứng.
 - 19 trò chơi đã vẽ lại theo bản thiết kế ngày 26/12. Vào trò nào cũng chơi được ngay với bộ "Từ khởi động" có sẵn (40 từ tiếng Anh, 24 từ tiếng Trung) và mức Vừa. Bộ thẻ ít từ được thêm từ khởi động cho đủ ván.
+- Cuộc gọi với AI hiện nhân vật 3D dáng người thật, cùng người đã chọn ở trang quản trị. `src/components/persona/{stage,visemes,people}.ts` và `public/characters` chép nguyên từ lingoarena-admin, sửa thì sửa cả hai bên. Mô hình của Microsoft Rocketbox (giấy phép MIT, giữ `LICENSE-ROCKETBOX.md`). Chưa thử trên điện thoại thật và với giọng đọc thật.
 - Nền tối dùng chung cho mọi màn, đổi bằng nút mặt trăng hoặc trong Cài đặt học.
 
 Giao diện hiện chỉ có tiếng Việt. Chưa bật nút đổi sang tiếng Anh vì chưa có bản dịch.

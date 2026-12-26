@@ -1,5 +1,5 @@
-import type { AccentType, AiGrammarFeedback, AiTutorPersona } from "@/types/ai-conversation";
-import type { ConversationRecord, ConversationMessageRecord, AiTutorPersonaApi } from "@/types/conversation";
+import type { AiGrammarFeedback } from "@/types/ai-conversation";
+import type { ConversationRecord, ConversationMessageRecord } from "@/types/conversation";
 import type { CheatSheetItem, GrammarCategoryGroup, GrammarQuizQuestion, GrammarStructure, GrammarTopic } from "@/types/grammar";
 import type { YoutubeSentence, YoutubeVideoItem } from "@/types/listening-youtube";
 import type { PublicQuestion, QuestionGroup } from "@/types/question";
@@ -330,38 +330,6 @@ export function mapConversationToSpeakingRoom(
     icebreakers: item.icebreakersJson || [],
     hostId: hostUserId,
     hostUserId,
-  };
-}
-
-export function mapPersonaToUi(item: AiTutorPersonaApi): AiTutorPersona {
-  const accent = String(item.accent || "US").toUpperCase();
-  const prompts = (item.samplePromptsJson || []).map((row) => {
-    const rec = row as Record<string, unknown>;
-    return {
-      en: String(rec.en || rec.prompt || rec.text || ""),
-      vi: String(rec.vi || rec.promptVi || ""),
-    };
-  });
-  return {
-    id: item.id,
-    name: item.name,
-    title: item.title,
-    gender: String(item.gender || "").toLowerCase() === "male" ? "male" : "female",
-    accent: (["US", "UK", "AUS"].includes(accent) ? accent : "US") as AccentType,
-    accentLabel: item.accentLabel || accent,
-    avatar: item.avatarUrl || "",
-    coverImage: item.coverImageUrl || undefined,
-    roleDescription: item.roleDescription || "",
-    personality: item.personality || "",
-    tagline: item.tagline || "",
-    topics: item.topicsJson || [],
-    speechRate: Number(item.speechRate || 1),
-    speechPitch: Number(item.speechPitch || 1),
-    voiceLang: item.voiceLang || "en-US",
-    animeId: (item.animeId === "duo-mascot" || !item.animeId ? "yuki-sarah" : item.animeId) as AiTutorPersona["animeId"],
-    welcomeMessage: item.welcomeMessage || "",
-    welcomeMessageVi: item.welcomeMessageVi || "",
-    samplePromptSuggestions: prompts,
   };
 }
 

@@ -59,6 +59,16 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Mô hình nhân vật AI: nặng nên giữ một tuần, tên tệp không đổi khi thay mô hình
+        source: "/characters/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=2592000",
+          },
+        ],
+      },
+      {
         source: "/icons/:path*",
         headers: [
           {
