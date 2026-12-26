@@ -1,8 +1,15 @@
+import { useMounted } from "@/components/kit";
+import { useMyCourses } from "@/hooks/useLearn";
+import { isZh } from "@/lib/lang";
 import { loadNotebook } from "@/lib/notebook";
 import { deckCefrLevel } from "@/lib/vocab";
 import { vocabularyService } from "@/services/vocabulary.service";
+import { STARTER, STARTER_DECKS, STARTER_ZH } from "./starter";
 import type { VocabDeck, VocabWord } from "@/types/vocabulary";
+import { useAuthStore } from "@/stores/useAuthStore";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import type { Level } from "./engine";
 
 /** Hai nguồn từ không phải bộ thẻ: từ đến hạn ôn và sổ tay của người học. */
 export const DUE = "tu-den-han-on";
@@ -13,8 +20,10 @@ const LAST = "lingoarena:game-deck";
 const BEST = "lingoarena:game-best";
 
 export const isOwnDeck = (slug: string) => slug in SPECIAL;
+export const isStarter = (slug: string | null) => !!slug && slug in STARTER_DECKS;
 
 export async function loadGameDeck(slug: string): Promise<VocabDeck> {
+  if (isStarter(slug)) return STARTER_DECKS[slug];
   if (!isOwnDeck(slug)) return vocabularyService.getDeckBySlug(slug);
   const words: VocabWord[] =
     slug === DUE
@@ -51,6 +60,28 @@ const write = (key: string, v: unknown) => {
 };
 
 export const lastDeck = () => read<string | null>(LAST, null);
+
+/** Bộ thẻ đang chọn: theo đường dẫn, rồi bộ chơi gần nhất, cuối cùng là bộ có sẵn hợp với khóa đang học. */
+export function useDefaultDeck(asked: string | null) {
+  const mounted = useMounted();
+  const authed = useAuthStore((s) => s.isAuthenticated);
+  const mine = useMyCourses();
+  const [picked, setPicked] = useState<string | null>(null);
+  if (picked) return [picked, setPicked] as const;
+  if (asked) return [asked, setPicked] as const;
+  if (!mounted) return [null, setPicked] as const;
+  const last = lastDeck();
+  if (last) return [last, setPicked] as const;
+  if (authed && mine.isPending) return [null, setPicked] as const;
+  return [isZh(mine.data?.find((c) => c.isActive)?.course.toLang) ? STARTER_ZH : STARTER, setPicked] as const;
+}
+
+const LEVEL = "lingoarena:game-level";
+export const lastLevel = () => {
+  const l = read<Level>(LEVEL, "normal");
+  return l === "easy" || l === "hard" ? l : "normal";
+};
+export const rememberLevel = (l: Level) => write(LEVEL, l);
 export const rememberDeck = (slug: string) => write(LAST, slug);
 
 /** Kỷ lục của khách chưa đăng nhập, lưu trên máy. */

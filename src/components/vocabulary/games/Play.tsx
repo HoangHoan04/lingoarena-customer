@@ -5,42 +5,40 @@ import { Room } from "@/components/shell";
 import { useRouter } from "@/i18n/routing";
 import { qk } from "@/hooks/useLearn";
 import { hasHan } from "@/lib/lang";
-import { speak } from "@/lib/speech";
+import { speak, stopSpeaking } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { uuid } from "@/lib/uuid";
 import { gameApi } from "@/services/v2";
 import { useAuthStore } from "@/stores/useAuthStore";
 import type { VocabDeck, VocabWord } from "@/types/vocabulary";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Gamepad2, RotateCcw, Volume2 } from "lucide-react";
+import { ArrowLeft, Gamepad2, RotateCcw, Timer, Volume2, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { bestScore, lastDeck, rememberDeck, saveBest, useGameDeck } from "./deck";
+import { bestScore, lastLevel, rememberDeck, rememberLevel, saveBest, useDefaultDeck, useGameDeck } from "./deck";
 import { DeckPicker } from "./DeckPicker";
-import { gameTone, getGameById, shuffleArray, type GameDefinition, type GameStats } from "./games.config";
-import GameRenderer from "./items/GameRenderer";
+import { GameProvider, POINTS, multiplier, type GameCtx, type Level } from "./engine";
+import { gameTone, getGameById, shuffleArray, type GameDefinition } from "./games.config";
+import { STARTER, STARTER_WORDS, starterFor } from "./starter";
+import { SETUP, poolFor, type GameSetup } from "./table";
 
 const HUB = "/vocabulary/games";
-type Size = "10" | "20" | "all";
+const UNIT: Record<string, string> = { "speed-round": "câu", "word-ladder": "thang", "sentence-builder": "câu", "matching-pairs": "cặp", "memory-match": "cặp" };
 
 export const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 
 type Answer = { word: VocabWord; ok: boolean };
-type Ended = { id: string; score: number; correct: number; total: number; streak: number; missed: VocabWord[]; seconds: number };
+type Ended = { id: string; score: number; correct: number; total: number; streak: number; missed: VocabWord[]; marks: boolean[]; seconds: number };
 
-/** Trò báo từng từ thì đếm theo từ. Trò dạng lưới chỉ báo cuối ván thì suy từ độ chính xác. */
-function summary(s: GameStats, answers: Answer[], seconds: number): Ended {
-  const right = answers.filter((a) => a.ok).length;
-  const total = Math.min(1000, Math.max(1, Math.round(s.total) || 0, right));
+function summary(score: number, answers: Answer[], seconds: number): Ended {
   let streak = 0;
   let run = 0;
   for (const a of answers) {
     run = a.ok ? run + 1 : 0;
     streak = Math.max(streak, run);
   }
-  const missed = [...new Map(answers.filter((a) => !a.ok).map((a) => [a.word.id, a.word])).values()];
-  const correct = answers.length ? right : Math.round((Math.min(100, s.accuracy) / 100) * total) || 0;
-  return { id: uuid(), score: Math.max(0, Math.round(s.score) || 0), correct: Math.min(correct, s.total ? total : 0), total, streak, missed, seconds };
+  const missed = [...new Map(answers.filter((a) => !a.ok).map((a) => [a.word.headword, a.word])).values()];
+  return { id: uuid(), score, correct: answers.filter((a) => a.ok).length, total: answers.length, streak, missed, marks: answers.map((a) => a.ok), seconds };
 }
 
 export function GamePlay({ id }: { id: string }) {
@@ -59,120 +57,167 @@ export function GamePlay({ id }: { id: string }) {
 
 function Game({ game }: { game: GameDefinition }) {
   const router = useRouter();
-  const asked = useSearchParams().get("deck");
-  const [slug, setSlug] = useState<string | null>(asked);
+  const setup = SETUP[game.id];
+  const [slug, setSlug] = useDefaultDeck(useSearchParams().get("deck"));
   const [picking, setPicking] = useState(false);
-  const [size, setSize] = useState<Size>("20");
-  const [round, setRound] = useState<{ key: number; words: VocabWord[] } | null>(null);
+  const mounted = useMounted();
+  const [chosen, setLevel] = useState<Level | null>(null);
+  const level = chosen ?? (mounted ? lastLevel() : "normal");
+  const [round, setRound] = useState<{ key: number; words: VocabWord[]; pool: VocabWord[] } | null>(null);
   const [end, setEnd] = useState<Ended | null>(null);
-  const answers = useRef<Answer[]>([]);
-  const [seconds, setSeconds] = useState(0);
-  const elapsed = useRef(0);
-  const [leaving, setLeaving] = useState(false);
   const deck = useGameDeck(slug);
-
-  useEffect(() => {
-    if (!asked) setSlug(lastDeck());
-  }, [asked]);
-
-  const playing = !!round && !end;
-  useEffect(() => {
-    if (!playing || leaving) return;
-    const t = setInterval(() => {
-      elapsed.current += 1;
-      setSeconds(elapsed.current);
-    }, 1000);
-    return () => clearInterval(t);
-  }, [playing, leaving, round?.key]);
+  const words = deck.data?.words;
+  const fit = useMemo(() => (words ? poolFor(setup, words, setup.english ? STARTER_WORDS : starterFor(words)) : null), [setup, words]);
 
   const start = () => {
-    const all = deck.data?.words ?? [];
+    if (!fit) return;
     setEnd(null);
-    answers.current = [];
-    elapsed.current = 0;
-    setSeconds(0);
-    setRound((r) => ({ key: (r?.key ?? 0) + 1, words: size === "all" ? all : shuffleArray(all).slice(0, Number(size)) }));
+    setRound((r) => ({ key: (r?.key ?? 0) + 1, pool: fit.pool, words: shuffleArray(fit.pool).slice(0, setup.round(level)) }));
   };
-
-  const finish = useCallback((stats: GameStats) => setEnd(summary(stats, answers.current, elapsed.current)), []);
-  const answer = useCallback((word: VocabWord, ok: boolean) => {
-    answers.current.push({ word, ok });
-  }, []);
-
   const pick = (s: string) => {
     rememberDeck(s);
     setSlug(s);
-    setRound(null);
-    setEnd(null);
     setPicking(false);
     router.replace(`${HUB}/${game.id}?deck=${encodeURIComponent(s)}`);
   };
 
   if (end) return <End key={end.id} game={game} end={end} onAgain={start} />;
-
-  if (round && deck.data) {
-    return (
-      <Room
-        title={game.name}
-        desc={deck.data.title}
-        onExit={() => setLeaving(true)}
-        exitLabel="Thoát trò chơi"
-        time={clock(seconds)}
-        actions={<IconBtn icon={RotateCcw} label="Chơi lại từ đầu" onClick={start} />}
-      >
-        <div className="game-tone w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 max-w-[1080px]">
-          <GameRenderer key={round.key} gameId={game.id} deck={deck.data} words={round.words} onFinish={finish} onAnswer={answer} onRestart={start} />
-        </div>
-        <Modal open={leaving} onClose={() => setLeaving(false)} title="Thoát ván này?" width={440}>
-          <p className="text-base leading-[1.6] text-ink-2">Điểm của ván đang chơi sẽ không được giữ lại.</p>
-          <ModalActions>
-            <Btn kind="sec" onClick={() => setLeaving(false)}>
-              Chơi tiếp
-            </Btn>
-            <Btn
-              kind="bad"
-              onClick={() => {
-                setLeaving(false);
-                setRound(null);
-              }}
-            >
-              Thoát
-            </Btn>
-          </ModalActions>
-        </Modal>
-      </Room>
-    );
-  }
-
+  if (round) return <Table key={round.key} game={game} setup={setup} level={level} words={round.words} pool={round.pool} onEnd={setEnd} onLeave={() => setRound(null)} />;
   return (
     <>
-      <Ready game={game} slug={slug} deck={deck.data} loading={deck.isLoading} error={deck.error} onRetry={() => void deck.refetch()} size={size} onSize={setSize} onPick={() => setPicking(true)} onStart={start} />
+      <Ready
+        game={game}
+        setup={setup}
+        deck={deck.data}
+        fit={fit}
+        loading={!slug || deck.isLoading}
+        error={deck.error}
+        onRetry={() => void deck.refetch()}
+        level={level}
+        onLevel={(l) => {
+          setLevel(l);
+          rememberLevel(l);
+        }}
+        onPick={() => setPicking(true)}
+        onStarter={() => pick(STARTER)}
+        onStart={start}
+      />
       <DeckPicker open={picking} current={slug} onClose={() => setPicking(false)} onPick={pick} />
     </>
   );
 }
 
+/** Bàn chơi: đầu trang có giờ và điểm, bên dưới là trò. */
+function Table({ game, setup, level, words, pool, onEnd, onLeave }: { game: GameDefinition; setup: GameSetup; level: Level; words: VocabWord[]; pool: VocabWord[]; onEnd: (e: Ended) => void; onLeave: () => void }) {
+  const [seconds, setSeconds] = useState(0);
+  const [clockAt, setClock] = useState<number | null>(null);
+  const [note, setNote] = useState("");
+  const [score, setScore] = useState(0);
+  const [streak, setStreak] = useState(0);
+  const [leaving, setLeaving] = useState(false);
+  const live = useRef({ answers: [] as Answer[], score: 0, streak: 0, seconds: 0, done: false });
+
+  useEffect(() => {
+    if (leaving) return;
+    const t = setInterval(() => setSeconds((live.current.seconds += 1)), 1000);
+    return () => clearInterval(t);
+  }, [leaving]);
+
+  const add = useCallback((n: number) => {
+    live.current.score = Math.max(0, live.current.score + Math.round(n));
+    setScore(live.current.score);
+  }, []);
+  const answer = useCallback(
+    (word: VocabWord, ok: boolean, points = POINTS) => {
+      const s = live.current;
+      if (s.done || s.answers.some((a) => a.word.id === word.id)) return 0;
+      s.answers.push({ word, ok });
+      s.streak = ok ? s.streak + 1 : 0;
+      setStreak(s.streak);
+      const got = ok ? Math.round(points * multiplier(s.streak)) : 0;
+      add(got);
+      return got;
+    },
+    [add],
+  );
+  const finish = useCallback(() => {
+    const s = live.current;
+    if (s.done) return;
+    s.done = true;
+    stopSpeaking();
+    if (s.answers.length) onEnd(summary(s.score, s.answers, s.seconds));
+    else onLeave();
+  }, [onEnd, onLeave]);
+
+  const ctx = useMemo<GameCtx>(() => ({ level, words, pool, paused: leaving, streak, score, answer, add, finish, setClock, setNote }), [level, words, pool, leaving, streak, score, answer, add, finish]);
+  const View = setup.View;
+  return (
+    <div className="flex flex-col min-h-dvh bg-surface text-ink">
+      <header className="flex items-center gap-2 px-3 sm:px-4 pt-4 w-full mx-auto max-w-[680px]">
+        <IconBtn icon={X} label="Thoát trò chơi" onClick={() => setLeaving(true)} />
+        <div className="flex flex-col min-w-0 flex-1">
+          <h1 className="text-base font-bold leading-[1.25] truncate">{game.name}</h1>
+          {note && <span className="text-[13px] leading-[1.3] text-ink-3 tabular-nums truncate">{note}</span>}
+        </div>
+        <span className={cn("flex items-center gap-1.5 h-9 px-3 rounded-[10px] text-[15px] font-bold tabular-nums", clockAt != null && clockAt < 15 ? "bg-bad-soft text-bad" : "bg-line-2")}>
+          <Timer size={16} aria-hidden />
+          <span className="sr-only">Thời gian</span>
+          {clock(clockAt ?? seconds)}
+        </span>
+        <span key={score} className={cn("flex items-center h-9 px-3 rounded-[10px] bg-gold-soft text-gold-deep text-[15px] font-bold tabular-nums", score > 0 && "animate-pop")}>
+          {score}
+          <span className="sr-only"> điểm</span>
+        </span>
+      </header>
+      <GameProvider value={ctx}>
+        <View />
+      </GameProvider>
+      <Modal open={leaving} onClose={() => setLeaving(false)} title="Thoát ván này?" width={440}>
+        <p className="text-base leading-[1.6] text-ink-2">Điểm của ván đang chơi sẽ không được giữ lại.</p>
+        <ModalActions>
+          <Btn kind="sec" onClick={() => setLeaving(false)}>
+            Chơi tiếp
+          </Btn>
+          <Btn kind="bad" onClick={onLeave}>
+            Thoát
+          </Btn>
+        </ModalActions>
+      </Modal>
+    </div>
+  );
+}
+
+const LEVELS: { value: Level; label: string }[] = [
+  { value: "easy", label: "Dễ" },
+  { value: "normal", label: "Vừa" },
+  { value: "hard", label: "Khó" },
+];
+
 function Ready({
   game,
-  slug,
+  setup,
   deck,
+  fit,
   loading,
   error,
   onRetry,
-  size,
-  onSize,
+  level,
+  onLevel,
   onPick,
+  onStarter,
   onStart,
 }: {
   game: GameDefinition;
-  slug: string | null;
+  setup: GameSetup;
   deck?: VocabDeck;
+  fit: ReturnType<typeof poolFor> | null;
   loading: boolean;
   error: unknown;
   onRetry: () => void;
-  size: Size;
-  onSize: (s: Size) => void;
+  level: Level;
+  onLevel: (l: Level) => void;
   onPick: () => void;
+  onStarter: () => void;
   onStart: () => void;
 }) {
   const Icon = game.icon;
@@ -180,57 +225,77 @@ function Ready({
   const mounted = useMounted();
   const mine = useQuery({ queryKey: ["games", "best"], queryFn: gameApi.best, enabled: authed });
   const best = authed ? (mine.data?.find((x) => x.gameId === game.id)?.best ?? 0) : mounted ? bestScore(game.id) : 0;
-  const total = deck?.words?.length ?? 0;
-  const few = !!deck && total < game.minWords;
-  const sizes = useMemo(
-    () => [
-      { value: "10" as const, label: "10 từ" },
-      { value: "20" as const, label: "20 từ" },
-      { value: "all" as const, label: "Cả bộ" },
-    ],
-    [],
-  );
+  const size = setup.size?.(level) ?? `${Math.min(setup.round(level), fit?.pool.length ?? 0)} từ`;
+  const swapped = !!fit && !fit.own && !setup.own && !!setup.min;
   return (
     <div className="flex flex-col min-h-dvh bg-surface text-ink">
       <header className="px-4 pt-4">
         <IconBtn icon={ArrowLeft} label="Quay lại" href={HUB} />
       </header>
       <main className="flex flex-col items-center justify-center text-center gap-5 min-w-0 flex-1 p-6 w-full mx-auto max-w-[480px]">
-        <span className={cn("flex items-center justify-center size-24 rounded-[28px]", TONE[gameTone(game)])}>
+        <span className={cn("flex items-center justify-center size-24 rounded-[28px] animate-pop", TONE[gameTone(game)])}>
           <Icon size={46} aria-hidden />
         </span>
         <h1 className="font-heading tracking-[-0.01em] text-balance text-[34px] font-extrabold leading-[1.12]">{game.name}</h1>
-        <p className="text-[17px] leading-[1.6] text-ink-2">{game.rule}</p>
+        <p className="text-[17px] leading-[1.6] text-ink-2 text-balance">{game.rule}</p>
         {loading ? (
           <Loading />
         ) : error ? (
-          <ErrorState error={error} onRetry={onRetry} />
+          <div className="flex flex-col items-center gap-3">
+            <ErrorState error={error} onRetry={onRetry} />
+            <Btn onClick={onStarter}>Chơi với bộ có sẵn</Btn>
+          </div>
         ) : (
-          <div className="flex flex-col gap-5 w-full">
-            {slug && deck && (
+          deck &&
+          fit && (
+            <div className="flex flex-col gap-4 w-full">
               <KV
                 rows={[
-                  ["Bộ thẻ", deck.title],
-                  ["Số từ trong bộ", String(total)],
+                  ["Bộ thẻ", setup.own ? "Có sẵn trong trò" : swapped ? "Từ khởi động" : deck.title],
+                  ["Mỗi ván", size],
                   ["Kỷ lục của bạn", best ? `${best} điểm` : authed && mine.isPending ? "Đang tải" : authed && mine.isError ? "Chưa tải được" : "Chưa có"],
                 ]}
               />
-            )}
-            {few && <p className="text-[15px] leading-[1.5] text-bad">{total ? `Trò này cần ít nhất ${game.minWords} từ. Hãy chọn bộ khác.` : "Chưa có từ nào ở đây. Hãy chọn bộ khác."}</p>}
-            {deck && !few && total > 10 && <Segmented label="Số từ mỗi ván" items={sizes} value={size} onChange={onSize} />}
-          </div>
+              {!setup.own && fit.added > 0 && (
+                <p className="text-sm leading-[1.5] text-ink-3">
+                  {swapped ? `Bộ “${deck.title}” không có từ hợp với trò này, nên ván này dùng bộ có sẵn.` : `Bộ này có ${fit.own} từ hợp với trò này, nên thêm từ của bộ có sẵn cho đủ ván.`}
+                </p>
+              )}
+              <div className="flex flex-col gap-2">
+                <Segmented label="Độ khó" items={LEVELS} value={level} onChange={onLevel} />
+                <p className="text-sm leading-[1.5] text-ink-2">{setup.levels[level]}</p>
+              </div>
+            </div>
+          )
         )}
       </main>
       <footer className="flex flex-col gap-2.5 p-5 pb-7 w-full mx-auto max-w-[480px]">
-        {deck && !few && (
-          <Btn size={56} block onClick={onStart}>
-            Chơi
+        <Btn size={56} block onClick={onStart} disabled={!fit}>
+          Chơi
+        </Btn>
+        {!setup.own && (
+          <Btn size={56} block kind="txt" onClick={onPick}>
+            Đổi bộ thẻ
           </Btn>
         )}
-        <Btn size={56} block kind={deck && !few ? "txt" : "pri"} onClick={onPick}>
-          {slug ? "Đổi bộ thẻ" : "Chọn bộ thẻ để chơi"}
-        </Btn>
       </footer>
+    </div>
+  );
+}
+
+/** Ván vừa chơi vẽ thành một tuyến: mỗi từ một trạm, trạm rỗng là từ bỏ lỡ. */
+function Route({ marks }: { marks: boolean[] }) {
+  const small = marks.length > 12;
+  return (
+    <div aria-hidden className="relative flex items-center justify-between w-full py-1">
+      <span className="absolute inset-x-2 top-1/2 h-1 -translate-y-1/2 rounded-full bg-brand" />
+      {marks.map((ok, i) => (
+        <span
+          key={i}
+          style={{ animationDelay: `${i * 45}ms` }}
+          className={cn("relative rounded-full border-[3px] animate-pop [animation-fill-mode:backwards]", small ? "size-3.5" : "size-5", ok ? "bg-gold border-surface ring-2 ring-brand" : "bg-surface border-bad")}
+        />
+      ))}
     </div>
   );
 }
@@ -261,16 +326,17 @@ function End({ game, end, onAgain }: { game: GameDefinition; end: Ended; onAgain
 
   const record = authed ? !!save.data?.isRecord : localRecord;
   const best = authed ? save.data?.best : null;
-  const line = game.id === "word-ladder" ? `Xong sau ${clock(end.seconds)}.` : `${end.correct} trên ${end.total} ${game.id === "speed-round" ? "câu" : "từ"}${end.streak > 1 ? `, chuỗi đúng dài nhất ${end.streak}` : ""}, trong ${clock(end.seconds)}.`;
+  const line = `${end.correct} trên ${end.total} ${UNIT[game.id] ?? "từ"}${end.streak > 1 ? `, chuỗi đúng dài nhất ${end.streak}` : ""}, trong ${clock(end.seconds)}.`;
   return (
     <div className="flex flex-col min-h-dvh bg-surface text-ink">
       <main className="flex flex-col items-center justify-center text-center gap-5.5 min-w-0 flex-1 p-6 w-full mx-auto max-w-[480px]">
         <span className={cn("text-base font-semibold", record ? "text-gold-deep" : "text-ink-2")}>{record ? "Kỷ lục mới" : game.name}</span>
-        <h1 className="font-heading tracking-[-0.01em] text-balance text-[64px] font-extrabold leading-[1] tabular-nums">
+        <h1 className="font-heading tracking-[-0.01em] text-balance text-[64px] font-extrabold leading-[1] tabular-nums animate-pop">
           {end.score}
           <span className="sr-only"> điểm</span>
         </h1>
         <p className="text-[17px] leading-[1.6] text-ink-2">{line}</p>
+        {end.marks.length > 1 && end.marks.length <= 24 && <Route marks={end.marks} />}
         {!!end.missed.length && (
           <section className="w-full text-left flex flex-col gap-1.5">
             <h2 className="text-[15px] font-semibold text-ink-2">{end.missed.length === 1 ? "Từ duy nhất bạn bỏ lỡ" : `${end.missed.length} từ bạn bỏ lỡ`}</h2>

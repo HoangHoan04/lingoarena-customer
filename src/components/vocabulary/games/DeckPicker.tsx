@@ -5,9 +5,10 @@ import { useDecks } from "@/components/vocab/Decks";
 import { deckLook } from "@/components/vocab/shared";
 import { useDebounced } from "@/hooks/useDebounced";
 import { cn } from "@/lib/utils";
-import { Check, NotebookPen, RotateCcw, Search, type LucideIcon } from "lucide-react";
+import { Check, NotebookPen, RotateCcw, Search, Sparkles, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { deckLine, DUE, NOTEBOOK } from "./deck";
+import { STARTER, STARTER_ZH } from "./starter";
 
 function Row({ icon: Icon, tone, title, desc, on, onClick }: { icon: LucideIcon; tone: Tone; title: string; desc: string; on: boolean; onClick: () => void }) {
   return (
@@ -50,6 +51,8 @@ function Body({ current, onPick }: { current: string | null; onPick: (slug: stri
       <div className="flex flex-col gap-2 overflow-y-auto max-h-[46dvh] -mx-1 px-1">
         {!keyword && (
           <>
+            <Row icon={Sparkles} tone="gold" title="Từ khởi động" desc="40 từ tiếng Anh có sẵn, hợp với mọi trò" {...row(STARTER)} />
+            <Row icon={Sparkles} tone="plum" title="Từ khởi động tiếng Trung" desc="24 từ HSK 1 có sẵn" {...row(STARTER_ZH)} />
             <Row icon={RotateCcw} tone="bad" title="Từ đến hạn ôn" desc="Những từ trong sổ tay cần ôn hôm nay" {...row(DUE)} />
             <Row icon={NotebookPen} tone="brand" title="Sổ tay của tôi" desc="Các từ bạn đã lưu" {...row(NOTEBOOK)} />
           </>

@@ -3,8 +3,9 @@
 Đối chiếu từng màn trong bản thiết kế với mã trong kho này. Cập nhật ngày 26/12/2026.
 
 - 280 màn của bản thiết kế, tất cả đã có trong mã, thêm 6 mục nền tối và thành phần chung.
-- 188 màn không có ghi chú: không thấy điểm nào khác bản thiết kế. Phần này được soát theo 73 đường dẫn và các luồng chính trên máy chủ thật ở máy thử, không phải từng trạng thái nhỏ của từng màn. Phần AI chấm và trả lời dùng bản giả lập, chưa gọi AI thật.
-- 92 màn có ghi chú: khác bản vẽ ở một chi tiết, hoặc còn phần chưa thử được. Trong đó 38 màn mới chạy bằng dữ liệu giả vì máy thử chưa có nội dung tương ứng.
+- 207 màn không có ghi chú: không thấy điểm nào khác bản thiết kế. Phần này được soát theo 73 đường dẫn và các luồng chính trên máy chủ thật ở máy thử, không phải từng trạng thái nhỏ của từng màn. Phần AI chấm và trả lời dùng bản giả lập, chưa gọi AI thật.
+- 73 màn có ghi chú: khác bản vẽ ở một chi tiết, hoặc còn phần chưa thử được. Trong đó 38 màn mới chạy bằng dữ liệu giả vì máy thử chưa có nội dung tương ứng.
+- 19 trò chơi đã vẽ lại theo bản thiết kế ngày 26/12. Vào trò nào cũng chơi được ngay với bộ "Từ khởi động" có sẵn (40 từ tiếng Anh, 24 từ tiếng Trung) và mức Vừa. Bộ thẻ ít từ được thêm từ khởi động cho đủ ván.
 - Nền tối dùng chung cho mọi màn, đổi bằng nút mặt trăng hoặc trong Cài đặt học.
 
 Giao diện hiện chỉ có tiếng Việt. Chưa bật nút đổi sang tiếng Anh vì chưa có bản dịch.
@@ -152,27 +153,27 @@ Giao diện hiện chỉ có tiếng Việt. Chưa bật nút đổi sang tiến
 | Kết quả học bộ thẻ | `/vocabulary/:slug/study` |  |
 | Danh sách trò chơi | `/vocabulary/games` |  |
 | Chọn bộ thẻ để chơi | `/vocabulary/games` |  |
-| Trước khi chơi | `/vocabulary/games/:id` | Chọn số từ mỗi ván thay cho Dễ, Vừa, Khó. Độ khó nằm trong từng trò |
+| Trước khi chơi | `/vocabulary/games/:id` |  |
 | Hết ván | `/vocabulary/games/:id` |  |
-| Đoán chữ | `/vocabulary/games/hangman` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Xáo chữ cái | `/vocabulary/games/word-scramble` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Điền chữ còn thiếu | `/vocabulary/games/missing-letter` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Tìm từ ẩn | `/vocabulary/games/word-search` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Ô chữ từ khóa dọc | `/vocabulary/games/crossword-vertical` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Ô chữ đan xen | `/vocabulary/games/crossword-classic` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Nấc thang từ | `/vocabulary/games/word-ladder` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Lật thẻ tìm cặp | `/vocabulary/games/memory-match` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Nối nghĩa | `/vocabulary/games/matching-pairs` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Quẹt thẻ | `/vocabulary/games/flashcard-swipe` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Bốn đáp án | `/vocabulary/games/multiple-choice` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Điền vào câu | `/vocabulary/games/fill-blank` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Đúng hay sai | `/vocabulary/games/true-false` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Nghe gõ lại | `/vocabulary/games/listen-type` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Nghe chọn từ | `/vocabulary/games/listen-choose` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Thử thách phát âm | `/vocabulary/games/pronunciation` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Đua 60 giây | `/vocabulary/games/speed-round` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Xếp thành câu | `/vocabulary/games/sentence-builder` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
-| Nối chữ | `/vocabulary/games/word-chain` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
+| Đoán chữ | `/vocabulary/games/hangman` |  |
+| Xáo chữ cái | `/vocabulary/games/word-scramble` |  |
+| Điền chữ còn thiếu | `/vocabulary/games/missing-letter` |  |
+| Tìm từ ẩn | `/vocabulary/games/word-search` |  |
+| Ô chữ từ khóa dọc | `/vocabulary/games/crossword-vertical` |  |
+| Ô chữ đan xen | `/vocabulary/games/crossword-classic` |  |
+| Nấc thang từ | `/vocabulary/games/word-ladder` |  |
+| Lật thẻ tìm cặp | `/vocabulary/games/memory-match` |  |
+| Nối nghĩa | `/vocabulary/games/matching-pairs` |  |
+| Quẹt thẻ | `/vocabulary/games/flashcard-swipe` |  |
+| Bốn đáp án | `/vocabulary/games/multiple-choice` |  |
+| Điền vào câu | `/vocabulary/games/fill-blank` |  |
+| Đúng hay sai | `/vocabulary/games/true-false` |  |
+| Nghe gõ lại | `/vocabulary/games/listen-type` |  |
+| Nghe chọn từ | `/vocabulary/games/listen-choose` |  |
+| Thử thách phát âm | `/vocabulary/games/pronunciation` | Chấm bằng nhận giọng nói của trình duyệt (Chrome, Edge, Safari). Mới thử bằng giọng giả lập, chưa thử giọng người thật |
+| Đua 60 giây | `/vocabulary/games/speed-round` |  |
+| Xếp thành câu | `/vocabulary/games/sentence-builder` |  |
+| Nối chữ | `/vocabulary/games/word-chain` |  |
 | Ngữ pháp | `/grammar` |  |
 | Bài ngữ pháp | `/grammar/:slug` |  |
 | Bài tập ngữ pháp | `/grammar/:slug/quiz` |  |

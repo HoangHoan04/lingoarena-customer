@@ -1,5 +1,3 @@
-import type { VocabWord } from "@/types/vocabulary";
-
 /**
  * Web Audio Context singleton (lazy-initialized upon first user interaction)
  */
@@ -86,79 +84,4 @@ export function playErrorSound() {
     osc.start(now + start);
     osc.stop(now + start + dur);
   });
-}
-
-/**
- * Pronounce an English text using browser Web Speech API (fallback if no audio URL)
- */
-export function speakWithTTS(text: string, accent: "us" | "uk" = "us") {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  try {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = accent === "uk" ? "en-GB" : "en-US";
-    utterance.rate = 0.95;
-    utterance.pitch = 1.0;
-    window.speechSynthesis.speak(utterance);
-  } catch {
-    // ignore
-  }
-}
-
-import { resolveMediaUrl } from "@/lib/vocab";
-
-/**
- * Pronounce a vocabulary word, prioritizing audio URL and falling back to Web Speech API
- */
-export function pronounceWord(
-  word: Pick<VocabWord, "headword" | "audioUsUrl" | "audioUkUrl">,
-  accent: "us" | "uk" = "us",
-) {
-  if (typeof window === "undefined") return;
-
-  const rawUrl =
-    accent === "uk"
-      ? word.audioUkUrl || word.audioUsUrl
-      : word.audioUsUrl || word.audioUkUrl;
-  const url = resolveMediaUrl(rawUrl);
-
-  if (url) {
-    try {
-      const audio = new Audio(url);
-      audio.onerror = () => {
-        speakWithTTS(word.headword, accent);
-      };
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          speakWithTTS(word.headword, accent);
-        });
-      }
-    } catch {
-      speakWithTTS(word.headword, accent);
-    }
-  } else {
-    speakWithTTS(word.headword, accent);
-  }
-}
-
-/**
- * Play feedback sound (correct/incorrect) followed by word pronunciation after a short delay
- */
-export function playResultFeedback(
-  word: Pick<VocabWord, "headword" | "audioUsUrl" | "audioUkUrl">,
-  correct: boolean,
-  accent: "us" | "uk" = "us",
-  delayMs = 420,
-) {
-  if (correct) {
-    playSuccessSound();
-  } else {
-    playErrorSound();
-  }
-
-  // Pronounce the word right after the notification sound completes
-  setTimeout(() => {
-    pronounceWord(word, accent);
-  }, delayMs);
 }
