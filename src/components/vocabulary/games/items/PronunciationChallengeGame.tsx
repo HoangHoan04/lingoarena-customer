@@ -10,7 +10,7 @@ import type { GameProps } from "../games.config";
 
 const MAX_LIVES = 3;
 
-export default function PronunciationChallengeGame({ words, onFinish }: GameProps) {
+export default function PronunciationChallengeGame({ words, onFinish, onAnswer }: GameProps) {
   const eligibleWords = useMemo(
     () => words.filter((w) => w.headword && /^[a-zA-Z\s-]+$/.test(w.headword)),
     [words],
@@ -101,9 +101,11 @@ export default function PronunciationChallengeGame({ words, onFinish }: GameProp
 
     if (earnedStars >= 2) {
       playSuccessSound();
+      onAnswer?.(currentWord, true);
       setScore((s) => s + earnedStars * 50);
     } else {
       playErrorSound();
+      onAnswer?.(currentWord, false);
       const nextLives = lives - 1;
       setLives(nextLives);
       if (nextLives <= 0) {
@@ -124,9 +126,11 @@ export default function PronunciationChallengeGame({ words, onFinish }: GameProp
     setStars(earnedStars);
     if (earnedStars >= 2) {
       playSuccessSound();
+      onAnswer?.(currentWord, true);
       setScore((s) => s + earnedStars * 50);
     } else {
       playErrorSound();
+      onAnswer?.(currentWord, false);
       const nextLives = lives - 1;
       setLives(nextLives);
       if (nextLives <= 0) {

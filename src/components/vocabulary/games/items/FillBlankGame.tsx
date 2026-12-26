@@ -54,7 +54,7 @@ function formatPartOfSpeech(pos?: string): string {
   return POS_LABELS[lower] || pos;
 }
 
-export default function FillBlankGame({ words, onFinish }: GameProps) {
+export default function FillBlankGame({ words, onFinish, onAnswer }: GameProps) {
   const eligibleWords = useMemo(
     () => words.filter((w) => w.headword && (w.exampleEn || w.examples?.length || w.meaningVi)),
     [words],
@@ -243,6 +243,7 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
     let nextLives = lives;
     if (matched) {
       playResultFeedback(currentWord, true);
+      onAnswer?.(currentWord, true);
       setCorrectCount((c) => c + 1);
 
       // Points calculation based on hint usage
@@ -258,6 +259,7 @@ export default function FillBlankGame({ words, onFinish }: GameProps) {
       setStreak((s) => s + 1);
     } else {
       playResultFeedback(currentWord, false);
+      onAnswer?.(currentWord, false);
       setStreak(0);
       nextLives = lives - 1;
       setLives(nextLives);

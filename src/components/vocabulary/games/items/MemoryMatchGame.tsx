@@ -29,7 +29,7 @@ interface MemoryCard {
 const MAX_LIVES = 6;
 const PREVIEW_DURATION = 10; // 10 seconds preview
 
-export default function MemoryMatchGame({ words, onFinish }: GameProps) {
+export default function MemoryMatchGame({ words, onFinish, onAnswer }: GameProps) {
   const eligibleWords = useMemo(
     () => words.filter((w) => w.headword && w.meaningVi).slice(0, 8),
     [words],
@@ -137,6 +137,7 @@ export default function MemoryMatchGame({ words, onFinish }: GameProps) {
         setMatchedWordIds(nextMatched);
         setFlippedIds([]);
         playResultFeedback(card.wordObj, true);
+        onAnswer?.(card.wordObj, true);
         const bonus = 100 + lives * 20;
         setScore((s) => s + bonus);
 

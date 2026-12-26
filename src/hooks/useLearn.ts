@@ -41,6 +41,7 @@ export const DEFAULT_SETTINGS: Settings = {
     script: "SIMPLIFIED",
     accent: "US",
   },
+  listening: { level: "normal", autoReveal: true, showVocab: true, twice: false, sounds: true },
   display: { theme: "SYSTEM", fontSize: "M", uiLanguage: "vi", reduceMotion: false },
   reminder: { enabled: false, time: "20:30", channels: { push: false, email: false } },
   privacy: {
@@ -57,6 +58,7 @@ export const DEFAULT_SETTINGS: Settings = {
 export function mergeSettings(base: Settings, patch?: SettingsPatch | null): Settings {
   return {
     learning: { ...base.learning, ...patch?.learning },
+    listening: { ...base.listening, ...patch?.listening },
     display: { ...base.display, ...patch?.display },
     reminder: {
       ...base.reminder,

@@ -3,8 +3,8 @@
 Đối chiếu từng màn trong bản thiết kế với mã trong kho này. Cập nhật ngày 26/12/2026.
 
 - 280 màn của bản thiết kế, tất cả đã có trong mã, thêm 6 mục nền tối và thành phần chung.
-- 186 màn không có ghi chú: không thấy điểm nào khác bản thiết kế. Phần này được soát theo 73 đường dẫn và các luồng chính trên máy chủ thật ở máy thử, không phải từng trạng thái nhỏ của từng màn. Phần AI chấm và trả lời dùng bản giả lập, chưa gọi AI thật.
-- 94 màn có ghi chú: khác bản vẽ ở một chi tiết, hoặc còn phần chưa thử được. Trong đó 38 màn mới chạy bằng dữ liệu giả vì máy thử chưa có nội dung tương ứng.
+- 188 màn không có ghi chú: không thấy điểm nào khác bản thiết kế. Phần này được soát theo 73 đường dẫn và các luồng chính trên máy chủ thật ở máy thử, không phải từng trạng thái nhỏ của từng màn. Phần AI chấm và trả lời dùng bản giả lập, chưa gọi AI thật.
+- 92 màn có ghi chú: khác bản vẽ ở một chi tiết, hoặc còn phần chưa thử được. Trong đó 38 màn mới chạy bằng dữ liệu giả vì máy thử chưa có nội dung tương ứng.
 - Nền tối dùng chung cho mọi màn, đổi bằng nút mặt trăng hoặc trong Cài đặt học.
 
 Giao diện hiện chỉ có tiếng Việt. Chưa bật nút đổi sang tiếng Anh vì chưa có bản dịch.
@@ -153,7 +153,7 @@ Giao diện hiện chỉ có tiếng Việt. Chưa bật nút đổi sang tiến
 | Danh sách trò chơi | `/vocabulary/games` |  |
 | Chọn bộ thẻ để chơi | `/vocabulary/games` |  |
 | Trước khi chơi | `/vocabulary/games/:id` | Chọn số từ mỗi ván thay cho Dễ, Vừa, Khó. Độ khó nằm trong từng trò |
-| Hết ván | `/vocabulary/games/:id` | Chưa có XP và danh sách từ bỏ lỡ. Kỷ lục lưu trên máy vì máy chủ chưa có bảng điểm trò chơi |
+| Hết ván | `/vocabulary/games/:id` |  |
 | Đoán chữ | `/vocabulary/games/hangman` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
 | Xáo chữ cái | `/vocabulary/games/word-scramble` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
 | Điền chữ còn thiếu | `/vocabulary/games/missing-letter` | Giữ hình và cách chơi cũ, đổi màu, chữ và khung. Lựa chọn tạm |
@@ -180,7 +180,7 @@ Giao diện hiện chỉ có tiếng Việt. Chưa bật nút đổi sang tiến
 | Bảng tóm tắt ngữ pháp | `/grammar/sheet` |  |
 | Thư viện nghe | `/listening` |  |
 | Chép chính tả từ video | `/listening/:id` | Chưa phát được video YouTube trong môi trường thử. Chỉ mở được video đã có phụ đề trong kho |
-| Cài đặt nghe | `/listening/:id` | Cài đặt nhớ trên máy, chưa đồng bộ |
+| Cài đặt nghe | `/listening/:id` |  |
 | Bài nghe trả lời câu hỏi | `/listening/:id` |  |
 | Kết quả bài nghe | `/listening/:id` |  |
 | Thư viện đọc | `/reading` |  |
@@ -298,8 +298,8 @@ Giao diện hiện chỉ có tiếng Việt. Chưa bật nút đổi sang tiến
 | Màn | Đường dẫn | Ghi chú |
 | --- | --- | --- |
 | Danh sách khóa học | `/courses` |  |
-| Chi tiết khóa học | `/courses/:slug` | Không mua lẻ từng khóa vì máy chủ chưa có, khóa trả phí đi theo gói |
-| Xem bài học video | `/courses/:slug/learn/:lessonId` | Ghi chú của bài lưu trên máy. Chưa phát được video YouTube trong môi trường thử |
+| Chi tiết khóa học | `/courses/:slug` | Không mua lẻ từng khóa trong ứng dụng vì máy chủ chưa có. Quản trị mở khóa trả phí bằng tay sau khi nhận tiền, gói Plus và Pro không mở các khóa này |
+| Xem bài học video | `/courses/:slug/learn/:lessonId` | Chưa phát được video YouTube trong môi trường thử |
 | Bài tập sau video | `/courses/:slug/learn/:lessonId` |  |
 | Hoàn thành khóa học | `/courses/:slug/done` |  |
 | Lớp học của tôi | `/classes` |  |

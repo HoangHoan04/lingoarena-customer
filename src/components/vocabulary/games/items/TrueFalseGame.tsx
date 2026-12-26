@@ -10,7 +10,7 @@ import type { GameProps } from "../games.config";
 
 const MAX_LIVES = 3;
 
-export default function TrueFalseGame({ words, onFinish }: GameProps) {
+export default function TrueFalseGame({ words, onFinish, onAnswer }: GameProps) {
   const eligibleWords = useMemo(
     () => words.filter((w) => w.headword && w.meaningVi),
     [words],
@@ -80,8 +80,10 @@ export default function TrueFalseGame({ words, onFinish }: GameProps) {
       setScore((s) => s + points);
       setStreak((s) => s + 1);
       setCorrectCount((c) => c + 1);
+      onAnswer?.(currentWord, true);
     } else {
       playErrorSound();
+      onAnswer?.(currentWord, false);
       setStreak(0);
       nextLives = lives - 1;
       setLives(nextLives);

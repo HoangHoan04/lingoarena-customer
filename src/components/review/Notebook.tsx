@@ -6,10 +6,10 @@ import { useDebounced } from "@/hooks/useDebounced";
 import { useSaveWord } from "@/hooks/useSaveWord";
 import { Link } from "@/i18n/routing";
 import { hasHan } from "@/lib/lang";
+import { loadNotebook } from "@/lib/notebook";
 import { speak } from "@/lib/speech";
 import { formatIpa } from "@/lib/vocab";
 import { dictApi, reviewApi } from "@/services/v2";
-import { vocabularyService } from "@/services/vocabulary.service";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useToastStore } from "@/stores/useToastStore";
 import type { NotebookWord } from "@/types/vocabulary";
@@ -52,9 +52,17 @@ function AddForm({ initial, onClose }: { initial: string; onClose: () => void })
     setBusy(true);
     // Người học sửa nghĩa thì lưu bản của họ, không ghi đè bằng từ điển
     const own = meaning != null && meaning.trim() !== found?.meaningVi;
-    const extra = example?.trim() && example.trim() !== found?.examples?.[0]?.text ? `Ví dụ: ${example.trim()}` : "";
-    const fullNote = [note.trim(), extra].filter(Boolean).join("\n");
-    const ok = await save({ id: found && !own && !fullNote ? found.id : undefined, text: word.trim(), meaningVi: m.trim(), note: fullNote || undefined });
+    const hint = found?.examples?.[0];
+    const ownExample = !!e.trim() && e.trim() !== hint?.text;
+    const custom = own || ownExample || !!note.trim();
+    const ok = await save({
+      id: found && !custom ? found.id : undefined,
+      text: word.trim(),
+      meaningVi: m.trim(),
+      note: note.trim() || undefined,
+      example: e.trim() || undefined,
+      exampleTranslation: ownExample ? undefined : hint?.translation || undefined,
+    });
     setBusy(false);
     if (ok) onClose();
   };
@@ -74,7 +82,7 @@ function AddForm({ initial, onClose }: { initial: string; onClose: () => void })
         </Notice>
       )}
       <Field label="Nghĩa tiếng Việt" required value={m} onChange={(ev) => setMeaning(ev.target.value)} />
-      <Field label="Câu ví dụ" value={e} onChange={(ev) => setExample(ev.target.value)} />
+      <Field label="Câu ví dụ" maxLength={500} value={e} onChange={(ev) => setExample(ev.target.value)} />
       <Area label="Ghi chú của bạn" rows={3} placeholder="Mẹo nhớ, nơi gặp từ này" value={note} onChange={(ev) => setNote(ev.target.value)} />
       <ModalActions>
         <Btn kind="sec" onClick={onClose}>
@@ -99,11 +107,14 @@ export function NotebookView() {
   const [del, setDel] = useState<NotebookWord | null>(null);
   const [busy, setBusy] = useState(false);
   const q = useQuery({
-    queryKey: ["notebook", keyword, page],
-    queryFn: () => vocabularyService.myNotebook(page * TAKE, TAKE, keyword ? { keyword } : {}),
+    queryKey: ["notebook", keyword],
+    queryFn: () => loadNotebook(keyword || undefined),
     enabled: authed,
     placeholderData: keepPreviousData,
   });
+
+  // Xóa từ cuối của trang sau thì lùi về trang còn từ
+  const at = Math.min(page, Math.max(0, Math.ceil((q.data?.length ?? 0) / TAKE) - 1));
 
   const remove = async () => {
     if (!del) return;
@@ -148,7 +159,7 @@ export function NotebookView() {
         <SkeletonList rows={4} />
       ) : q.isError ? (
         <ErrorState error={q.error} onRetry={() => q.refetch()} />
-      ) : !q.data.data.length ? (
+      ) : !q.data.length ? (
         <Empty
           icon={NotebookPen}
           title={keyword ? "Không có từ nào khớp" : "Sổ tay còn trống"}
@@ -159,17 +170,21 @@ export function NotebookView() {
       ) : (
         <>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
-            {q.data.data.map((w) => {
-              const ex = w.exampleEn || w.examples?.[0]?.sentence;
-              const note = (w as { noteText?: string | null }).noteText;
+            {q.data.slice(at * TAKE, (at + 1) * TAKE).map((w) => {
+              const ex = w.example || w.exampleEn || w.examples?.[0]?.sentence;
+              const note = w.noteText;
               const d = dueText(w.nextReviewAt ?? undefined);
               return (
                 <Card key={w.id} className="flex flex-col gap-2 p-5 sm:p-5">
                   <div className="flex items-center justify-between gap-2">
                     <h2 className="font-heading tracking-[-0.01em] text-balance text-[22px] font-bold break-words min-w-0">
-                      <Link href={`/vocabulary/words/${w.id}`} className="no-underline text-ink hover:underline">
+                      {w.custom ? (
                         <Mixed>{w.headword}</Mixed>
-                      </Link>
+                      ) : (
+                        <Link href={`/vocabulary/words/${w.id}`} className="no-underline text-ink hover:underline">
+                          <Mixed>{w.headword}</Mixed>
+                        </Link>
+                      )}
                     </h2>
                     <IconBtn icon={Volume2} label={`Nghe ${w.headword}`} className="bg-brand-soft text-brand" onClick={() => speak(w.headword, hasHan(w.headword) ? "zh-Hans" : "en", { url: w.audioUsUrl || w.audioUkUrl || undefined })} />
                   </div>
@@ -189,7 +204,7 @@ export function NotebookView() {
               );
             })}
           </div>
-          <Pager page={page} take={TAKE} total={q.data.total} onPage={setPage} noun="từ" />
+          <Pager page={at} take={TAKE} total={q.data.length} onPage={setPage} noun="từ" />
         </>
       )}
       <AddWord open={adding} onClose={() => setAdding(false)} />

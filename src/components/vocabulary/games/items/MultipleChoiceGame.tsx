@@ -17,7 +17,7 @@ interface QuizOption {
 
 const MAX_LIVES = 3;
 
-export default function MultipleChoiceGame({ words, onFinish }: GameProps) {
+export default function MultipleChoiceGame({ words, onFinish, onAnswer }: GameProps) {
   const eligibleWords = useMemo(
     () => words.filter((w) => w.headword && w.meaningVi),
     [words],
@@ -62,12 +62,14 @@ export default function MultipleChoiceGame({ words, onFinish }: GameProps) {
     let nextLives = lives;
     if (option.isCorrect) {
       playResultFeedback(currentWord, true);
+      onAnswer?.(currentWord, true);
       const points = 100 + streak * 20;
       setScore((s) => s + points);
       setStreak((s) => s + 1);
       setCorrectCount((c) => c + 1);
     } else {
       playResultFeedback(currentWord, false);
+      onAnswer?.(currentWord, false);
       setStreak(0);
       nextLives = lives - 1;
       setLives(nextLives);

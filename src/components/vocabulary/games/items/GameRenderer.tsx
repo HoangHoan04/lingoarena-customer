@@ -26,6 +26,7 @@ interface GameRendererProps {
   deck: VocabDeck;
   words: VocabWord[];
   onFinish?: (stats: { score: number; accuracy: number; total: number }) => void;
+  onAnswer?: (word: VocabWord, ok: boolean) => void;
   onRestart?: () => void;
 }
 
@@ -34,12 +35,14 @@ export default function GameRenderer({
   deck,
   words,
   onFinish,
+  onAnswer,
   onRestart,
 }: GameRendererProps) {
   const commonProps = {
     deck,
     words,
     onFinish,
+    onAnswer,
     onRestart,
   };
 

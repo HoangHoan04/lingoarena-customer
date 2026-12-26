@@ -1,3 +1,4 @@
+import { loadNotebook } from "@/lib/notebook";
 import { deckCefrLevel } from "@/lib/vocab";
 import { vocabularyService } from "@/services/vocabulary.service";
 import type { VocabDeck, VocabWord } from "@/types/vocabulary";
@@ -15,8 +16,11 @@ export const isOwnDeck = (slug: string) => slug in SPECIAL;
 
 export async function loadGameDeck(slug: string): Promise<VocabDeck> {
   if (!isOwnDeck(slug)) return vocabularyService.getDeckBySlug(slug);
-  const r = await vocabularyService.myNotebook(0, 100, slug === DUE ? { dueOnly: true } : {});
-  return { id: slug, slug, title: SPECIAL[slug], itemCount: r.total, estimatedMinutes: 0, words: r.data as VocabWord[] };
+  const words: VocabWord[] =
+    slug === DUE
+      ? (await vocabularyService.myNotebook(0, 100, { dueOnly: true })).data
+      : (await loadNotebook()).map((w) => ({ ...w, exampleEn: w.exampleEn || w.example || "" }));
+  return { id: slug, slug, title: SPECIAL[slug], itemCount: words.length, estimatedMinutes: 0, words };
 }
 
 export const useGameDeck = (slug: string | null) =>
@@ -49,7 +53,7 @@ const write = (key: string, v: unknown) => {
 export const lastDeck = () => read<string | null>(LAST, null);
 export const rememberDeck = (slug: string) => write(LAST, slug);
 
-/** Kỷ lục lưu trên máy vì máy chủ chưa có bảng điểm trò chơi. */
+/** Kỷ lục của khách chưa đăng nhập, lưu trên máy. */
 export const bestScore = (gameId: string) => read<Record<string, number>>(BEST, {})[gameId] ?? 0;
 export function saveBest(gameId: string, score: number) {
   const all = read<Record<string, number>>(BEST, {});

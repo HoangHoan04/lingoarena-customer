@@ -51,6 +51,8 @@ export interface GameProps {
   deck: VocabDeck;
   words: VocabWord[];
   onFinish?: (stats: GameStats) => void;
+  /** Báo từng từ vừa trả lời, để màn hết ván nêu từ bỏ lỡ và chuỗi đúng. */
+  onAnswer?: (word: VocabWord, ok: boolean) => void;
   onRestart?: () => void;
 }
 

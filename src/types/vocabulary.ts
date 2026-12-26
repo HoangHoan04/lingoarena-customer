@@ -74,6 +74,11 @@ export interface VocabWord {
 
 export interface NotebookWord extends VocabWord {
   srsState: VocabSrsState;
+  /** Từ người học tự thêm, không có trong từ điển. */
+  custom?: boolean;
+  noteText?: string | null;
+  /** Câu ví dụ của từ tự thêm. */
+  example?: string | null;
   nextReviewAt?: string | null;
   intervalDays?: number;
   repetitionCount?: number;

@@ -45,7 +45,7 @@ interface PlacedSlot {
   isLocked?: boolean;
 }
 
-export default function WordScrambleGame({ words, onFinish }: GameProps) {
+export default function WordScrambleGame({ words, onFinish, onAnswer }: GameProps) {
   // 1. Filter eligible words (>= 3 chars, purely alphabetical)
   const baseWords = useMemo(
     () =>
@@ -322,6 +322,7 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
         return next;
       });
       setCorrectWordsCount((c) => c + 1);
+      if (currentWord) onAnswer?.(currentWord, true);
 
       setFeedback({
         type: "success",
@@ -557,6 +558,7 @@ export default function WordScrambleGame({ words, onFinish }: GameProps) {
     setScore((s) => Math.max(0, s - 25));
     playSuccessSound();
     if (currentWord) {
+      onAnswer?.(currentWord, false);
       pronounceWord(currentWord, "us");
     }
 

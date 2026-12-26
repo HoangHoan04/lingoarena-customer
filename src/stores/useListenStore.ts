@@ -10,7 +10,7 @@ type S = {
   sounds: boolean;
   set: (p: Partial<Omit<S, "set">>) => void;
 };
-/** Cài đặt nghe, dùng cho mọi bài nghe trên máy này. */
+/** Cài đặt nghe của khách chưa đăng nhập. Người học đã đăng nhập dùng useListenSettings. */
 export const useListenStore = create<S>()(
   persist((set) => ({ level: "normal", autoReveal: true, showVocab: true, twice: false, sounds: true, set: (p) => set(p) }), { name: "la-listen" }),
 );

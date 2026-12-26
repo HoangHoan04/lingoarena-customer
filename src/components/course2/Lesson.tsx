@@ -9,7 +9,7 @@ import { speak } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { courseApi } from "@/services/v2";
 import { useToastStore } from "@/stores/useToastStore";
-import type { LessonBlock, LessonQuestion, VideoCourse, VideoLesson } from "@/types/v2";
+import type { LessonBlock, LessonNote, LessonQuestion, VideoCourse, VideoLesson } from "@/types/v2";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Check, Download, FileText, Lock, Trash2, Volume2, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
@@ -62,7 +62,7 @@ function Block({ b, slot }: { b: LessonBlock; slot: string }) {
             </b>
             <span className="text-[15px] text-ink-2 min-w-0 flex-1">{w.note}</span>
             {w.id && (
-              <Link href={`/vocabulary/word/${w.id}`} className="text-[15px] font-semibold text-brand">
+              <Link href={`/vocabulary/words/${w.id}`} className="text-[15px] font-semibold text-brand">
                 Xem từ
               </Link>
             )}
@@ -89,39 +89,54 @@ function Block({ b, slot }: { b: LessonBlock; slot: string }) {
   return null;
 }
 
-/* Ghi chú theo mốc thời gian, lưu trên máy của người học. */
-type Note = { t: number; text: string; at: number };
+/* Ghi chú theo mốc thời gian, lưu theo tài khoản. */
+const oldNotes = (key: string): LessonNote[] => {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]") as LessonNote[];
+  } catch {
+    return [];
+  }
+};
 function Notes({ lessonId, player }: { lessonId: string; player: React.RefObject<PlayerRef | null> }) {
-  const key = `la-note-${lessonId}`;
-  const ready = useMounted();
-  const [ver, setVer] = useState(0);
+  const qc = useQueryClient();
+  const toast = useToastStore((x) => x.addToast);
   const [text, setText] = useState("");
-  const list = useMemo<Note[]>(() => {
-    if (!ready || ver < 0) return [];
-    try {
-      return JSON.parse(localStorage.getItem(key) || "[]") as Note[];
-    } catch {
-      return [];
-    }
-  }, [ready, ver, key]);
-  const save = (x: Note[]) => {
-    localStorage.setItem(key, JSON.stringify(x));
-    setVer((v) => v + 1);
-  };
+  const key = ["lesson-notes", lessonId];
+  const q = useQuery({
+    queryKey: key,
+    queryFn: async () => {
+      const notes = await courseApi.notes(lessonId);
+      // Bản cũ lưu ghi chú trên máy: đưa lên tài khoản một lần rồi bỏ
+      const local = `la-note-${lessonId}`;
+      const old = oldNotes(local).filter((x) => !notes.some((n) => n.at === x.at));
+      if (!old.length) return notes;
+      const all = await courseApi.saveNotes(lessonId, [...notes, ...old].sort((a, b) => a.t - b.t).slice(0, 200));
+      localStorage.removeItem(local);
+      return all;
+    },
+  });
+  const save = useMutation({
+    mutationFn: (x: LessonNote[]) => courseApi.saveNotes(lessonId, x),
+    onSuccess: (r) => qc.setQueryData(key, r),
+    onError: (e) => toast(errorMessage(e, "Chưa lưu được ghi chú."), "error"),
+  });
+  const list = q.data ?? [];
+  const full = list.length >= 200;
+  if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
   return (
     <Card className="flex flex-col gap-3.5">
       <form
         className="flex flex-col gap-2.5"
         onSubmit={(e) => {
           e.preventDefault();
-          if (!text.trim()) return;
-          save([...list, { t: Math.floor(player.current?.time() ?? 0), text: text.trim(), at: Date.now() }].sort((a, b) => a.t - b.t));
-          setText("");
+          if (!text.trim() || !q.data || full || save.isPending) return;
+          const note = { t: Math.floor(player.current?.time() ?? 0), text: text.trim(), at: Date.now() };
+          save.mutate([...list, note].sort((a, b) => a.t - b.t), { onSuccess: () => setText("") });
         }}
       >
-        <Area label="Ghi chú tại chỗ đang xem" rows={3} value={text} onChange={(e) => setText(e.target.value)} hint="Ghi chú lưu trên máy này." />
+        <Area label="Ghi chú tại chỗ đang xem" rows={3} maxLength={2000} value={text} onChange={(e) => setText(e.target.value)} hint={full ? "Bài này đã đủ 200 ghi chú. Xóa bớt để ghi thêm." : "Chỉ bạn thấy ghi chú này."} />
         <div>
-          <Btn type="submit" size={44} disabled={!text.trim()}>
+          <Btn type="submit" size={44} disabled={!text.trim() || !q.data || full} loading={save.isPending}>
             Lưu ghi chú
           </Btn>
         </div>
@@ -134,7 +149,7 @@ function Notes({ lessonId, player }: { lessonId: string; player: React.RefObject
           <p className="min-w-0 flex-1 text-base leading-[1.55] whitespace-pre-line pt-1.5">
             {n.text}
           </p>
-          <IconBtn icon={Trash2} label="Xóa ghi chú" onClick={() => save(list.filter((x) => x !== n))} />
+          <IconBtn icon={Trash2} label="Xóa ghi chú" disabled={save.isPending} onClick={() => save.mutate(list.filter((x) => x !== n))} />
         </div>
       ))}
     </Card>

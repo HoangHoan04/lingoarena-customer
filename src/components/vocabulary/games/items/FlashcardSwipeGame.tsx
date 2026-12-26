@@ -50,7 +50,7 @@ interface SwipedRecord {
   status: "known" | "unknown" | "starred";
 }
 
-export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
+export default function FlashcardSwipeGame({ words, onFinish, onAnswer }: GameProps) {
   const eligibleWords = useMemo(
     () => words.filter((w) => w.headword && (w.meaningVi || w.definitionEn)),
     [words],
@@ -163,6 +163,7 @@ export default function FlashcardSwipeGame({ words, onFinish }: GameProps) {
 
           if (onFinishRef.current && !hasFinishedRef.current) {
             hasFinishedRef.current = true;
+            for (const h of newHistory) if (h.status !== "starred") onAnswer?.(h.word, h.status === "known");
             onFinishRef.current({
               score,
               accuracy,

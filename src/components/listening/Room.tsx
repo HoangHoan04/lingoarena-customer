@@ -12,7 +12,8 @@ import { mapGroupToYoutubeVideo } from "@/lib/skill-mappers";
 import { cn } from "@/lib/utils";
 import { questionService } from "@/services/question.service";
 import { useAuthStore } from "@/stores/useAuthStore";
-import { useListenStore, type Difficulty } from "@/stores/useListenStore";
+import { useListenSettings } from "@/hooks/useListenSettings";
+import type { Difficulty } from "@/stores/useListenStore";
 import { useResumeStore } from "@/stores/useResumeStore";
 import type { QuestionGroup } from "@/types/question";
 import { useQuery } from "@tanstack/react-query";
@@ -21,7 +22,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { playSuccessSound, playErrorSound } from "@/lib/sound";
 
 function Settings({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const s = useListenStore();
+  const s = useListenSettings();
   return (
     <Modal open={open} onClose={onClose} title="Cài đặt nghe" width={460}>
       <div>
@@ -49,7 +50,7 @@ function Dictation({ g }: { g: QuestionGroup }) {
   const list = v.sentences;
   const key = `dictation-${g.id}`;
   const { put, drop } = useResumeStore();
-  const conf = useListenStore();
+  const conf = useListenSettings();
   const yt = useRef<YouTubeHandle>(null);
   const saved = useMemo(() => {
     try {

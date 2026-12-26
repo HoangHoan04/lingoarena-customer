@@ -76,8 +76,9 @@ export const reviewApi = {
       lessons: { lessonId: string; title: string }[];
     }>(`/user/review/items/${id}`),
   add: (itemId: string) => http.post("/user/review/items", { itemId }),
+  notebook: (keyword?: string) => http.get<T.NotebookRow[]>("/user/vocabulary/me/notebook", { keyword }),
   removeNotebook: (wordId: string) => http.del(`/user/vocabulary/me/notebook/${wordId}`),
-  addCustomWord: (body: { word: string; meaningVi: string; note?: string }) =>
+  addCustomWord: (body: { word: string; meaningVi: string; note?: string; example?: string; exampleTranslation?: string }) =>
     http.post("/user/vocabulary/me/notebook/custom", body),
 };
 
@@ -109,6 +110,11 @@ export const engageApi = {
   shop: () => http.get<T.Shop>("/user/shop"),
   buy: (code: T.ShopItem["code"], variant?: string) => http.post<T.Shop>("/user/shop/buy", { code, variant }),
   equip: (code: T.ShopItem["code"], variant: string) => http.put("/user/shop/equip", { code, variant }),
+};
+
+export const gameApi = {
+  best: () => http.get<T.GameBest[]>("/user/games/best"),
+  finish: (gameId: string, body: T.GameResultBody) => http.post<T.GameResult>(`/user/games/${enc(gameId)}/results`, body),
 };
 
 export const friendsApi = {
@@ -277,6 +283,8 @@ export const courseApi = {
   progress: (id: string, body: { status?: string; progressPercent?: number; lastPositionJson?: T.LessonPosition }) =>
     http.post<T.LessonProgress>(`/user/course/lessons/${id}/progress`, body),
   review: (id: string, body: { rating: number; comment?: string }) => http.post(`/user/course/${id}/reviews`, body),
+  notes: (lessonId: string) => http.get<T.LessonNote[]>(`/user/course/lessons/${lessonId}/notes`),
+  saveNotes: (lessonId: string, notes: T.LessonNote[]) => http.put<T.LessonNote[]>(`/user/course/lessons/${lessonId}/notes`, { notes }),
   questions: (lessonId: string) => http.get<T.LessonQuestion[]>(`/user/course/lessons/${lessonId}/questions`),
   ask: (lessonId: string, content: string, parentId?: string) =>
     http.post<T.LessonQuestion[]>(`/user/course/lessons/${lessonId}/questions`, { content, parentId }),

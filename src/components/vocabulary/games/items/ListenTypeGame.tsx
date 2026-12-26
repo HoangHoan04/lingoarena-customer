@@ -9,7 +9,7 @@ import type { GameProps } from "../games.config";
 
 const MAX_LIVES = 4;
 
-export default function ListenTypeGame({ words, onFinish }: GameProps) {
+export default function ListenTypeGame({ words, onFinish, onAnswer }: GameProps) {
   const eligibleWords = useMemo(
     () => words.filter((w) => w.headword && /^[a-zA-Z\s-]+$/.test(w.headword)),
     [words],
@@ -21,6 +21,7 @@ export default function ListenTypeGame({ words, onFinish }: GameProps) {
   const [isAnswered, setIsAnswered] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
   const [score, setScore] = useState(0);
+  const [correctCount, setCorrectCount] = useState(0);
   const [streak, setStreak] = useState(0);
   const [lives, setLives] = useState(MAX_LIVES);
   const [isGameOver, setIsGameOver] = useState(false);
@@ -74,11 +75,14 @@ export default function ListenTypeGame({ words, onFinish }: GameProps) {
     let nextLives = lives;
     if (matched) {
       playResultFeedback(currentWord, true);
+      onAnswer?.(currentWord, true);
       const points = 100 + streak * 20;
       setScore((s) => s + points);
       setStreak((s) => s + 1);
+      setCorrectCount((c) => c + 1);
     } else {
       playResultFeedback(currentWord, false);
+      onAnswer?.(currentWord, false);
       setStreak(0);
       nextLives = lives - 1;
       setLives(nextLives);
@@ -90,7 +94,7 @@ export default function ListenTypeGame({ words, onFinish }: GameProps) {
         if (onFinish) {
           onFinish({
             score,
-            accuracy: Math.round(((score + (matched ? 100 : 0)) / ((currentIndex + 1) * 100)) * 100),
+            accuracy: Math.round(((correctCount + (matched ? 1 : 0)) / (currentIndex + 1)) * 100),
             total: eligibleWords.length,
           });
         }
@@ -102,7 +106,7 @@ export default function ListenTypeGame({ words, onFinish }: GameProps) {
       } else if (onFinish) {
         onFinish({
           score: score + (matched ? 100 + streak * 20 : 0),
-          accuracy: Math.round(((score + (matched ? 100 : 0)) / ((currentIndex + 1) * 100)) * 100),
+          accuracy: Math.round(((correctCount + (matched ? 1 : 0)) / (currentIndex + 1)) * 100),
           total: eligibleWords.length,
         });
       }

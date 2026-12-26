@@ -34,7 +34,7 @@ type VisualTheme = "BALLOONS" | "CLASSIC";
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
-export default function HangmanGame({ words, onFinish }: GameProps) {
+export default function HangmanGame({ words, onFinish, onAnswer }: GameProps) {
   // 1. Filter eligible words (>= 3 chars, purely letters/spaces)
   const baseWords = useMemo(
     () =>
@@ -159,6 +159,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
         return next;
       });
       setSolvedCount((c) => c + 1);
+      if (currentWord) onAnswer?.(currentWord, true);
 
       setFeedback({
         type: "success",
@@ -166,6 +167,7 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
       });
     } else if (isLost && currentWord) {
       playErrorSound();
+      onAnswer?.(currentWord, false);
       pronounceWord(currentWord, "us");
       setStreak(0);
       setFeedback({
@@ -223,14 +225,14 @@ export default function HangmanGame({ words, onFinish }: GameProps) {
         onFinish({
           score: score,
           accuracy: Math.round(
-            ((solvedCount + (isWon ? 1 : 0)) / Math.max(eligibleWords.length, 1)) *
+            (solvedCount / Math.max(eligibleWords.length, 1)) *
               100,
           ),
           total: eligibleWords.length,
         });
       }
     }
-  }, [currentIndex, eligibleWords.length, isWon, onFinish, score, solvedCount]);
+  }, [currentIndex, eligibleWords.length, onFinish, score, solvedCount]);
 
   // Hint 1: Reveal 1 unrevealed letter in word
   const handleHintRevealLetter = useCallback(() => {

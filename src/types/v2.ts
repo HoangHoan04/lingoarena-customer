@@ -598,6 +598,7 @@ export type Settings = {
     script: "SIMPLIFIED" | "TRADITIONAL";
     accent: "US" | "UK";
   };
+  listening: ListeningSettings;
   display: {
     theme: "SYSTEM" | "LIGHT" | "DARK";
     fontSize: "S" | "M" | "L";
@@ -900,4 +901,21 @@ export type Ticket = {
   createdAt: string;
   lastMessageAt?: string | null;
   messages?: { id: string; senderRole: "USER" | "AGENT" | "SYSTEM"; content: string; sentAt: string; attachments?: TicketFile[] }[];
+};
+
+export type ListeningSettings = { level: "easy" | "normal" | "hard"; autoReveal: boolean; showVocab: boolean; twice: boolean; sounds: boolean };
+export type GameBest = { gameId: string; best: number; plays: number };
+export type GameResultBody = { clientId: string; score: number; correct: number; total: number; durationSeconds: number };
+export type GameResult = { xp: number; best: number | null; isRecord: boolean };
+/** Ghi chú trong bài học video: t là giây trong video, at là lúc ghi. */
+export type LessonNote = { t: number; text: string; at: number };
+export type NotebookRow = {
+  id: string;
+  word: string;
+  reading?: string | null;
+  meaningVi: string;
+  note?: string | null;
+  custom: boolean;
+  due?: string | null;
+  example?: string | null;
 };

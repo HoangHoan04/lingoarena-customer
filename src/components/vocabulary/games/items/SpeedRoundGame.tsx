@@ -56,7 +56,7 @@ function getMultiplier(streak: number): number {
 
 const LOCAL_STORAGE_BEST_KEY = "lingoarena_speed_round_record";
 
-export default function SpeedRoundGame({ words, onFinish }: GameProps) {
+export default function SpeedRoundGame({ words, onFinish, onAnswer }: GameProps) {
   const eligibleWords = useMemo(
     () => words.filter((w) => w.headword && w.meaningVi),
     [words],
@@ -227,8 +227,10 @@ export default function SpeedRoundGame({ words, onFinish }: GameProps) {
       const points = Math.round(10 * mult);
       setScore((s) => s + points);
       setCorrectCount((c) => c + 1);
+      if (currentQuestion) onAnswer?.(currentQuestion.word, true);
     } else {
       playErrorSound();
+      if (currentQuestion) onAnswer?.(currentQuestion.word, false);
       setStreak(0);
     }
 

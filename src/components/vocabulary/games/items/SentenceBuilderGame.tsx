@@ -16,7 +16,7 @@ interface WordToken {
 
 const MAX_LIVES = 5;
 
-export default function SentenceBuilderGame({ words, onFinish }: GameProps) {
+export default function SentenceBuilderGame({ words, onFinish, onAnswer }: GameProps) {
   const eligibleWords = useMemo(
     () =>
       words.filter(
@@ -77,12 +77,14 @@ export default function SentenceBuilderGame({ words, onFinish }: GameProps) {
       if (builtSentence === targetSentence) {
         setIsSolved(true);
         playResultFeedback(currentWord, true);
+        onAnswer?.(currentWord, true);
         const points = 150 + streak * 30;
         setScore((s) => s + points);
         setStreak((s) => s + 1);
       } else {
         setIsWrong(true);
         playErrorSound();
+        onAnswer?.(currentWord, false);
         setStreak(0);
         const nextLives = lives - 1;
         setLives(nextLives);

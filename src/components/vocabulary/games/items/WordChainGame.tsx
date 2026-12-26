@@ -65,7 +65,7 @@ function buildChainSequence(words: VocabWord[], targetLength: number): VocabWord
   return sequence;
 }
 
-export default function WordChainGame({ words, onFinish }: GameProps) {
+export default function WordChainGame({ words, onFinish, onAnswer }: GameProps) {
   const eligibleWords = useMemo(
     () =>
       words.filter(
@@ -158,6 +158,7 @@ export default function WordChainGame({ words, onFinish }: GameProps) {
       setSubmissionStatus("correct");
       playSuccessSound();
       playResultFeedback(targetWord, true);
+      onAnswer?.(targetWord, true);
 
       const pointsEarned = 150 + streak * 30 - hintUsedCount * 20;
       const nextScore = score + Math.max(50, pointsEarned);
@@ -179,7 +180,7 @@ export default function WordChainGame({ words, onFinish }: GameProps) {
             onFinish({
               score: nextScore + 300,
               accuracy: 100,
-              total: sequence.length,
+              total: sequence.length - 1,
             });
           }
         } else {
@@ -196,6 +197,7 @@ export default function WordChainGame({ words, onFinish }: GameProps) {
       // WRONG!
       setSubmissionStatus("wrong");
       playErrorSound();
+      onAnswer?.(targetWord, false);
       setStreak(0);
       const nextLives = lives - 1;
       setLives(nextLives);
@@ -212,7 +214,7 @@ export default function WordChainGame({ words, onFinish }: GameProps) {
           onFinish({
             score,
             accuracy: Math.round((currentIndex / Math.max(sequence.length - 1, 1)) * 100),
-            total: sequence.length,
+            total: sequence.length - 1,
           });
         }
       }

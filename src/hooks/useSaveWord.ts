@@ -9,16 +9,17 @@ export function useSaveWord() {
   const qc = useQueryClient();
   const toast = useToastStore((s) => s.addToast);
   const [saved, setSaved] = useState<string[]>([]);
-  const save = async (w: { id?: string; text: string; meaningVi?: string; note?: string }) => {
+  const save = async (w: { id?: string; text: string; meaningVi?: string; note?: string; example?: string; exampleTranslation?: string }) => {
+    const own = { word: w.text, note: w.note, example: w.example, exampleTranslation: w.exampleTranslation };
     try {
       if (w.id) {
         try {
           await reviewApi.add(w.id);
         } catch (e) {
           if (!w.meaningVi) throw e;
-          await reviewApi.addCustomWord({ word: w.text, meaningVi: w.meaningVi, note: w.note });
+          await reviewApi.addCustomWord({ ...own, meaningVi: w.meaningVi });
         }
-      } else await reviewApi.addCustomWord({ word: w.text, meaningVi: w.meaningVi ?? "", note: w.note });
+      } else await reviewApi.addCustomWord({ ...own, meaningVi: w.meaningVi ?? "" });
       setSaved((s) => [...s, w.text]);
       void qc.invalidateQueries({ queryKey: ["review"] });
       void qc.invalidateQueries({ queryKey: ["notebook"] });

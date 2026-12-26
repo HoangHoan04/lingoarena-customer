@@ -35,7 +35,7 @@ type AnswerMode = "CHOICE" | "KEYBOARD";
 
 const MAX_TRIES_PER_WORD = 3;
 
-export default function MissingLetterGame({ words, onFinish }: GameProps) {
+export default function MissingLetterGame({ words, onFinish, onAnswer }: GameProps) {
   // Filter eligible words with length >= 4
   const eligibleWords = useMemo(
     () =>
@@ -203,6 +203,7 @@ export default function MissingLetterGame({ words, onFinish }: GameProps) {
           setStreak(newStreak);
           setMaxStreak((prev) => Math.max(prev, newStreak));
           setCorrectWordsCount((c) => c + 1);
+          onAnswer?.(currentWord, true);
 
           const earnedScore = 20 + Math.min(newStreak * 5, 20);
           const nextScore = score + earnedScore;
@@ -248,6 +249,7 @@ export default function MissingLetterGame({ words, onFinish }: GameProps) {
           if (nextTries <= 0) {
             // Out of tries: automatically reveal answer so player learns
             setHasFailedCurrentWord(true);
+            onAnswer?.(currentWord, false);
             const fullWordLetters: Record<number, string> = {};
             missingIndices.forEach((idx) => {
               fullWordLetters[idx] = targetWord[idx];
