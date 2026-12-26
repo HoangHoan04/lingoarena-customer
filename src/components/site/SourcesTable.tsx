@@ -42,7 +42,7 @@ export function SourcesTable() {
               ext(s.source, s.url),
               s.usedFor.join(", "),
               s.license,
-              s.count.toLocaleString("vi-VN"),
+              s.count == null ? "Chưa thống kê" : s.count.toLocaleString("vi-VN"),
             ])}
           />
         ) : (

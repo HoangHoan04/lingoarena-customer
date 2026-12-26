@@ -11,6 +11,7 @@ import { hasHan, type CourseTone } from "@/lib/lang";
 import { setAccent, stopSpeaking } from "@/lib/speech";
 import { playErrorSound, playSuccessSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
+import { uuid } from "@/lib/uuid";
 import { sessionApi } from "@/services/v2";
 import type { Answer, AnswerEvent, Exercise, Session, SessionResult } from "@/types/v2";
 import { CircleCheck, CircleX, Flag, Lightbulb, MessageCircleQuestion, WifiOff, X } from "lucide-react";
@@ -25,12 +26,6 @@ export type LocalSummary = {
   durationMs: number;
 };
 
-const uuid = () =>
-  typeof crypto !== "undefined" && "randomUUID" in crypto
-    ? crypto.randomUUID()
-    : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) =>
-        (Number(c) ^ (Math.floor(Math.random() * 256) & (15 >> (Number(c) / 4)))).toString(16),
-      );
 
 function givenText(a: Answer | null) {
   if (!a) return undefined;

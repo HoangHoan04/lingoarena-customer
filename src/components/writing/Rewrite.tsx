@@ -16,7 +16,7 @@ type Out = { ok: boolean; note?: string; samples: string[] };
 export function Rewrite() {
   const authed = useAuthStore((s) => s.isAuthenticated);
   const toast = useToastStore((s) => s.addToast);
-  const q = useQuery({ queryKey: ["rewrite"], queryFn: async () => (await questionService.pagination(0, 30, { questionType: "FILL_BLANK" })).data.map(mapQuestionToParaphrase), refetchOnWindowFocus: false });
+  const q = useQuery({ queryKey: ["rewrite"], queryFn: async () => (await questionService.pagination(0, 30, { questionType: "FILL_BLANK" })).data.map(mapQuestionToParaphrase).filter((x) => x.keyword || x.sampleAnswers.length), refetchOnWindowFocus: false });
   const [i, setI] = useState(0);
   const [text, setText] = useState("");
   const [out, setOut] = useState<Out | null>(null);

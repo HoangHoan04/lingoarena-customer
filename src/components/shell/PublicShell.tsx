@@ -74,7 +74,9 @@ export function PublicShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="min-w-0 flex-1" />
-          <ThemeButton />
+          <span className="hidden sm:block">
+            <ThemeButton />
+          </span>
           {authed ? (
             <Btn size={44} href="/learn">
               Vào học
@@ -104,6 +106,10 @@ export function PublicShell({ children }: { children: ReactNode }) {
                 {l.label}
               </Link>
             ))}
+            <div className="flex items-center justify-between h-12 text-base font-medium sm:hidden">
+              Nền sáng, nền tối
+              <ThemeButton />
+            </div>
           </nav>
         )}
       </header>

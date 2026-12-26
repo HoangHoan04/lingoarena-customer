@@ -45,6 +45,9 @@ export function ArenaFind() {
     let id: string | undefined;
     (async () => {
       try {
+        // Chờ một nhịp: trang mở rồi đóng ngay thì không gửi, tránh bị máy chủ coi là bấm trùng
+        await new Promise((r) => setTimeout(r, 300));
+        if (stop) return;
         let t = await arenaService.queue(skill, mode);
         while (!stop) {
           id = t.id;
@@ -358,7 +361,7 @@ function End({ m }: { m: ArenaMatch }) {
         {wrong.length > 0 && (
           <div className="w-full text-left">
             {wrong.slice(0, 4).map((x) => (
-              <ListRow key={x.id} icon={Check} tone="violet" title={x.question?.prompt ?? ""} desc={`Đáp án: ${answerText(x.question!, ((x.question as { correctAnswerJson?: PracticeAnswer }).correctAnswerJson ?? { optionKey: x.question?.options?.find((o) => o.isCorrect)?.optionKey }) as PracticeAnswer)}`} />
+              <ListRow key={x.id} icon={Check} tone="violet" title={x.question?.prompt || "Câu nghe"} desc={`Đáp án: ${answerText(x.question!, ((x.question as { correctAnswerJson?: PracticeAnswer }).correctAnswerJson ?? { optionKey: x.question?.options?.find((o) => o.isCorrect)?.optionKey }) as PracticeAnswer)}`} />
             ))}
           </div>
         )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { uuid } from "@/lib/uuid";
 import { Bar, Btn, Chip, ErrorState, Field, Hanzi, IconBtn, Loading, Mixed, RouteLine } from "@/components/kit";
 import { StrokeCanvas } from "@/components/hanzi/StrokeCanvas";
 import { useSettings } from "@/hooks/useLearn";
@@ -121,9 +122,12 @@ export function ReviewSession({ quick }: { quick?: boolean }) {
     setTally(t);
     const again = r === "AGAIN" && extra.length < 20;
     if (again) setExtra((e) => [...e, card]);
+    const body = { cardId: card.cardId, rating: r, durationMs: Date.now() - shown.current, clientId: uuid() };
+    // Mạng chập chờn thì gửi lại một lần, cùng mã nên máy chủ không ghi trùng
     reviewApi
-      .answer({ cardId: card.cardId, rating: r, durationMs: Date.now() - shown.current, clientId: `${card.cardId}-${started.current}-${i}` })
-      .catch(() => toast("Mất kết nối, câu vừa rồi chưa ghi được.", "error"));
+      .answer(body)
+      .catch(() => new Promise((ok) => setTimeout(ok, 2000)).then(() => reviewApi.answer(body)))
+      .catch(() => toast("Câu vừa rồi chưa ghi được. Thẻ sẽ quay lại ở lần ôn sau.", "error"));
     setFlip(false);
     setTyped("");
     setVerdict(null);
