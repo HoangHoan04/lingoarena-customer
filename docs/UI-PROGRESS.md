@@ -3,7 +3,7 @@
 Đối chiếu từng màn trong bản thiết kế với mã trong kho này. Cập nhật ngày 26/12/2026.
 
 - 280 màn của bản thiết kế, tất cả đã có trong mã, thêm 6 mục nền tối và thành phần chung.
-- 186 màn làm đủ theo thiết kế và đã chạy với máy chủ thật trên máy thử. Phần AI chấm và trả lời dùng bản giả lập, chưa gọi AI thật.
+- 186 màn không có ghi chú: không thấy điểm nào khác bản thiết kế. Phần này được soát theo 73 đường dẫn và các luồng chính trên máy chủ thật ở máy thử, không phải từng trạng thái nhỏ của từng màn. Phần AI chấm và trả lời dùng bản giả lập, chưa gọi AI thật.
 - 94 màn có ghi chú: khác bản vẽ ở một chi tiết, hoặc còn phần chưa thử được. Trong đó 38 màn mới chạy bằng dữ liệu giả vì máy thử chưa có nội dung tương ứng.
 - Nền tối dùng chung cho mọi màn, đổi bằng nút mặt trăng hoặc trong Cài đặt học.
 
