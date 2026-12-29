@@ -13,7 +13,7 @@ export default function robots(): MetadataRoute.Robots {
   const isProductionSite = !SITE_URL.includes("localhost") && !SITE_URL.includes("staging");
   return {
     rules: isProductionSite
-      ? { userAgent: "*", allow: "/", disallow: [...privatePaths, ...privatePaths.map((p) => `/en${p}`)] }
+      ? { userAgent: "*", allow: "/", disallow: privatePaths }
       : { userAgent: "*", disallow: "/" },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

@@ -47,7 +47,8 @@ function isProtectedPath(pathname: string) {
 export function proxy(request: NextRequest) {
   // wait-on + Cursor port-forward poll HEAD /. Don't run the full i18n
   // render path for those probes — a 404 here retries forever and floods logs.
-  if (request.method === "HEAD") {
+  // Chỉ trang chủ: các địa chỉ khác phải trả đúng mã 404 cho máy tìm kiếm.
+  if (request.method === "HEAD" && request.nextUrl.pathname === "/") {
     return new NextResponse(null, { status: 200 });
   }
 
@@ -89,6 +90,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|images|icons|hanzi/|characters/|favicon.ico|manifest.webmanifest|manifest.json|robots.txt|sitemap.xml|sw.js|icon.svg).*)",
+    "/((?!api|og/|_next/static|_next/image|images|icons|hanzi/|characters/|favicon.ico|manifest.webmanifest|manifest.json|robots.txt|sitemap.xml|sw.js|icon.svg).*)",
   ],
 };

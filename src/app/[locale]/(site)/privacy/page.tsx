@@ -1,11 +1,13 @@
 import LegalPage from "@/components/legal/LegalPage";
 import { OPERATOR_NAME, SUPPORT_EMAIL } from "@/lib/site";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Chính sách quyền riêng tư",
-  description: "LingoArena thu thập dữ liệu gì, dùng vào việc gì, chia sẻ với ai và quyền của bạn với dữ liệu cá nhân.",
-};
+  description:
+    "LingoArena thu thập dữ liệu gì, dùng vào việc gì, chia sẻ với ai và quyền của bạn với dữ liệu cá nhân.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

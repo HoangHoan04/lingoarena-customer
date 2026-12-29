@@ -8,11 +8,16 @@ const nextConfig: NextConfig = {
   // Đóng gói tối giản cho Docker (.next/standalone)
   output: "standalone",
   poweredByHeader: false,
+  // Mọi máy đọc trang (GPTBot, ClaudeBot, Zalo...) đều nhận thẻ mô tả ngay trong <head>,
+  // không chờ JavaScript. Trang lấy dữ liệu từ bộ nhớ đệm nên không chậm đi đáng kể.
+  htmlLimitedBots: /./,
   compress: true,
   agentRules: false,
   // Dữ liệu nét chữ Hán đọc lúc chạy, cần chép vào gói standalone
   outputFileTracingIncludes: {
     "/hanzi/[char]": ["./node_modules/hanzi-writer-data/*.json"],
+    // Phông chữ để vẽ ảnh chia sẻ
+    "/og/[kind]/[slug]": ["./src/assets/og/*"],
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "@base-ui/react"],
@@ -38,6 +43,9 @@ const nextConfig: NextConfig = {
   // Đường dẫn bản 1.0 còn nằm trong lộ trình và thông báo cũ
   async redirects() {
     return [
+      // Giao diện chưa có bản tiếng Anh, nên không để địa chỉ /en tạo trang trùng nội dung
+      { source: "/en", destination: "/", permanent: false },
+      { source: "/en/:path*", destination: "/:path*", permanent: false },
       { source: "/classroom", destination: "/classes", permanent: false },
       { source: "/classroom/:id", destination: "/classes/:id", permanent: false },
       { source: "/dashboard", destination: "/profile", permanent: false },

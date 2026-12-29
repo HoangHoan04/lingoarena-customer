@@ -1,12 +1,15 @@
 import { H2, P } from "@/components/kit";
 import { Link } from "@/i18n/routing";
 import { Headphones, Layers, MessageCircle, Route, School, SpellCheck } from "lucide-react";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Giới thiệu",
-  description: "LingoArena giúp người Việt học tiếng Anh, tiếng Trung mỗi ngày và chuẩn bị cho các kỳ thi.",
-};
+  description:
+    "LingoArena giúp người Việt học tiếng Anh, tiếng Trung mỗi ngày và chuẩn bị cho các kỳ thi.",
+  path: "/about",
+  image: "/og/trang/gioi-thieu",
+});
 
 const PARTS = [
   { icon: Route, t: "Học theo tuyến", d: "Bài 3 đến 5 phút, mở lần lượt, có thể thi vượt cấp." },

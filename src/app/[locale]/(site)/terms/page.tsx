@@ -1,11 +1,13 @@
 import LegalPage from "@/components/legal/LegalPage";
 import { OPERATOR_NAME, SUPPORT_EMAIL } from "@/lib/site";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Điều khoản dịch vụ",
-  description: "Điều kiện sử dụng LingoArena: tài khoản, nội dung, trợ lý AI, hành vi bị cấm và giới hạn trách nhiệm.",
-};
+  description:
+    "Điều kiện sử dụng LingoArena: tài khoản, nội dung, trợ lý AI, hành vi bị cấm và giới hạn trách nhiệm.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

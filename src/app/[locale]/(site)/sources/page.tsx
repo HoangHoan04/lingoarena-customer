@@ -1,11 +1,13 @@
 import { SourcesTable } from "@/components/site/SourcesTable";
 import { P } from "@/components/kit";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Nguồn dữ liệu và giấy phép",
-  description: "Các dự án dữ liệu mở và thư viện mà LingoArena sử dụng, kèm giấy phép.",
-};
+  description:
+    "Các dự án dữ liệu mở và thư viện mà LingoArena sử dụng, kèm giấy phép.",
+  path: "/sources",
+});
 
 export default function SourcesPage() {
   return (

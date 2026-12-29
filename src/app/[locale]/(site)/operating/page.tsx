@@ -1,12 +1,14 @@
 import { Link } from "@/i18n/routing";
 import LegalPage from "@/components/legal/LegalPage";
 import { OPERATOR_NAME, SUPPORT_EMAIL } from "@/lib/site";
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Quy chế hoạt động",
-  description: "Quy chế hoạt động của LingoArena: phạm vi dịch vụ, quy tắc cộng đồng, xử lý vi phạm và hỗ trợ người dùng.",
-};
+  description:
+    "Quy chế hoạt động của LingoArena: phạm vi dịch vụ, quy tắc cộng đồng, xử lý vi phạm và hỗ trợ người dùng.",
+  path: "/operating",
+});
 
 export default function OperatingPage() {
   return (
