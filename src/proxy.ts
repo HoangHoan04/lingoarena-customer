@@ -90,6 +90,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|og/|_next/static|_next/image|images|icons|hanzi/|characters/|favicon.ico|manifest.webmanifest|manifest.json|robots.txt|sitemap.xml|sw.js|icon.svg).*)",
+    "/((?!api|og/|_next/static|_next/image|images|icons|hanzi/|characters/|stories/|favicon.ico|manifest.webmanifest|manifest.json|robots.txt|sitemap.xml|sw.js|icon.svg).*)",
   ],
 };

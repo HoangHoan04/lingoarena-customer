@@ -10,7 +10,7 @@ import { speak, stopSpeaking } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { storyApi } from "@/services/v2";
 import { useAuthStore } from "@/stores/useAuthStore";
-import type { StoryRow } from "@/types/v2";
+import type { Story, StoryRow } from "@/types/v2";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ALargeSmall, BookOpenText, Cat, Check, MailOpen, Soup, Square, Store, Sun, TrainFront, Users, Volume2, X, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -67,7 +67,12 @@ export function GradedLibrary() {
               return (
                 <Link key={s.id} href={`/reading/graded/${s.id}`} className="flex flex-col gap-3 p-3.5 pb-4.5 rounded-[20px] bg-surface border border-line-2 no-underline text-ink hover:border-line">
                   <span className={cn("relative flex items-center justify-center h-42.5 rounded-[16px]", TONE[tone])}>
-                    <Icon size={72} strokeWidth={1.3} aria-hidden />
+                    {s.coverUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={s.coverUrl} alt="" loading="lazy" className="absolute inset-0 w-full h-full rounded-[16px] object-contain bg-white" />
+                    ) : (
+                      <Icon size={72} strokeWidth={1.3} aria-hidden />
+                    )}
                     {s.completed && (
                       <Chip tone="ok" icon={Check} className="absolute right-2.5 top-2.5">
                         Đã đọc
@@ -92,6 +97,29 @@ export function GradedLibrary() {
         </>
       )}
     </>
+  );
+}
+
+const LICENSE_URL: Record<string, string> = { "CC BY": "https://creativecommons.org/licenses/by/4.0/deed.vi" };
+function Credit({ story: s }: { story: Story }) {
+  if (!s.credit) return null;
+  return (
+    <p className="text-[13px] leading-[1.6] text-ink-2">
+      {s.credit}{" "}
+      {s.sourceUrl && (
+        <a href={s.sourceUrl} target="_blank" rel="noreferrer" className="underline">
+          Bản gốc
+        </a>
+      )}
+      {s.license && LICENSE_URL[s.license] && (
+        <>
+          {" · "}
+          <a href={LICENSE_URL[s.license]} target="_blank" rel="license noreferrer" className="underline">
+            Giấy phép {s.license}
+          </a>
+        </>
+      )}
+    </p>
   );
 }
 
@@ -125,6 +153,7 @@ export function GradedStory({ id }: { id: string }) {
   const [Icon, tone] = look(s);
   const zh = s.language === "zh-Hans";
   const sentences = s.pages[page]?.sentences ?? [];
+  const image = s.pages[page]?.imageUrl;
 
   const stop = () => {
     run.current++;
@@ -204,6 +233,7 @@ export function GradedStory({ id }: { id: string }) {
             </Card>
           )}
           {res.length > 0 && <QuizReview results={res} title="Câu hỏi" />}
+          <Credit story={s} />
         </div>
       </main>
     );
@@ -230,10 +260,16 @@ export function GradedStory({ id }: { id: string }) {
               </h1>
               {s.titleVi && s.titleVi !== s.title && <p className="text-ink-2 text-base">{s.titleVi}</p>}
             </div>
-            <div className={cn("flex items-center justify-center h-42.5 rounded-[20px]", TONE[tone])}>
-              <Icon size={84} strokeWidth={1.2} aria-hidden />
-            </div>
+            {!image && (
+              <div className={cn("flex items-center justify-center h-42.5 rounded-[20px]", TONE[tone])}>
+                <Icon size={84} strokeWidth={1.2} aria-hidden />
+              </div>
+            )}
           </>
+        )}
+        {image && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={image} src={image} alt="" className="self-center w-full h-[38vh] max-h-96 min-h-48 rounded-[20px] object-contain bg-white" />
         )}
         {sentences.map((x, i) => (
           <div key={i} className="flex flex-col gap-1">
@@ -251,6 +287,7 @@ export function GradedStory({ id }: { id: string }) {
             )}
           </div>
         ))}
+        {page === 0 && <Credit story={s} />}
       </main>
       <footer className="sticky bottom-0 bg-surface border-t border-line-2">
         <div className="flex items-center gap-2.5 p-4 pb-6 w-full mx-auto max-w-[760px]">

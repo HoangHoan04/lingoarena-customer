@@ -541,12 +541,17 @@ export type StoryRow = {
   language: Lang;
   level: string;
   icon?: string;
+  coverUrl?: string;
   knownPercent: number | null;
   minutes: number;
   completed: boolean;
 };
 export type Story = StoryRow & {
-  pages: { sentences: ExText[] }[];
+  /** Ghi công tác giả, bắt buộc với truyện theo giấy phép CC. */
+  credit?: string;
+  license?: string;
+  sourceUrl?: string;
+  pages: { imageUrl?: string; sentences: ExText[] }[];
   questions: {
     question: string;
     options: ExOption[];
