@@ -19,7 +19,7 @@ import { Readable, WordLookup, type Gloss } from "./Lookup";
 export const paragraphsOf = (g: QuestionGroup) =>
   g.segments?.length
     ? g.segments.map((s) => ({ label: s.label, text: s.text, vi: s.translationVi }))
-    : (g.passageText || "").split(/\n{2,}/).filter((t) => t.trim()).map((text) => ({ label: null, text, vi: null }));
+    : (g.passageText || "").split(/\n{2,}/).filter((t) => t.trim() && !/^-{3,}$/.test(t.trim())).map((text) => ({ label: null, text, vi: null }));
 
 const quoteOf = (q: PublicQuestion) => {
   const j = q.contentJson as Record<string, unknown> | null | undefined;

@@ -37,9 +37,8 @@ export function Drill({ slug }: { slug: string }) {
     queryFn: async (): Promise<PublicQuestion[]> => {
       if (paper) {
         const a = await assessmentService.bySlug(paper);
-        const ids = (a.sections ?? []).flatMap((s) => s.items ?? []).map((x) => x.questionId);
-        const all = await Promise.all(ids.slice(0, 60).map((x) => questionService.getOne(x).catch(() => null)));
-        return all.filter((x): x is PublicQuestion => !!x && !["ESSAY", "AUDIO_RECORD"].includes(typeOf(x)));
+        const all = (await questionService.startPractice({ assessmentId: a.id })).items;
+        return all.filter((x) => !["ESSAY", "AUDIO_RECORD"].includes(typeOf(x)));
       }
       const all = await Promise.all(
         types.map(async (type) => {

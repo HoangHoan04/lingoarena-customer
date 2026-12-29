@@ -106,7 +106,7 @@ function Hall({ p, id }: { p: Paper; id: string }) {
   const [ask, setAsk] = useState<"" | "pal" | "exit" | "submit" | "time">("");
   const [gap, setGap] = useState<{ to: number; rest?: number } | null>(null);
   const [busy, setBusy] = useState(false);
-  const sending = useRef(false);
+  const sending = useRef<Promise<"ok" | "later" | "refused"> | null>(null);
   const ended = useRef(false);
 
   const update = useCallback(
@@ -117,24 +117,33 @@ function Hall({ p, id }: { p: Paper; id: string }) {
     },
     [id],
   );
-  /** Gửi các câu còn chờ. Câu gửi lỗi vẫn nằm lại trong hàng. */
-  const flush = useCallback(async () => {
-    if (sending.current) return ref.current.dirty.length === 0;
-    sending.current = true;
-    try {
+  /** Gửi các câu còn chờ. Câu gửi lỗi vẫn nằm lại trong hàng. Trả về "later" khi gửi lại sau thì được. */
+  const flush = useCallback((): Promise<"ok" | "later" | "refused"> => {
+    const send = async () => {
+      let waits = 0;
       while (ref.current.dirty.length) {
         const q = ref.current.dirty[0];
         const a = ref.current.answers[q];
-        await assessmentService.saveAnswer(id, { attemptQuestionId: q, answerJson: a });
+        try {
+          await assessmentService.saveAnswer(id, { attemptQuestionId: q, answerJson: a });
+        } catch (e) {
+          const code = httpOf(e);
+          // Vừa có mạng lại, nhiều câu gửi dồn thì máy chủ bảo chờ: chờ rồi gửi tiếp, không bỏ câu nào
+          if (code === 429 && waits++ < 40) {
+            await new Promise((done) => setTimeout(done, 1500));
+            continue;
+          }
+          return code && code !== 429 && code < 500 ? "refused" : "later";
+        }
         // Người học có thể vừa sửa tiếp trong lúc gửi, khi đó giữ câu lại để gửi bản mới
         update((v) => (v.answers[q] === a ? { ...v, dirty: v.dirty.filter((x) => x !== q) } : v));
       }
-      return true;
-    } catch {
-      return false;
-    } finally {
-      sending.current = false;
-    }
+      return "ok";
+    };
+    sending.current ??= send().finally(() => {
+      sending.current = null;
+    });
+    return sending.current;
   }, [id, update]);
   const late = useRef<ReturnType<typeof setTimeout>>(undefined);
   const set = (q: string, a: PracticeAnswer) => {
@@ -165,10 +174,9 @@ function Hall({ p, id }: { p: Paper; id: string }) {
   const submit = async () => {
     setBusy(true);
     clearTimeout(late.current);
-    const ok = await flush();
-    if (!ok && navigator.onLine === false) {
+    if ((await flush()) === "later" && total > 0) {
       setBusy(false);
-      return toast("Đang mất mạng. Bài của bạn vẫn nằm trên máy, có mạng rồi nộp lại nhé.", "warning", 7000);
+      return toast(navigator.onLine === false ? "Đang mất mạng. Bài của bạn vẫn nằm trên máy, có mạng rồi nộp lại nhé." : "Còn câu chưa gửi được nên chưa nộp. Bài vẫn nằm trên máy, bạn thử lại sau ít giây nhé.", "warning", 7000);
     }
     try {
       await assessmentService.submit(id);
@@ -176,7 +184,7 @@ function Hall({ p, id }: { p: Paper; id: string }) {
       router.replace(`/practice/attempts/${id}?new=1`);
     } catch (e) {
       const code = httpOf(e);
-      if (code && code < 500) {
+      if (code && code !== 429 && code < 500) {
         // Máy chủ đã tự khóa bài khi hết giờ
         local.clear(id);
         return router.replace(`/practice/attempts/${id}?new=1`);
