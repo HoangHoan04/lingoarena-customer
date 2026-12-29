@@ -1,5 +1,6 @@
 "use client";
 
+import { Buddy } from "@/components/cast/Buddy";
 import { Bar, Btn, Card, Chip, Empty, ErrorState, H2, Hanzi, IconBtn, ListRow, Loading, Mixed, Pills, Skeleton, TONE, type Tone } from "@/components/kit";
 import { QuizReview, QuizRun, type QuizRes } from "@/components/practice/QuizRun";
 import { Pager } from "@/components/review/Items";
@@ -216,7 +217,12 @@ export function GradedStory({ id }: { id: string }) {
             back="/reading/graded"
             title={res.length ? `${res.filter((r) => r.ok).length} trên ${res.length} câu đúng` : "Đọc xong rồi"}
             desc={<Mixed>{s.title}</Mixed>}
-            actions={<Btn href="/reading/graded">Truyện khác</Btn>}
+            actions={
+              <>
+                <Buddy who="sau" bust mood="vui" size={104} className="-my-2" />
+                <Btn href="/reading/graded">Truyện khác</Btn>
+              </>
+            }
           />
           {done && (
             <div className="flex items-center flex-wrap gap-2.5">

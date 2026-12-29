@@ -1,5 +1,8 @@
 "use client";
 
+import { Buddy } from "@/components/cast/Buddy";
+import { MilestoneArt, ShareCardBtn } from "@/components/cast/MilestoneView";
+import { MILESTONES, type Milestone } from "@/components/cast/milestones";
 import { Av, Btn, Card, ErrorState, GuestGate, H2, IconBtn, ListRow, Loading, Modal, P, SkeletonList, errorMessage } from "@/components/kit";
 import { PageHead, TwoCol } from "@/components/shell";
 import { qk, useHome } from "@/hooks/useLearn";
@@ -11,7 +14,7 @@ import { useAuthStore } from "@/stores/useAuthStore";
 import { useToastStore } from "@/stores/useToastStore";
 import type { Badge, Quest, QuestBoard, Shop, ShopItem } from "@/types/v2";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, ChevronLeft, ChevronRight, Flag, Frame, Gem, Gift, Headphones, Layers, ListChecks, Mic, Palette, Snowflake, Sunrise, Target, Trophy, Zap, type LucideIcon } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Flag, Frame, Gem, Gift, Headphones, Layers, ListChecks, Mic, Palette, Snowflake, Target, Trophy, Zap, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BadgeFace, LeagueTabs, Meter, leftText } from "./parts";
 
@@ -286,12 +289,14 @@ export function Badges() {
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 export function StreakPage() {
+  const [card, setCard] = useState<Milestone | null>(null);
   const [m, setM] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   const month = iso(m).slice(0, 7);
   const q = useQuery({ queryKey: ["streak", month], queryFn: () => engageApi.streak(month), placeholderData: (v) => v });
   const s = q.data;
   const now = iso(new Date());
   const map = new Map(s?.days.map((d) => [d.date.slice(0, 10), d]));
+  const won = MILESTONES.filter((x) => (s?.longest ?? 0) >= x.days);
   const lead = (m.getDay() + 6) % 7;
   const n = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
   const go = (d: number) => setM(new Date(m.getFullYear(), m.getMonth() + d, 1));
@@ -318,6 +323,18 @@ export function StreakPage() {
                     </Btn>
                   )}
                 </Card>
+                {won.length > 0 && (
+                  <Card className="flex flex-col gap-3.5">
+                    <H2>Mốc đã qua</H2>
+                    <div className="flex items-center flex-wrap gap-2.5">
+                      {won.map((x) => (
+                        <Btn key={x.days} kind="sec" size={44} onClick={() => setCard(x)}>
+                          Thẻ {x.days} ngày
+                        </Btn>
+                      ))}
+                    </div>
+                  </Card>
+                )}
                 {s!.nextMilestone && (
                   <Card className="flex flex-col gap-3.5">
                     <H2>Mốc tiếp theo</H2>
@@ -373,6 +390,14 @@ export function StreakPage() {
               </div>
             </Card>
           </TwoCol>
+          <Modal open={!!card} onClose={() => setCard(null)} title={card?.title ?? "Mốc chuỗi ngày"} width={460}>
+            {card && (
+              <>
+                <MilestoneArt m={card} />
+                <ShareCardBtn m={card} kind="gold" />
+              </>
+            )}
+          </Modal>
         </>
       )}
     </GuestGate>
@@ -398,9 +423,7 @@ export function StreakLost() {
   return (
     <div className="flex flex-col min-h-dvh w-full max-w-130 mx-auto bg-ground">
       <main className="flex flex-col items-center justify-center text-center gap-5 min-w-0 flex-1 p-6">
-        <span className="flex items-center justify-center size-24 flex-none rounded-full bg-brand-soft text-brand">
-          <Sunrise size={46} aria-hidden />
-        </span>
+        <Buddy who="nghe" mood="covu" size={168} />
         <h1 className="font-heading tracking-[-0.01em] text-balance text-[32px] font-extrabold leading-[1.15]">Bắt đầu lại từ hôm nay</h1>
         <P className="text-[17px]">
           Chuỗi {prev} ngày đã dừng.{words ? ` ${words} từ bạn học vẫn còn nguyên${due ? `, ${due} thẻ đang chờ ôn` : ""}.` : " Những gì bạn đã học vẫn còn nguyên."}

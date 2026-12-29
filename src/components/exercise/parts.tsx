@@ -1,5 +1,7 @@
 "use client";
 
+import { Buddy } from "@/components/cast/Buddy";
+import { CastCtx } from "@/components/cast/host";
 import { Av, Btn, Hanzi, type Tone } from "@/components/kit";
 import { hasHan, type CourseTone } from "@/lib/lang";
 import { speak } from "@/lib/speech";
@@ -8,7 +10,7 @@ import type { Answer, Exercise, ExerciseOf, ExOption, ExText, ExType, GradeResul
 import type { Verdict } from "@/lib/exercise/grade";
 import { Mic, Snail, Square, Volume2 } from "lucide-react";
 import { DynamicIcon, iconNames, type IconName } from "lucide-react/dynamic";
-import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { Fragment, useContext, useEffect, useState, type ReactNode } from "react";
 
 export type ExCtx = {
   tone: CourseTone;
@@ -87,12 +89,21 @@ export const markOf = (key: string, correctKey: string | undefined, chosen: stri
 
 export const choiceCls = (on: boolean, tone: CourseTone, mark: Mark) =>
   mark === "ok"
-    ? "bg-ok-soft border-2 border-ok"
+    ? cn("bg-ok-soft border-2 border-ok", on && "animate-hop")
     : mark === "bad"
-      ? "bg-bad-soft border-2 border-bad"
+      ? "bg-bad-soft border-2 border-bad animate-shake"
       : on
         ? `${SOFT[tone]} ${BD[tone]}`
         : "bg-surface border border-line enabled:hover:bg-ground";
+
+/** Ô trả lời tự ghép hoặc tự gõ: nảy khi đúng, rung nhẹ khi sai. */
+export const reactCls = (v?: Verdict | null) => (!v || v.unavailable || v.skipped ? "" : v.correct ? "animate-hop" : "animate-shake");
+
+/** Người dẫn câu hỏi, đứng cạnh nút nghe và nhép miệng theo giọng đọc. */
+export function Host({ size = 104, partner }: { size?: number; /** Người kể chuyện, ở lại khi câu đã chấm. */ partner?: boolean }) {
+  const cast = useContext(CastCtx);
+  return cast && <Buddy who={partner ? cast.partner : cast.host} bust talk size={size} className={cn("transition duration-200", cast.away && !partner && "opacity-0 translate-y-3")} />;
+}
 
 export function Choices({
   options,
@@ -192,10 +203,32 @@ function splitHan(text: string, keys: string[]) {
   return out;
 }
 
-export function Bubble({ children, who = "L", tone = "violet", right }: { children: ReactNode; who?: string; tone?: Tone; right?: boolean }) {
+export function Bubble({
+  children,
+  who = "L",
+  tone = "violet",
+  right,
+  partner,
+  quiet,
+}: {
+  children: ReactNode;
+  who?: string;
+  tone?: Tone;
+  right?: boolean;
+  /** Lời của người đối thoại, không phải người dẫn bài. */
+  partner?: boolean;
+  /** Không nhép miệng, vì đang đọc câu khác. */
+  quiet?: boolean;
+}) {
+  const cast = useContext(CastCtx);
   return (
     <div className={cn("flex items-center items-start gap-2.5", right && "justify-end")}>
-      {!right && <Av name={who} tone={tone} size={40} />}
+      {!right &&
+        (cast ? (
+          <Buddy who={partner ? cast.partner : cast.host} bust talk={!quiet} size={partner ? 68 : 76} className={cn("transition duration-200", cast.away && !partner && "opacity-0 translate-y-3")} />
+        ) : (
+          <Av name={who} tone={tone} size={40} />
+        ))}
       <div className={cn("p-4 rounded-[18px] text-[17px] leading-[1.55] max-w-[min(420px,82%)]", right ? "bg-brand-soft" : "bg-ground")}>{children}</div>
     </div>
   );

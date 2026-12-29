@@ -13,6 +13,7 @@ import {
   choiceCls,
   Choices,
   Glossed,
+  Host,
   Instruction,
   markOf,
   Picture,
@@ -101,7 +102,10 @@ export function E06({ ex, answer, setAnswer, locked, ctx }: ViewProps<"E06" | "E
     <>
       <Instruction>{ex.type === "E15" ? "Chọn pinyin đúng" : "Bạn nghe thấy gì?"}</Instruction>
       <div className="flex flex-col items-center gap-4 py-2">
-        <SpeakBtn tone={ctx.tone} size={96} onPlay={play} />
+        <div className="flex items-center gap-4">
+          <Host />
+          <SpeakBtn tone={ctx.tone} size={96} onPlay={play} />
+        </div>
         <SlowBtn onPlay={() => say(prompt, 0.75)} />
         {locked && (
           <p className="text-lg font-semibold text-center">
@@ -262,6 +266,7 @@ export function E12({ ex, answer, setAnswer, locked, ctx }: ViewProps<"E12">) {
   const k = keyOf(answer);
   const chosen = options.find((o) => o.key === k);
   const [shown, setShown] = useState(1);
+  const [now, setNow] = useState(0);
   useEffect(() => {
     if (shown >= dialogue.length) return;
     const t = setTimeout(() => setShown((n) => n + 1), 700);
@@ -275,8 +280,13 @@ export function E12({ ex, answer, setAnswer, locked, ctx }: ViewProps<"E12">) {
       <div className="flex flex-col gap-3">
         {dialogue.slice(0, locked ? dialogue.length : shown).map((d, i) => (
           <div key={i} className="animate-rise">
-            <Bubble who={d.speaker} tone="ok" right={d.speaker !== first}>
-              <button type="button" onClick={() => say(d)} className="p-0 bg-transparent text-left text-ink" aria-label={`Nghe: ${d.text}`}>
+            <Bubble who={d.speaker} tone="ok" right={d.speaker !== first} partner quiet={now !== i}>
+              <button
+                type="button"
+                onClick={() => {
+                  setNow(i);
+                  say(d);
+                }} className="p-0 bg-transparent text-left text-ink" aria-label={`Nghe: ${d.text}`}>
                 {hasHan(d.text) ? <Hanzi text={d.text} pinyin={pinyinOf(ctx, d.reading)} size={22} /> : d.text}
               </button>
             </Bubble>
@@ -288,7 +298,7 @@ export function E12({ ex, answer, setAnswer, locked, ctx }: ViewProps<"E12">) {
           </Bubble>
         )}
         {locked && chosen?.reaction && (
-          <Bubble who={first} tone="ok">
+          <Bubble who={first} tone="ok" partner quiet>
             {chosen.reaction}
           </Bubble>
         )}

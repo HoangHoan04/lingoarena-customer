@@ -1,5 +1,6 @@
 "use client";
 
+import { Buddy } from "@/components/cast/Buddy";
 import { Area, Btn, errorMessage, IconBtn, Loading, Mixed, Modal, ToggleRow } from "@/components/kit";
 import { TipBlocks } from "@/components/learn/Tips";
 import { readMute, saveMute } from "@/lib/exercise/mute";
@@ -49,7 +50,7 @@ export function WhySheet({
   };
   return (
     <Modal open={open} onClose={onClose} title={quota ? quotaTitle : (question ?? "Vì sao chưa đúng?")} sheet width={560}>
-      {q.isPending && <Loading label="Đang viết lời giải thích" className="py-8" />}
+      {q.isPending && <Loading label="Đang viết lời giải thích" className="py-8" small />}
       {q.isError &&
         (quota ? (
           <QuotaBody metric="aiExplain" onClose={onClose}>
@@ -61,6 +62,9 @@ export function WhySheet({
             {unitId ? <TipsInline unitId={unitId} /> : <p className="text-sm text-ink-3">{errorMessage(q.error)}</p>}
           </div>
         ))}
+      {!quota && (
+        <Mai mood={q.isPending ? "nghi" : "noi"}>{q.isPending ? "Để cô xem lại câu này nhé." : d ? "Cô giải thích cho bạn." : "Cô chưa trả lời được, bạn xem mẹo trước nhé."}</Mai>
+      )}
       {d && (
         <>
           {d.explanation.split(/\n{2,}/).map((t, i) => (
@@ -108,9 +112,19 @@ export function WhySheet({
   );
 }
 
+/** Cô Mai đứng đầu tấm mẹo và lời giải thích. */
+function Mai({ mood = "noi", children }: { mood?: "noi" | "nghi"; children: string }) {
+  return (
+    <div className="flex items-end gap-3 -mb-1">
+      <Buddy who="mai" bust mood={mood} size={92} />
+      <p className="mb-2.5 px-4 py-2.5 rounded-[16px] rounded-bl-[4px] bg-brand-soft text-[15px] font-medium leading-[1.5]">{children}</p>
+    </div>
+  );
+}
+
 function TipsInline({ unitId }: { unitId: string }) {
   const q = useQuery({ queryKey: ["tips", unitId], queryFn: () => learnApi.tips(unitId), staleTime: Infinity });
-  if (q.isPending) return <Loading className="py-6" />;
+  if (q.isPending) return <Loading className="py-6" small />;
   if (!q.data?.blocks.length) return <p className="text-[15px] text-ink-3">Đơn vị này chưa có mẹo.</p>;
   return <TipBlocks blocks={q.data.blocks} compact />;
 }
@@ -118,6 +132,7 @@ function TipsInline({ unitId }: { unitId: string }) {
 export function TipsSheet({ open, onClose, unitId, hint }: { open: boolean; onClose: () => void; unitId?: string; hint?: string }) {
   return (
     <Modal open={open} onClose={onClose} title="Mẹo của bài" sheet width={600}>
+      <Mai>Đọc nhanh rồi quay lại câu hỏi nhé.</Mai>
       {hint && (
         <p className="p-4 rounded-[14px] bg-gold-soft text-base leading-[1.55]">
           <Mixed>{hint}</Mixed>

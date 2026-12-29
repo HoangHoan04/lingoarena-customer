@@ -11,6 +11,8 @@ import { useEffect, useRef, useState } from "react";
 import {
   BD,
   Bubble,
+  Host,
+  reactCls,
   Glossed,
   Instruction,
   pinyinOf,
@@ -40,7 +42,7 @@ function PromptLine({ prompt, ctx, glosses }: { prompt: ExPayload["E03"]["prompt
 }
 
 /** Sắp xếp ô chữ. Bấm để đưa lên dòng, bấm lại để bỏ xuống, kéo để đổi chỗ. */
-export function TileBuilder({ ex, setAnswer, locked, ctx }: ViewProps<"E03" | "E04">) {
+export function TileBuilder({ ex, setAnswer, locked, verdict, ctx }: ViewProps<"E03" | "E04">) {
   const { prompt, tiles, glosses } = ex.payload;
   const [used, setUsed] = useState<number[]>([]);
   const drag = useRef<number | null>(null);
@@ -101,7 +103,7 @@ export function TileBuilder({ ex, setAnswer, locked, ctx }: ViewProps<"E03" | "E
       <div
         role="group"
         aria-label="Câu của bạn"
-        className="flex items-center flex-wrap gap-2 items-center content-start"
+        className={cn("flex items-center flex-wrap gap-2 items-center content-start", reactCls(verdict))}
         style={{
           minHeight: 122,
           backgroundImage: "linear-gradient(to bottom, transparent 59px, var(--mute) 59px, var(--mute) 60px, transparent 60px)",
@@ -158,7 +160,7 @@ export function TileBuilder({ ex, setAnswer, locked, ctx }: ViewProps<"E03" | "E
   );
 }
 
-export function E05({ ex, answer, setAnswer, locked, ctx }: ViewProps<"E05">) {
+export function E05({ ex, answer, setAnswer, locked, verdict, ctx }: ViewProps<"E05">) {
   const { prompt, targetLang, aiFallback, glosses } = ex.payload;
   const text = answer && "text" in answer ? answer.text : "";
   const zh = isZh(targetLang);
@@ -175,7 +177,7 @@ export function E05({ ex, answer, setAnswer, locked, ctx }: ViewProps<"E05">) {
         disabled={locked}
         value={text}
         onChange={(e) => setAnswer(e.target.value.trim() ? { text: e.target.value } : null)}
-        className="min-h-32.5"
+        className={cn("min-h-32.5", reactCls(verdict))}
         data-submit
       />
       <p className="text-sm leading-[1.5] text-ink-3">
@@ -186,7 +188,7 @@ export function E05({ ex, answer, setAnswer, locked, ctx }: ViewProps<"E05">) {
   );
 }
 
-export function E07({ ex, answer, setAnswer, locked, ctx }: ViewProps<"E07">) {
+export function E07({ ex, answer, setAnswer, locked, verdict, ctx }: ViewProps<"E07">) {
   const { prompt } = ex.payload;
   const text = answer && "text" in answer ? answer.text : "";
   const play = () => say(prompt);
@@ -195,6 +197,7 @@ export function E07({ ex, answer, setAnswer, locked, ctx }: ViewProps<"E07">) {
     <>
       <Instruction>Gõ lại những gì bạn nghe</Instruction>
       <div className="flex items-center justify-center gap-4">
+        <Host size={92} />
         <SpeakBtn tone={ctx.tone} onPlay={play} />
         <SlowBtn onPlay={() => say(prompt, 0.75)} />
       </div>
@@ -207,7 +210,7 @@ export function E07({ ex, answer, setAnswer, locked, ctx }: ViewProps<"E07">) {
         disabled={locked}
         value={text}
         onChange={(e) => setAnswer(e.target.value.trim() ? { text: e.target.value } : null)}
-        className="min-h-32.5"
+        className={cn("min-h-32.5", reactCls(verdict))}
         data-submit
       />
       <p className="text-sm text-ink-3 leading-[1.5]">Không cần gõ dấu câu. Viết hoa hay viết thường đều được.</p>

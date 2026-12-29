@@ -1,5 +1,7 @@
 "use client";
 
+import { Buddy } from "@/components/cast/Buddy";
+import { Track } from "@/components/cast/Scenery";
 import { Bar, Btn, Card, IconBtn, ListRow, Mixed, Modal, ModalActions, P, RouteLine, Segmented } from "@/components/kit";
 import { Link, useRouter } from "@/i18n/routing";
 import { LESSON_META, hasHan, type CourseTone } from "@/lib/lang";
@@ -46,9 +48,12 @@ export function UnitHead({
   onMove: (step: number) => void;
 }) {
   const { section, unit } = pos;
+  const total = unit.lessons.length;
+  const done = unit.lessons.filter((l) => l.status === "COMPLETED").length;
+  const stop = Math.min(done, Math.max(0, total - 1));
   return (
-    <section className={cn("flex flex-col gap-4.5 p-5 sm:p-6 rounded-[24px] text-on-brand", tone === "plum" ? "bg-plum" : "bg-brand")}>
-      <div className="flex items-center flex-wrap gap-4 items-start justify-between">
+    <section className={cn("flex flex-col overflow-hidden rounded-[24px] text-on-brand", tone === "plum" ? "bg-plum" : "bg-brand")}>
+      <div className="flex items-center flex-wrap gap-4 items-start justify-between p-5 sm:p-6">
         <div className="flex flex-col gap-1.5 min-w-0 flex-1 min-w-55">
           <span className="text-sm font-semibold opacity-85">
             {/^[ABC]\d/.test(section.levelCode) ? `Phần ${section.levelCode}` : section.title}, đơn vị {pos.index + 1} trên{" "}
@@ -77,6 +82,10 @@ export function UnitHead({
           )}
         </div>
       </div>
+      {/* Mỗi phần một cảnh, tàu chạy tới ga của bài đang học */}
+      <Track key={unit.id} scene={section.order} at={total > 1 ? (stop / (total - 1)) * 62 : 0} stops={Math.min(total, 12)} lit={done} body={tone === "plum" ? "#8C2F5E" : undefined} height={116}>
+        <Buddy who="nghe" mood={unit.status === "COMPLETED" ? "mung" : "chao"} size={76} className="absolute right-3 sm:right-6 bottom-3.5" />
+      </Track>
     </section>
   );
 }
@@ -104,7 +113,7 @@ export function LessonRoute({
         const href = l.type === "TEST" ? `/learn/units/${unitId}/test` : `/learn/lesson/${l.id}`;
         const left = resume?.lessonId === l.id ? resume.remaining : 0;
         const dot = cn(
-          "flex items-center justify-center size-11 flex-none rounded-full flex-none transition",
+          "relative flex items-center justify-center size-11 flex-none rounded-full transition",
           done ? `${solid} text-on-brand` : cur ? "bg-gold text-ink-fixed" : "bg-surface text-ink-3 border-3 border-mute",
         );
         return (
@@ -121,7 +130,8 @@ export function LessonRoute({
                 </button>
               ) : (
                 <Link href={href} aria-label={`${meta.label}: ${l.title}${done ? ", đã xong" : ""}`} className={dot}>
-                  <Icon size={done ? 22 : 21} strokeWidth={done ? 3 : 2} aria-hidden />
+                  {cur && <span aria-hidden className="absolute inset-0 rounded-full bg-gold animate-station pointer-events-none" />}
+                  <Icon className="relative" size={done ? 22 : 21} strokeWidth={done ? 3 : 2} aria-hidden />
                 </Link>
               )}
               {n < lessons.length - 1 && <span className={cn("w-2 min-w-0 flex-1 min-h-6.5", done ? solid : "bg-mute")} />}

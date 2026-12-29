@@ -1,6 +1,12 @@
 "use client";
 
-import { Bar, Btn, Chip, Hanzi, IconBtn, Loading, ErrorState, Mixed, RouteLine } from "@/components/kit";
+import { Buddy } from "@/components/cast/Buddy";
+import { CountUp } from "@/components/cast/CountUp";
+import { hostOf } from "@/components/cast/host";
+import { MilestoneArt, ShareCardBtn } from "@/components/cast/MilestoneView";
+import { milestoneAt } from "@/components/cast/milestones";
+import { Track } from "@/components/cast/Scenery";
+import { Bar, Btn, Chip, Hanzi, IconBtn, Loading, ErrorState, Mixed } from "@/components/kit";
 import { WhySheet } from "./sheets";
 import type { LocalSummary } from "./Player";
 import { say } from "./parts";
@@ -11,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { engageApi, sessionApi } from "@/services/v2";
 import type { Quest, RecapRow, Session, SessionResult } from "@/types/v2";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Award, Ban, Check, ChevronRight, CircleCheck, CircleX, CloudOff, Flame, Gem, Volume2, X } from "lucide-react";
+import { ArrowLeft, Award, Ban, Check, ChevronRight, CircleCheck, CircleX, CloudOff, Gem, Volume2, X } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 function Shell({ children, foot, className }: { children: ReactNode; foot: ReactNode; className?: string }) {
@@ -217,13 +223,34 @@ export function Finish({
   if (recap) return <RecapView session={session} onBack={() => setRecap(false)} unitId={unitId} />;
   const kind = tone === "plum" ? "plum" : "pri";
 
+  const mark = r && milestoneAt(r.streak.current);
+  if (step === "streak" && mark)
+    return (
+      <Shell
+        className="pt-6"
+        foot={
+          <>
+            <Btn block size={56} kind={kind} onClick={next}>
+              Tiếp tục
+            </Btn>
+            <ShareCardBtn m={mark} />
+          </>
+        }
+      >
+        <MilestoneArt m={mark} />
+        <div className="flex flex-col gap-2 text-center">
+          <Big>{mark.title}</Big>
+          <p className="text-[17px] leading-[1.55] text-ink-2">{mark.text}</p>
+        </div>
+      </Shell>
+    );
   if (step === "streak" && r)
     return (
       <Shell foot={<Btn block size={56} kind={kind} onClick={next}>Tiếp tục</Btn>}>
-        <span className="flex items-center justify-center size-22 flex-none rounded-full bg-gold text-ink-fixed animate-pop">
-          <Flame size={46} aria-hidden />
-        </span>
-        <h1 className="font-heading tracking-[-0.01em] text-balance text-[64px] font-extrabold leading-[1]">{r.streak.current} ngày</h1>
+        <Buddy who="nghe" mood={r.streak.current === 1 ? "chao" : "mung"} size={150} />
+        <h1 className="font-heading tracking-[-0.01em] text-balance text-[64px] font-extrabold leading-[1]">
+          <CountUp to={r.streak.current} suffix=" ngày" />
+        </h1>
         <p className="text-lg leading-[1.5] font-medium">
           {r.streak.current === 1 ? "Ngày đầu tiên của chuỗi. Mai học tiếp nhé." : `Bạn đã học ${r.streak.current} ngày liên tục.`}
         </p>
@@ -360,9 +387,10 @@ export function Finish({
         </>
       }
     >
-      <div className="px-1 pb-2">
-        <RouteLine total={7} current={bad ? 2 : 4} tone={bad ? "bad" : "gold"} dot={20} thickness={8} />
-      </div>
+      {/* Tàu vào ga; chưa đạt thì dừng trước ga một đoạn */}
+      <Track scene={session.exercises.length + session.title.length} at={bad ? 12 : 48} stops={3} lit={bad ? 1 : 2} height={196} body={tone === "plum" ? "#8C2F5E" : undefined} className="rounded-[24px] flex-none">
+        <Buddy who={test ? "khoa" : hostOf(undefined, tone, false)} mood={bad ? "covu" : "mung"} size={118} className="absolute right-4 bottom-3.5" />
+      </Track>
       <Big>{title}</Big>
       <p className="text-[17px] leading-[1.55] text-ink-2">
         <Mixed>{sub}</Mixed>
@@ -375,8 +403,8 @@ export function Finish({
       )}
       <StatBoxes
         items={[
-          ["XP", r ? `+${r.xp + r.bonusXp}` : "…"],
-          ["Đúng", `${accuracy}%`],
+          ["XP", r ? <CountUp key="xp" to={r.xp + r.bonusXp} prefix="+" /> : "…"],
+          ["Đúng", <CountUp key="ok" to={accuracy} suffix="%" />],
           // Mở lại một phiên đã làm xong từ trước thì không có thời gian để kể
           ...(ms >= 5000 ? [["Thời gian", clock(ms / 1000)] as [string, string]] : []),
         ]}

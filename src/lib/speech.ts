@@ -10,7 +10,27 @@ export const setAccent = (a: "US" | "UK") => {
 
 const bcp = (lang: Lang) => (lang === "zh-Hans" ? "zh-CN" : lang === "vi" ? "vi-VN" : accent === "UK" ? "en-GB" : "en-US");
 
+/** Câu đang được đọc, để nhân vật nhép miệng theo. */
+export type Speaking = { text: string; rate: number; from: number; audio?: HTMLAudioElement; word?: { at: number; t: number } };
+let speaking: Speaking | null = null;
+const watchers = new Set<() => void>();
+export const getSpeaking = () => speaking;
+export function onSpeaking(cb: () => void) {
+  watchers.add(cb);
+  return () => {
+    watchers.delete(cb);
+  };
+}
+function mark(next: Speaking | null) {
+  if (speaking === next) return;
+  speaking = next;
+  watchers.forEach((w) => w());
+}
+/** Chỉ hạ cờ của đúng câu đó: câu cũ báo kết thúc muộn không được tắt câu mới. */
+const unmark = (it: Speaking) => speaking === it && mark(null);
+
 export function stopSpeaking() {
+  mark(null);
   current?.pause();
   current = null;
   if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -40,10 +60,22 @@ function tts(text: string, lang: Lang, rate: number, onEnd?: () => void, v: Voic
   if (v.pitch) u.pitch = v.pitch;
   const voice = pickVoice(u.lang, v.gender);
   if (voice) u.voice = voice;
-  u.onstart = () => v.onStart?.();
-  u.onboundary = (e) => v.onWord?.(e.charIndex);
-  u.onend = () => onEnd?.();
-  u.onerror = () => onEnd?.();
+  const it: Speaking = { text, rate, from: 0 };
+  const end = () => {
+    unmark(it);
+    onEnd?.();
+  };
+  u.onstart = () => {
+    it.from = performance.now();
+    mark(it);
+    v.onStart?.();
+  };
+  u.onboundary = (e) => {
+    it.word = { at: e.charIndex, t: performance.now() };
+    v.onWord?.(e.charIndex);
+  };
+  u.onend = end;
+  u.onerror = end;
   window.speechSynthesis.speak(u);
 }
 
@@ -58,7 +90,12 @@ export function speak(
     const audio = new Audio(url);
     current = audio;
     audio.playbackRate = rate;
-    audio.onended = () => onEnd?.();
+    const it: Speaking = { text: text ?? "", rate, from: 0, audio };
+    audio.onplaying = () => current === audio && mark(it);
+    audio.onended = () => {
+      unmark(it);
+      onEnd?.();
+    };
     const fallback = () => {
       if (current !== audio) return;
       current = null;

@@ -1,11 +1,12 @@
 "use client";
 
+import { Buddy } from "@/components/cast/Buddy";
 import { Btn, Card, Empty, ErrorState, H1, H2, KV, Mixed, P, SkeletonList } from "@/components/kit";
 import { PageHead } from "@/components/shell";
 import { hasHan } from "@/lib/lang";
 import { learnApi } from "@/services/v2";
 import { useQuery } from "@tanstack/react-query";
-import { Flag, Lightbulb } from "lucide-react";
+import { Lightbulb } from "lucide-react";
 import { TipBlocks, TipWords } from "./Tips";
 
 export function TipsView({ id }: { id: string }) {
@@ -15,7 +16,10 @@ export function TipsView({ id }: { id: string }) {
   const lesson = unit.data?.lessons.find((l) => l.status === "CURRENT") ?? unit.data?.lessons.find((l) => l.status === "COMPLETED");
   return (
     <>
-      <PageHead back="/learn" over={q.data && <Mixed>{q.data.title}</Mixed>} title="Mẹo của đơn vị" />
+      <div className="relative">
+        <PageHead back="/learn" over={q.data && <Mixed>{q.data.title}</Mixed>} title="Mẹo của đơn vị" />
+        <Buddy who="mai" bust mood="chao" size={80} className="absolute right-0 bottom-0" />
+      </div>
       {q.isPending && <SkeletonList rows={3} />}
       {q.isError && <ErrorState error={q.error} onRetry={() => q.refetch()} />}
       {q.data && (
@@ -57,9 +61,7 @@ export function UnitTestView({ id }: { id: string }) {
   return (
     <div className="flex items-center justify-center sm:py-8">
       <Card className="flex flex-col items-center gap-5 text-center w-full max-w-140 rounded-[28px] sm:p-10">
-        <span className="flex items-center justify-center size-18 flex-none rounded-full bg-gold text-ink-fixed">
-          <Flag size={32} aria-hidden />
-        </span>
+        <Buddy who="khoa" mood="covu" size={112} />
         <H1>Kiểm tra đơn vị {u.order}</H1>
         <P className="text-base">
           {u.test.questionCount} câu trộn mọi kỹ năng của “<Mixed>{u.title}</Mixed>”. Đạt {u.test.passPercent}% để sang đơn vị sau.

@@ -54,7 +54,7 @@ export function WordLookup({ word, onClose, known = [] }: { word: string | null;
             </div>
           </div>
           {q.isPending ? (
-            <Loading className="py-6" />
+            <Loading className="py-6" small />
           ) : g ? (
             <>
               <p className="text-lg font-semibold">{g.meaningVi}</p>

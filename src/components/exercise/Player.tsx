@@ -1,5 +1,8 @@
 "use client";
 
+import { Buddy, loadCast, type Mood } from "@/components/cast/Buddy";
+import { CastCtx, hostOf, partnerOf } from "@/components/cast/host";
+import { Train } from "@/components/cast/Scenery";
 import { Btn, IconBtn, Mixed, RouteLine, Bar } from "@/components/kit";
 import { useOnline } from "@/hooks/useOnline";
 import { useSettings } from "@/hooks/useLearn";
@@ -74,6 +77,8 @@ export function Player({
   const [sheet, setSheet] = useState<null | "quit" | "tips" | "why" | "report" | "mute">(null);
   const [turn, setTurn] = useState(0);
   const [finishing, setFinishing] = useState(false);
+  /** Số câu đúng liền nhau; số âm là số câu sai liền nhau. */
+  const [run, setRun] = useState(0);
 
   const queue = fixing
     ? fixing.map((id) => session.exercises.find((e) => e.id === id)!).filter(Boolean)
@@ -92,6 +97,7 @@ export function Player({
 
   useEffect(() => {
     startedAt.current = Date.now();
+    void loadCast();
     return stopSpeaking;
   }, []);
   useEffect(() => setAccent(settings.learning.accent), [settings.learning.accent]);
@@ -124,6 +130,7 @@ export function Player({
       setHoldId(ex.id);
       setAnswer(a);
       setVerdict(v);
+      if (!v.unavailable && !v.skipped) setRun((k) => (v.correct ? Math.max(0, k) + 1 : Math.min(0, k) - 1));
       const n = (attempts.current[ex.id] = (attempts.current[ex.id] ?? 0) + 1);
       pending.current.push({
         clientId: uuid(),
@@ -289,14 +296,15 @@ export function Player({
     grade: gradeApi,
   };
 
+  const host = hostOf(ex?.type, tone, isTest);
+  const combo = !!verdict?.correct && !verdict.unavailable && run > 0 && run % 5 === 0;
+
   if (intro && fixing)
     return (
       <div className="flex flex-col mh-dvh bg-surface text-ink min-h-dvh">
         <Top total={all.length} i={all.length} tone={tone} onQuit={() => setSheet("quit")} />
         <main className="flex flex-col justify-center gap-6 px-5 min-w-0 flex-1 w-full mx-auto max-w-[640px]">
-          <div className="px-5 w-full max-w-90">
-            <RouteLine total={Math.min(6, fixing.length + 1)} current={1} tone={tone} dot={22} thickness={7} />
-          </div>
+          <Buddy who={host} mood="covu" size={150} />
           <h1 className="font-heading tracking-[-0.01em] text-balance text-[34px] font-extrabold leading-[1.12]">Làm lại {fixing.length} câu vừa sai</h1>
           <p className="text-[17px] leading-[1.55] text-ink-2">Sửa xong là hoàn thành bài. Không trừ điểm thêm.</p>
         </main>
@@ -321,11 +329,13 @@ export function Player({
         total={all.length}
         i={fixing ? all.length : doneCount}
         tone={tone}
+        boost={combo}
         onQuit={() => setSheet("quit")}
         onTips={isTest ? undefined : () => setSheet("tips")}
       />
-      <main className="flex flex-col gap-6 px-5 pt-6 pb-6 min-w-0 flex-1 w-full mx-auto max-w-[680px] lg:px-10 lg:gap-8 lg:justify-center">
+      <main className={cn("flex flex-col gap-6 px-5 pt-6 pb-6 min-w-0 flex-1 w-full mx-auto max-w-[680px] lg:px-10 lg:gap-8 lg:justify-center", verdict && "pb-24")}>
         {ex && !finishing ? (
+          <CastCtx value={{ host, partner: partnerOf(tone), away: !!verdict }}>
           <ExerciseView
             key={`${ex.id}-${turn}`}
             ex={ex}
@@ -337,6 +347,7 @@ export function Player({
             ctx={ctx}
             onMute={() => setSheet("mute")}
           />
+          </CastCtx>
         ) : (
           <p role="status" className="text-center text-ink-3 text-base my-auto">
             Đang tổng kết bài
@@ -359,10 +370,18 @@ export function Player({
               : "bg-surface lg:border-t border-line",
           )}
         >
+          {verdict && (
+            <span className="absolute inset-x-0 bottom-full h-24 overflow-hidden pointer-events-none">
+              <span className="flex items-end justify-end h-full w-full mx-auto max-w-[680px] lg:max-w-[1080px] px-6 lg:px-10">
+                <Buddy key={turn} who={host} mood={moodOf(verdict, run, combo)} bust size={112} className="animate-peek" />
+              </span>
+            </span>
+          )}
           <div className="w-full mx-auto max-w-[680px] lg:max-w-[1080px] px-5 lg:px-10 py-5 pb-[max(20px,env(safe-area-inset-bottom))]">
             {verdict ? (
               <Feedback
                 v={verdict}
+                combo={combo ? run : 0}
                 given={givenText(answer)}
                 onNext={next}
                 onWhy={!verdict.correct && !verdict.unavailable && !(verdict.skipped && SPEAKING.includes(ex.type)) ? () => setSheet("why") : undefined}
@@ -431,12 +450,26 @@ export function Player({
   );
 }
 
-function Top({ total, i, tone, onQuit, onTips }: { total: number; i: number; tone: CourseTone; onQuit: () => void; onTips?: () => void }) {
+/** Nhân vật phản ứng theo kết quả: sai liền hai câu thì cổ vũ thay vì buồn. */
+const moodOf = (v: Verdict, run: number, combo: boolean): Mood => (v.unavailable || v.skipped ? "nghi" : combo ? "mung" : v.correct ? "vui" : run <= -2 ? "covu" : "buon");
+
+function Top({ total, i, tone, boost, onQuit, onTips }: { total: number; i: number; tone: CourseTone; boost?: boolean; onQuit: () => void; onTips?: () => void }) {
+  const at = total > 1 && total <= 20 ? (Math.min(i, total - 1) / (total - 1)) * 100 : (Math.min(i, total) / Math.max(1, total)) * 100;
   return (
     <header className="flex items-center gap-3 lg:gap-5 px-4 pt-3.5 lg:px-10 lg:pt-5 w-full mx-auto max-w-[1080px]">
       <IconBtn icon={X} label="Thoát bài học" onClick={onQuit} />
-      <div className="min-w-0 flex-1 min-w-0">
+      <div className="relative min-w-0 flex-1">
+        {boost && (
+          <span aria-hidden className="absolute -inset-y-2 inset-x-0 overflow-hidden rounded-full">
+            <span className="block h-full w-full rounded-full animate-shine bg-linear-to-r from-transparent via-gold to-transparent" />
+          </span>
+        )}
+        <span className="relative block">
         {total <= 20 ? <RouteLine total={total} current={i} tone={tone} dot={total > 14 ? 7 : 9} thickness={4} /> : <Bar value={(i / total) * 100} tone={tone} h={10} />}
+        </span>
+        <span aria-hidden className="absolute top-1/2 transition-[left] duration-500 ease-out" style={{ left: `${at}%`, transform: `translate(-${at}%, -62%)` }}>
+          <Train width={34} cars={0} body={tone === "plum" ? "#8C2F5E" : undefined} className={cn(boost && "animate-dash")} />
+        </span>
       </div>
       {onTips ? <IconBtn icon={Lightbulb} label="Mở mẹo" onClick={onTips} /> : <span className="w-11 flex-none" />}
     </header>
@@ -447,12 +480,15 @@ const PRAISE = ["Đúng rồi", "Chính xác", "Tốt lắm", "Chuẩn"];
 
 function Feedback({
   v,
+  combo = 0,
   given,
   onNext,
   onWhy,
   onReport,
 }: {
   v: Verdict;
+  /** Số câu đúng liền khi chạm mốc 5, 10, 15. */
+  combo?: number;
   given?: string;
   onNext: () => void;
   onWhy?: () => void;
@@ -467,7 +503,7 @@ function Feedback({
         <span className={cn("flex-none", ok ? "text-ok" : "text-bad")}>{ok ? <CircleCheck size={28} aria-hidden /> : <CircleX size={28} aria-hidden />}</span>
         <div className="flex flex-col gap-1.5 min-w-0 flex-1 min-w-0">
           <span className={cn("font-heading tracking-[-0.01em] text-balance text-[22px] lg:text-2xl font-bold leading-[1.25]", ok ? "text-ok" : "text-bad")}>
-            {v.unavailable ? "Bỏ qua câu này" : ok ? praise : v.skipped ? (v.expected ? "Đáp án là" : "Đã bỏ qua") : "Chưa đúng"}
+            {v.unavailable ? "Bỏ qua câu này" : combo ? `${combo} câu đúng liền` : ok ? praise : v.skipped ? (v.expected ? "Đáp án là" : "Đã bỏ qua") : "Chưa đúng"}
             {v.score != null && `, ${Math.round(v.score)}/100`}
           </span>
           {!ok && v.expected && (

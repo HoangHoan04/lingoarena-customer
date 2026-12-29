@@ -1,5 +1,6 @@
 "use client";
 
+import { Buddy } from "@/components/cast/Buddy";
 import { Bar, Btn, Card, Chip, Empty, ErrorState, GuestGate, H1, H2, ListRow, Mixed, Notice, P, Pills, Select, SkeletonList, errorMessage, type BarTone } from "@/components/kit";
 import { answerText, isAnswered } from "@/components/question/AnswerInput";
 import { PageHead } from "@/components/shell";
@@ -112,10 +113,11 @@ export function ExamResult({ id }: { id: string }) {
       />
       {wait.length > 0 && <Notice tone="gold">Còn {wait.length} câu nói và viết đang chấm. Trang này tự cập nhật.</Notice>}
       <div className="grid gap-6 lg:grid-cols-[2fr_3fr] items-start">
-        <section className={cn("flex flex-col justify-center gap-2.5 p-6 sm:p-8 rounded-[28px] text-on-brand min-h-57.5", SOLID[e?.tone ?? "brand"])}>
+        <section className={cn("flex flex-col justify-center gap-2.5 p-6 sm:p-8 rounded-[28px] text-on-brand min-h-57.5 relative overflow-hidden", SOLID[e?.tone ?? "brand"])}>
           <span className="text-base font-semibold">{conv ? "Điểm ước lượng" : "Trắc nghiệm đúng"}</span>
           <span className="font-heading tracking-[-0.01em] text-balance text-[64px] font-extrabold leading-[1]">{conv ? vn(conv) : ok}</span>
           <span className="text-base leading-[1.55]">{conv ? (pass ? (conv >= pass ? `Đạt, mốc đạt là ${vn(pass)}` : `Mốc đạt là ${vn(pass)}`) : `Đúng ${ok} trên ${auto.length} câu trắc nghiệm`) : `trên ${auto.length} câu`}</span>
+          <Buddy who="khoa" bust mood={pass && conv >= pass ? "mung" : "covu"} size={120} className="absolute right-4 bottom-0 max-sm:opacity-0" />
         </section>
         <Card className="flex flex-col gap-1">
           <H2>Từng phần</H2>

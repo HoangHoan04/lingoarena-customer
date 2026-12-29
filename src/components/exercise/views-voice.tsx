@@ -9,7 +9,7 @@ import { useToastStore } from "@/stores/useToastStore";
 import type { GradeResult, PronResult } from "@/types/v2";
 import { Lightbulb, Play, Volume2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Bubble, Choices, Glossed as GlossText, Instruction, MicBtn, pinyinOf, say, SpeakBtn, useAutoPlay, type ViewProps } from "./parts";
+import { Bubble, Choices, Glossed as GlossText, Host, Instruction, MicBtn, pinyinOf, say, SpeakBtn, useAutoPlay, type ViewProps } from "./parts";
 
 /** Hỏi đồng ý dùng giọng nói, chỉ một lần, rút lại được trong Hồ sơ. */
 export function VoiceConsent({
@@ -325,7 +325,7 @@ export function E11({ ex, finish, ctx, locked, onMute }: ViewProps<"E11"> & { on
   return (
     <>
       <Instruction>Trả lời thành tiếng</Instruction>
-      <Bubble who="M">
+      <Bubble who="M" partner>
         <button type="button" onClick={() => say(prompt)} className="p-0 bg-transparent text-left text-ink">
           {zh ? <Hanzi text={prompt.text} pinyin={pinyinOf(ctx, prompt.reading)} size={22} /> : prompt.text}
         </button>
@@ -402,9 +402,12 @@ export function E13({ ex, finish, ctx, locked }: ViewProps<"E13">) {
   const colour = (s: string) => SP_TONES[speakers.indexOf(s) % SP_TONES.length];
   return (
     <>
-      <div className="flex flex-col gap-1">
-        <span className="text-sm text-ink-3">Câu chuyện</span>
-        <Instruction>{title}</Instruction>
+      <div className="flex items-end gap-3.5">
+        <Host partner size={92} />
+        <div className="flex flex-col gap-1 min-w-0 flex-1 pb-1">
+          <span className="text-sm text-ink-3">Câu chuyện</span>
+          <Instruction>{title}</Instruction>
+        </div>
       </div>
       {lines.slice(0, step).map((l, i) => (
         <div key={i} className="flex items-center items-start gap-2.5 animate-rise">

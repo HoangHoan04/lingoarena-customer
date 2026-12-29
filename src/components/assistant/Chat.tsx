@@ -215,7 +215,7 @@ export function ChatPane({ wide, context }: { wide?: boolean; context?: { path: 
             <p className="[align-self:flex-end] [max-width:85%] px-4 py-3 rounded-[18px] bg-brand text-on-brand text-base leading-[1.55] whitespace-pre-line break-words">
               {pending}
             </p>
-            <Loading label="Đang viết câu trả lời" className="justify-start py-0" />
+            <Loading label="Đang viết câu trả lời" className="justify-start py-0" small />
           </>
         )}
         <div ref={end} />

@@ -1,12 +1,16 @@
 # Tiến độ giao diện người học
 
-Đối chiếu từng màn trong bản thiết kế với mã trong kho này. Cập nhật ngày 26/12/2026.
+Đối chiếu từng màn trong bản thiết kế với mã trong kho này. Cập nhật ngày 29/12/2026.
 
 - 280 màn của bản thiết kế, tất cả đã có trong mã, thêm 6 mục nền tối và thành phần chung.
 - 207 màn không có ghi chú: không thấy điểm nào khác bản thiết kế. Phần này được soát theo 73 đường dẫn và các luồng chính trên máy chủ thật ở máy thử, không phải từng trạng thái nhỏ của từng màn. Phần AI chấm và trả lời dùng bản giả lập, chưa gọi AI thật.
 - 73 màn có ghi chú: khác bản vẽ ở một chi tiết, hoặc còn phần chưa thử được. Trong đó 38 màn mới chạy bằng dữ liệu giả vì máy thử chưa có nội dung tương ứng.
 - 19 trò chơi đã vẽ lại theo bản thiết kế ngày 26/12. Vào trò nào cũng chơi được ngay với bộ "Từ khởi động" có sẵn (40 từ tiếng Anh, 24 từ tiếng Trung) và mức Vừa. Bộ thẻ ít từ được thêm từ khởi động cho đủ ván.
 - Cuộc gọi với AI hiện nhân vật 3D dáng người thật, cùng người đã chọn ở trang quản trị. `src/components/persona/{stage,visemes,people}.ts` và `public/characters` chép nguyên từ lingoarena-admin, sửa thì sửa cả hai bên. Mô hình của Microsoft Rocketbox (giấy phép MIT, giữ `LICENSE-ROCKETBOX.md`). Chưa thử trên điện thoại thật và với giọng đọc thật.
+- Sáu nhân vật 2D và chuyển động (29/12) nằm ở `src/components/cast`. Dùng `<Buddy who mood size />`; `bust` lấy gương mặt, `talk` nhép miệng theo giọng đang đọc. Nét vẽ (`art.js`) tải riêng sau khi trang hiện. Mỗi chuyển động dưới một giây rồi dừng hẳn, đứng yên khi máy hoặc cài đặt chọn giảm chuyển động; chỉ lúc đang tải và lúc nhép miệng mới chạy liên tục.
+  - Trong bài: Nghé dẫn bài tiếng Anh, Tiểu Mỹ tiếng Trung, Khoa bài kiểm tra, Bà Sáu hội thoại và câu chuyện, Cô Mai mẹo và lời giải thích. Bin mới có ở mốc 30 và 100 ngày, chờ khu trẻ em.
+  - Mốc 7, 30, 100 ngày có màn riêng và thẻ ảnh để chia sẻ, thẻ không kèm tên người học. Xem lại ở trang Chuỗi ngày.
+  - Đã thử với dữ liệu giả, máy chậm 4 và 6 lần. Chưa thử trên điện thoại thật, chưa thử với giọng đọc thật, chưa xem trang kết quả thi và cuối truyện có nhân vật.
 - Nền tối dùng chung cho mọi màn, đổi bằng nút mặt trăng hoặc trong Cài đặt học.
 
 Giao diện hiện chỉ có tiếng Việt. Chưa bật nút đổi sang tiếng Anh vì chưa có bản dịch.

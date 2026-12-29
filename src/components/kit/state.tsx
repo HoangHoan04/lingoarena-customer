@@ -1,9 +1,10 @@
 "use client";
 
+import { Buddy, type Mood } from "@/components/cast/Buddy";
 import { usePathname } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/useAuthStore";
-import { CloudOff, Inbox, LoaderCircle, LogIn, type LucideIcon } from "lucide-react";
+import { CircleX, CloudOff, Inbox, LoaderCircle, Lock, LogIn, Search, SearchX, WifiOff, type LucideIcon } from "lucide-react";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { Btn } from "./button";
 import { IconTile, type Tone } from "./display";
@@ -12,7 +13,15 @@ export function Skeleton({ className }: { className?: string }) {
   return <span aria-hidden className={cn("block animate-pulse bg-line-2 rounded-[12px]", className)} />;
 }
 
-export function Loading({ label = "Đang tải", className }: { label?: string; className?: string }) {
+/** Đang tải: Nghé đi bộ chờ cùng. `small` cho chỗ hẹp như tấm trượt, khung trò chuyện. */
+export function Loading({ label = "Đang tải", className, small }: { label?: string; className?: string; small?: boolean }) {
+  if (!small)
+    return (
+      <div role="status" className={cn("flex flex-col items-center justify-center gap-3 py-10 text-ink-3 text-[15px]", className)}>
+        <Buddy who="nghe" mood="di" loop size={92} fallback={<LoaderCircle className="animate-spin" size={24} />} />
+        {label}
+      </div>
+    );
   return (
     <div role="status" className={cn("flex items-center justify-center gap-2.5 py-12 text-ink-3 text-[15px]", className)}>
       <LoaderCircle className="animate-spin" size={20} aria-hidden />
@@ -31,9 +40,22 @@ export function SkeletonList({ rows = 4, className }: { rows?: number; className
   );
 }
 
+// Nghé làm việc hợp với từng màn trống thay cho biểu tượng xám
+const MOODS = new Map<LucideIcon, Mood>([
+  [Inbox, "ngu"],
+  [Search, "nghi"],
+  [SearchX, "nghi"],
+  [CloudOff, "buon"],
+  [WifiOff, "buon"],
+  [CircleX, "buon"],
+  [Lock, "nghi"],
+  [LogIn, "chao"],
+]);
+
 export function Empty({
   icon = Inbox,
   tone = "brand",
+  mood,
   title,
   children,
   action,
@@ -41,6 +63,8 @@ export function Empty({
 }: {
   icon?: LucideIcon;
   tone?: Tone;
+  /** Nghé đang làm gì, để trống thì suy từ biểu tượng. */
+  mood?: Mood;
   title: ReactNode;
   children?: ReactNode;
   action?: ReactNode;
@@ -48,7 +72,12 @@ export function Empty({
 }) {
   return (
     <div className={cn("flex flex-col items-center text-center gap-3.5 px-5 py-12", className)}>
-      <IconTile icon={icon} tone={tone} size={64} />
+      <span className="relative pb-1">
+        <Buddy who="nghe" mood={mood ?? MOODS.get(icon) ?? (tone === "bad" ? "buon" : "dung")} size={124} />
+        <span className="absolute -right-3 bottom-0 rounded-[14px] border-3 border-ground bg-ground">
+          <IconTile icon={icon} tone={tone} size={36} />
+        </span>
+      </span>
       <h2 className="font-heading tracking-[-0.01em] text-balance text-[22px] font-bold leading-[1.25]">{title}</h2>
       {children && <p className="text-[15px] leading-[1.6] text-ink-2 text-pretty max-w-110">{children}</p>}
       {action && <div className="flex items-center flex-wrap justify-center gap-2.5 pt-1">{action}</div>}
