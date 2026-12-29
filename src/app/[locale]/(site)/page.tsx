@@ -1,5 +1,6 @@
+import { JsonLd, ORG_ID, orgRef } from "@/components/public/JsonLd";
 import { Landing } from "@/components/site/Landing";
-import { pageMeta } from "@/lib/seo";
+import { SITE_NAME, absUrl, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "LingoArena: học tiếng Anh, tiếng Trung và luyện thi",
@@ -10,5 +11,15 @@ export const metadata = pageMeta({
 });
 
 export default function HomePage() {
-  return <Landing />;
+  return (
+    <>
+      <JsonLd
+        data={[
+          { ...orgRef, description: "Nền tảng học tiếng Anh, tiếng Trung và luyện thi cho người Việt.", logo: absUrl("/images/android-chrome-512x512.png") },
+          { "@type": "WebSite", "@id": `${absUrl("/")}#web`, url: absUrl("/"), name: SITE_NAME, inLanguage: "vi", publisher: { "@id": ORG_ID } },
+        ]}
+      />
+      <Landing />
+    </>
+  );
 }

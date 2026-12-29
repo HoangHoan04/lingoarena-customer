@@ -19,7 +19,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { StepView } from "./StepView";
 import { useExamType, type Q, type Slot, type Step } from "./data";
 
-const HOME: Record<string, [string, string]> = { WRITING: ["/writing", "Mở thư viện đề viết"], SPEAKING: ["/ai-conversation", "Nói chuyện với AI"], LISTENING: ["/listening", "Mở thư viện nghe"], READING: ["/reading", "Mở thư viện đọc"], GRAMMAR: ["/grammar", "Mở ngữ pháp"] };
+const HOME: Record<string, [string, string]> = { WRITING: ["/writing", "Mở thư viện đề viết"], SPEAKING: ["/ai-conversation", "Nói chuyện với AI"], LISTENING: ["/listening", "Mở thư viện nghe"], READING: ["/reading", "Mở thư viện đọc"], GRAMMAR: ["/ngu-phap", "Mở ngữ pháp"] };
 
 /** Luyện từng câu, không tính giờ, có đáp án ngay. Lấy câu từ một đề, hoặc trộn theo kỹ năng. */
 export function Drill({ slug }: { slug: string }) {

@@ -63,7 +63,7 @@ export const EXAM_LIST: Exam[] = [
     icon: BadgeCheck,
     who: "Chuẩn đầu ra, xét tuyển",
     score: "A1 đến C",
-    parts: [p("GRAMMAR", "Ngữ pháp và từ vựng", "50 câu", "25 phút"), p("LISTENING", "Nghe", "25 câu", "40 phút"), p("READING", "Đọc", "5 phần", "35 phút"), p("WRITING", "Viết", "4 phần", "50 phút"), p("SPEAKING", "Nói", "4 phần", "12 phút")],
+    parts: [p("GRAMMAR", "Ngữ pháp và từ vựng", "50 câu", "25 phút"), p("LISTENING", "Nghe", "25 câu", "40 phút"), p("READING", "Đọc", "5 bài", "35 phút"), p("WRITING", "Viết", "4 phần", "50 phút"), p("SPEAKING", "Nói", "4 phần", "12 phút")],
     goal: { min: 0, max: 200, step: 1, hint: "Tổng bốn kỹ năng, từ 0 đến 200", preset: 130 },
   },
   {

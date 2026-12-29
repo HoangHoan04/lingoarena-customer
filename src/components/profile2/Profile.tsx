@@ -15,7 +15,7 @@ import { SettingsTabs, type SettingsTab } from "./Settings";
 
 const SKILL: Record<SkillCode, [string, string, string]> = {
   VOCABULARY: ["Từ vựng", "Mỗi ngày ôn 10 thẻ trong Ôn tập.", "/review"],
-  GRAMMAR: ["Ngữ pháp", "Mỗi ngày làm một chủ điểm ngắn.", "/grammar"],
+  GRAMMAR: ["Ngữ pháp", "Mỗi ngày làm một chủ điểm ngắn.", "/ngu-phap"],
   LISTENING: ["Nghe", "Mỗi ngày nghe chép 5 câu.", "/listening"],
   SPEAKING: ["Nói", "Mỗi ngày thử 5 câu phát âm.", "/practice/pronunciation"],
   READING: ["Đọc", "Mỗi ngày đọc một bài ngắn.", "/reading"],

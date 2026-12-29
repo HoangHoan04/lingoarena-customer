@@ -5,6 +5,7 @@ import { PageHead, TwoCol } from "@/components/shell";
 import { useSaveWord } from "@/hooks/useSaveWord";
 import { Link } from "@/i18n/routing";
 import { deckCefrLevel } from "@/lib/vocab";
+import { wordHref } from "@/lib/word-slug";
 import { vocabularyService } from "@/services/vocabulary.service";
 import { useQuery } from "@tanstack/react-query";
 import { BookmarkCheck, BookmarkPlus, ChevronRight, Gamepad2, Layers, ListChecks, Mic, Repeat2, TextCursorInput, type LucideIcon } from "lucide-react";
@@ -42,7 +43,7 @@ export function DeckView({ id: slug }: { id: string }) {
         <SkeletonList rows={6} />
       </>
     );
-  if (q.isError || !q.data)
+  if (!q.data)
     return (
       <>
         <PageHead back="/vocabulary" title="Bộ thẻ" />
@@ -109,7 +110,7 @@ export function DeckView({ id: slug }: { id: string }) {
                 const on = saved.includes(w.headword);
                 return [
                   <span key="w">
-                    <Link href={`/vocabulary/words/${w.id}`} className="no-underline text-ink font-semibold hover:underline">
+                    <Link href={wordHref(w)} className="no-underline text-ink font-semibold hover:underline">
                       <Mixed>{w.headword}</Mixed>
                     </Link>{" "}
                     <span className="font-normal text-ink-3 text-[13px]">{posVi(w.partOfSpeech)}</span>

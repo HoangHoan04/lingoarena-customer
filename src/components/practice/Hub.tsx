@@ -12,7 +12,7 @@ import { BookOpen, BookOpenText, Clapperboard, Gamepad2, GraduationCap, Headphon
 type T = { icon: LucideIcon; title: string; desc: string; tone: Tone; href: string };
 const SKILLS: T[] = [
   { icon: BookOpen, title: "Từ vựng", desc: "Bộ thẻ, từ điển", tone: "brand", href: "/vocabulary" },
-  { icon: SpellCheck, title: "Ngữ pháp", desc: "Lý thuyết và bài tập", tone: "violet", href: "/grammar" },
+  { icon: SpellCheck, title: "Ngữ pháp", desc: "Lý thuyết và bài tập", tone: "violet", href: "/ngu-phap" },
   { icon: Headphones, title: "Nghe", desc: "Chép chính tả, hỏi đáp", tone: "ok", href: "/listening" },
   { icon: BookOpenText, title: "Đọc", desc: "Bài đọc và truyện theo trình độ", tone: "amber", href: "/reading" },
   { icon: PenLine, title: "Viết", desc: "AI chấm theo tiêu chí thi", tone: "bad", href: "/writing" },

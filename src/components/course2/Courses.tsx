@@ -98,8 +98,8 @@ export function CoursesPage() {
           ))}
         </div>
       )}
-      {q.isError && <ErrorState error={q.error} onRetry={() => q.refetch()} title="Chưa mở được danh sách khóa học" />}
-      {q.isSuccess && !rows.length && (
+      {q.isError && !q.data && <ErrorState error={q.error} onRetry={() => q.refetch()} title="Chưa mở được danh sách khóa học" />}
+      {q.data && !rows.length && (
         <Empty
           icon={Clapperboard}
           title={filtered ? "Không có khóa nào khớp" : "Chưa có khóa học nào"}
@@ -166,7 +166,7 @@ export function CoursePage({ id: slug }: { id: string }) {
     onError: (e) => toast(errorMessage(e, "Chưa ghi danh được. Thử lại sau ít phút."), "error"),
   });
   if (q.isPending) return <SkeletonList rows={5} />;
-  if (q.isError)
+  if (!q.data)
     return (
       <>
         <PageHead back="/courses" title="Khóa học" />

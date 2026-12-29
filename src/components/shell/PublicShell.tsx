@@ -11,7 +11,7 @@ import { ThemeButton } from "./ThemeButton";
 
 const LINKS = [
   { label: "Khóa học", href: "/courses" },
-  { label: "Luyện thi", href: "/exams" },
+  { label: "Luyện thi", href: "/luyen-thi" },
   { label: "Bảng giá", href: "/pricing" },
   { label: "Giới thiệu", href: "/about" },
 ];
@@ -22,6 +22,8 @@ const FOOT: [string, [string, string][]][] = [
     [
       ["Tiếng Anh", "/start/language?khoa=en"],
       ["Tiếng Trung", "/start/language?khoa=zh"],
+      ["Từ vựng", "/tu-vung"],
+      ["Ngữ pháp", "/ngu-phap"],
       ["Khóa học video", "/courses"],
       ["Bảng giá", "/pricing"],
     ],
@@ -29,11 +31,11 @@ const FOOT: [string, [string, string][]][] = [
   [
     "Luyện thi",
     [
-      ["TOEIC", "/practice/toeic"],
-      ["IELTS", "/practice/ielts"],
-      ["VSTEP", "/practice/vstep"],
-      ["Aptis", "/practice/aptis"],
-      ["HSK", "/practice/hsk"],
+      ["TOEIC", "/luyen-thi/toeic"],
+      ["IELTS", "/luyen-thi/ielts"],
+      ["VSTEP", "/luyen-thi/vstep"],
+      ["Aptis", "/luyen-thi/aptis"],
+      ["HSK", "/luyen-thi/hsk"],
     ],
   ],
   [

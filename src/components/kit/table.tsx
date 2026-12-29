@@ -20,7 +20,7 @@ export function Table({
 }) {
   const al = { left: "text-left", center: "text-center", right: "text-right" };
   return (
-    <div className={cn("overflow-x-auto", className)}>
+    <div className={cn("relative overflow-x-auto", className)}>
       <table className="w-full text-sm" style={{ minWidth }}>
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>

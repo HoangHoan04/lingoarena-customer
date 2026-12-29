@@ -46,6 +46,9 @@ const nextConfig: NextConfig = {
       // Giao diện chưa có bản tiếng Anh, nên không để địa chỉ /en tạo trang trùng nội dung
       { source: "/en", destination: "/", permanent: false },
       { source: "/en/:path*", destination: "/:path*", permanent: false },
+      // Trang ngữ pháp đổi sang địa chỉ tiếng Việt; bảng tóm tắt và bài tập giữ chỗ cũ
+      { source: "/grammar", destination: "/ngu-phap", permanent: true },
+      { source: "/grammar/:slug((?!sheet$)[^/]+)", destination: "/ngu-phap/:slug", permanent: true },
       { source: "/classroom", destination: "/classes", permanent: false },
       { source: "/classroom/:id", destination: "/classes/:id", permanent: false },
       { source: "/dashboard", destination: "/profile", permanent: false },

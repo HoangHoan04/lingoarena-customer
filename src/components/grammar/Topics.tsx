@@ -67,7 +67,7 @@ export function GrammarTopics() {
             <Card key={g.id} className="flex flex-col gap-1.5">
               <H2 className="text-[19px]">{g.title}</H2>
               {g.topics.map((t: GrammarTopic) => (
-                <Link key={t.id} href={`/grammar/${t.slug}`} className="flex items-center gap-3.5 min-h-14 py-2 border-b border-line-2 last:border-b-0 no-underline text-ink hover:text-violet">
+                <Link key={t.id} href={`/ngu-phap/${t.slug}`} className="flex items-center gap-3.5 min-h-14 py-2 border-b border-line-2 last:border-b-0 no-underline text-ink hover:text-violet">
                   <span className="min-w-0 flex-1 text-base font-medium">{t.title}</span>
                   {t.cefrLevel && <Chip tone="mute">{t.cefrLevel}</Chip>}
                 </Link>

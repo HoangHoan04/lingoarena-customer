@@ -16,7 +16,7 @@ export function GrammarSheet() {
   return (
     <>
       <PageHead
-        back="/grammar"
+        back="/ngu-phap"
         title="Bảng tóm tắt ngữ pháp"
         actions={
           <Btn kind="sec" icon={Printer} onClick={() => window.print()} className="print:hidden">

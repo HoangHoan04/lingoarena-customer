@@ -35,7 +35,7 @@ export function pathHref(it: LearningPathItem) {
   const h = it.reasonJson?.href ?? "";
   if (it.itemType === "MOCK_EXAM" || h.startsWith("/questions")) return "/exams";
   if (h.startsWith("/courses/lesson/")) return "/courses";
-  if (/^\/grammar\/[0-9a-f-]{36}$/.test(h)) return "/grammar";
+  if (/^\/grammar\/[0-9a-f-]{36}$/.test(h)) return "/ngu-phap";
   return h || "/practice";
 }
 const KIND: Record<string, string> = { FLASHCARD_REVIEW: "Ôn từ vựng", MOCK_EXAM: "Thi thử", LESSON: "Bài học", PRACTICE_SET: "Luyện tập" };

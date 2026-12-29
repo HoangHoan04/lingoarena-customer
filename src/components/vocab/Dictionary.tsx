@@ -7,6 +7,7 @@ import { useDebounced } from "@/hooks/useDebounced";
 import { Link } from "@/i18n/routing";
 import { hasHan } from "@/lib/lang";
 import { dictApi } from "@/services/v2";
+import { wordHref } from "@/lib/word-slug";
 import { vocabularyService } from "@/services/vocabulary.service";
 import type { DictHit } from "@/types/v2";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
@@ -26,22 +27,22 @@ const readRecent = (): string[] => {
 const TAKE = 30;
 const LEVELS = ["ALL", "A1", "A2", "B1", "B2", "C1", "C2"];
 
-type Row = { id: string; text: string; sub: string; meaning: string; level?: string | null };
+type Row = { /** Có trong từ điển chính, nên có trang riêng. */ inBook?: boolean; id: string; text: string; sub: string; meaning: string; level?: string | null };
 
 /** Tra bằng từ điển 2.0; máy chủ chưa có thì dùng danh sách từ của 1.0. */
 async function search(q: string): Promise<Row[]> {
   try {
     const hits = await dictApi.search(q);
-    return hits.map((h: DictHit) => ({ id: h.id, text: h.text, sub: h.reading ?? "", meaning: h.meaningVi, level: h.level }));
+    return hits.map((h: DictHit) => ({ inBook: h.source === "vocabulary" && h.language === "en", id: h.id, text: h.text, sub: h.reading ?? "", meaning: h.meaningVi, level: h.level }));
   } catch (e) {
     if (!isNotReady(e)) throw e;
     const r = await vocabularyService.paginationWords(0, 20, { keyword: q });
-    return r.data.map((w) => ({ id: w.id, text: w.headword, sub: posVi(w.partOfSpeech), meaning: w.meaningVi, level: w.cefrLevel }));
+    return r.data.map((w) => ({ inBook: true, id: w.id, text: w.headword, sub: posVi(w.partOfSpeech), meaning: w.meaningVi, level: w.cefrLevel }));
   }
 }
 
 const RowLink = ({ r, onOpen }: { r: Row; onOpen?: () => void }) => (
-  <Link href={`/vocabulary/words/${r.id}`} onClick={onOpen} className="flex items-center justify-between gap-3 py-4 border-b border-line-2 last:border-b-0 no-underline text-ink">
+  <Link href={wordHref({ id: r.id, headword: r.inBook ? r.text : null })} onClick={onOpen} className="flex items-center justify-between gap-3 py-4 border-b border-line-2 last:border-b-0 no-underline text-ink">
     <span className="flex flex-col gap-1 min-w-0">
       <span className="text-lg font-bold break-words">
         <Mixed>{r.text}</Mixed>
@@ -149,7 +150,7 @@ export function DictionaryView() {
             <>
               <Card className="py-2 sm:py-2">
                 {all.data.data.map((w) => (
-                  <RowLink key={w.id} r={{ id: w.id, text: w.headword, sub: [formatIpa(w), posVi(w.partOfSpeech)].filter(Boolean).join(", "), meaning: w.meaningVi, level: w.cefrLevel }} />
+                  <RowLink key={w.id} r={{ inBook: true, id: w.id, text: w.headword, sub: [formatIpa(w), posVi(w.partOfSpeech)].filter(Boolean).join(", "), meaning: w.meaningVi, level: w.cefrLevel }} />
                 ))}
               </Card>
               <Pager page={page} take={TAKE} total={all.data.total} onPage={setPage} noun="từ" />

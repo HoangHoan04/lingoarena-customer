@@ -97,7 +97,7 @@ export function DecksView() {
             <Skeleton key={i} className="h-56 rounded-[20px]" />
           ))}
         </div>
-      ) : q.isError ? (
+      ) : !q.data ? (
         <ErrorState error={q.error} onRetry={() => q.refetch()} />
       ) : !q.data.data.length ? (
         <Empty

@@ -1,9 +1,12 @@
 "use client";
 
-import { Btn, Card, ErrorState, H2, Loading, Mixed, P, SkeletonList, Table } from "@/components/kit";
+import { Btn, Card, ErrorState, H2, Loading, Mixed, P, SkeletonList, Table, useMounted } from "@/components/kit";
 import { QuizReview, QuizRun, type QuizRes } from "@/components/practice/QuizRun";
+import { MiniQuiz } from "@/components/public/MiniQuiz";
+import type { GrammarTopic } from "@/types/grammar";
 import { PageHead, TwoCol } from "@/components/shell";
 import { buildGrammarQuiz, examplesOf } from "@/lib/grammarQuiz";
+import { plain, topicAnswer } from "@/lib/grammar-text";
 import { hasHan } from "@/lib/lang";
 import { grammarService } from "@/services/grammar.service";
 import { useAuthStore } from "@/stores/useAuthStore";
@@ -14,40 +17,39 @@ import { useMemo, useState } from "react";
 import { useGrammarTopics } from "./Topics";
 
 const useTopic = (slug: string) => useQuery({ queryKey: ["grammar-topic", slug], queryFn: () => grammarService.getTopicBySlug(slug) });
-const strip = (h?: string | null) =>
-  (h ?? "")
-    .replace(/<\/(p|li|div|h\d)>|<br\s*\/?>/gi, "\n")
-    .replace(/<li[^>]*>/gi, "• ")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .trim();
-
 const Text = ({ children, className }: { children?: string | null; className?: string }) =>
   children ? (
     <P className={className}>
       <span className="whitespace-pre-line">
-        <Mixed>{strip(children)}</Mixed>
+        <Mixed>{plain(children)}</Mixed>
       </span>
     </P>
   ) : null;
+
+/** Ba câu làm ngay trong bài. Câu hỏi xáo ngẫu nhiên nên chỉ dựng ở trình duyệt. */
+function TryNow({ topic }: { topic: GrammarTopic }) {
+  const mounted = useMounted();
+  const qs = useMemo(
+    () => (mounted ? buildGrammarQuiz(topic.structures ?? [], [], 3).map((x) => ({ id: x.id, title: x.title ?? "Chọn câu trả lời", question: x.question, options: x.options, correct: x.correct ?? "", explain: x.explain ?? "" })) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [mounted, topic.id],
+  );
+  return <MiniQuiz questions={qs} nextHref={`/grammar/${topic.slug}/quiz`} nextLabel="Làm cả bài tập" />;
+}
 
 export function GrammarTopicView({ id: slug }: { id: string }) {
   const q = useTopic(slug);
   if (q.isPending)
     return (
       <>
-        <PageHead back="/grammar" title="Ngữ pháp" />
+        <PageHead back="/ngu-phap" title="Ngữ pháp" />
         <SkeletonList rows={5} />
       </>
     );
-  if (q.isError || !q.data)
+  if (!q.data)
     return (
       <>
-        <PageHead back="/grammar" title="Ngữ pháp" />
+        <PageHead back="/ngu-phap" title="Ngữ pháp" />
         <ErrorState error={q.error} onRetry={() => q.refetch()} title="Chưa mở được bài ngữ pháp" />
       </>
     );
@@ -58,7 +60,7 @@ export function GrammarTopicView({ id: slug }: { id: string }) {
   return (
     <>
       <PageHead
-        back="/grammar"
+        back="/ngu-phap"
         title={t.title}
         desc={`${t.cefrLevel ? `${t.cefrLevel}, đọc` : "Đọc"} ${Math.max(1, Math.round(words / 130))} phút`}
         actions={quizable && <Btn href={`/grammar/${slug}/quiz`}>Làm bài tập</Btn>}
@@ -77,9 +79,9 @@ export function GrammarTopicView({ id: slug }: { id: string }) {
           )
         }
       >
-        {t.description && (
+        {(t.description || st.length > 0) && (
           <Card>
-            <Text className="text-[17px] text-ink">{t.description}</Text>
+            <Text className="text-[17px] text-ink">{topicAnswer(t)}</Text>
           </Card>
         )}
         {!st.length && (
@@ -98,7 +100,7 @@ export function GrammarTopicView({ id: slug }: { id: string }) {
               </div>
               {s.formula && (
                 <p className="flex items-center flex-wrap gap-2 p-4 sm:p-5 rounded-[16px] bg-violet-soft text-violet text-lg sm:text-xl font-bold">
-                  <Mixed>{strip(s.formula)}</Mixed>
+                  <Mixed>{plain(s.formula)}</Mixed>
                 </p>
               )}
               <Text className="text-base">{s.usageContent}</Text>
@@ -138,6 +140,7 @@ export function GrammarTopicView({ id: slug }: { id: string }) {
             </Card>
           );
         })}
+        {quizable && <TryNow topic={t} />}
         {quizable && (
           <div>
             <Btn size={56} href={`/grammar/${slug}/quiz`}>
@@ -175,7 +178,7 @@ export function GrammarQuiz({ id: slug }: { id: string }) {
     return (
       <div className="flex flex-col justify-center items-center text-center gap-4 min-h-dvh bg-ground p-6">
         <h1 className="font-heading tracking-[-0.01em] text-balance text-2xl font-bold">Bài này chưa có câu luyện tập</h1>
-        <Btn href={`/grammar/${slug}`}>Về bài học</Btn>
+        <Btn href={`/ngu-phap/${slug}`}>Về bài học</Btn>
       </div>
     );
   if (res) {
@@ -186,7 +189,7 @@ export function GrammarQuiz({ id: slug }: { id: string }) {
       <main className="flex flex-col gap-6 min-h-dvh bg-ground text-ink p-5 sm:p-8">
         <div className="flex flex-col gap-6 w-full mx-auto max-w-[900px]">
           <PageHead
-            back={`/grammar/${slug}`}
+            back={`/ngu-phap/${slug}`}
             title={`${res.filter((r) => r.ok).length} trên ${res.length} câu đúng`}
             desc={q.data.title}
             actions={
@@ -200,7 +203,7 @@ export function GrammarQuiz({ id: slug }: { id: string }) {
                 >
                   Làm lại
                 </Btn>
-                <Btn href={next ? `/grammar/${next.slug}` : "/grammar"}>{next ? "Chủ đề tiếp theo" : "Về Ngữ pháp"}</Btn>
+                <Btn href={next ? `/ngu-phap/${next.slug}` : "/ngu-phap"}>{next ? "Chủ đề tiếp theo" : "Về Ngữ pháp"}</Btn>
               </>
             }
           />
@@ -213,7 +216,7 @@ export function GrammarQuiz({ id: slug }: { id: string }) {
     <QuizRun
       key={round}
       questions={questions}
-      exit={`/grammar/${slug}`}
+      exit={`/ngu-phap/${slug}`}
       tone="violet"
       onDone={(r) => {
         setRes(r);

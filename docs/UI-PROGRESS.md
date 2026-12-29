@@ -144,7 +144,7 @@ Giao diện hiện chỉ có tiếng Việt. Chưa bật nút đổi sang tiến
 | Bộ thẻ từ vựng | `/vocabulary` |  |
 | Chi tiết bộ thẻ | `/vocabulary/:slug` |  |
 | Từ điển | `/vocabulary/dictionary` |  |
-| Chi tiết từ | `/vocabulary/words/:id` |  |
+| Chi tiết từ | `/tu-vung/:slug`, chữ Hán `/vocabulary/words/:id` |  |
 | Tra và tập viết chữ Hán | `/chinese/hanzi` |  |
 | Lật thẻ | `/vocabulary/:slug/study` |  |
 | Trắc nghiệm nghĩa | `/vocabulary/:slug/study` |  |
@@ -175,8 +175,8 @@ Giao diện hiện chỉ có tiếng Việt. Chưa bật nút đổi sang tiến
 | Đua 60 giây | `/vocabulary/games/speed-round` |  |
 | Xếp thành câu | `/vocabulary/games/sentence-builder` |  |
 | Nối chữ | `/vocabulary/games/word-chain` |  |
-| Ngữ pháp | `/grammar` |  |
-| Bài ngữ pháp | `/grammar/:slug` |  |
+| Ngữ pháp | `/ngu-phap` |  |
+| Bài ngữ pháp | `/ngu-phap/:slug` |  |
 | Bài tập ngữ pháp | `/grammar/:slug/quiz` |  |
 | Kết quả bài tập ngữ pháp | `/grammar/:slug/quiz` |  |
 | Bảng tóm tắt ngữ pháp | `/grammar/sheet` |  |

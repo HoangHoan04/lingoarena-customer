@@ -86,11 +86,11 @@ const TRACKS = [
 ];
 
 const EXAMS = [
-  ["TOEIC", "bg-brand", "Nghe, Đọc, Nói, Viết", "200 câu Nghe và Đọc, 120 phút", "/practice/toeic"],
-  ["IELTS", "bg-ok", "Academic, 4 kỹ năng", "165 phút, giao diện thi máy", "/practice/ielts"],
-  ["VSTEP", "bg-amber", "Bậc 3 đến bậc 5", "4 kỹ năng, thang 10", "/practice/vstep"],
-  ["Aptis", "bg-violet", "5 hợp phần", "Ngữ pháp và từ vựng, 4 kỹ năng", "/practice/aptis"],
-  ["HSK", "bg-plum", "HSK 3.0", "Nghe, Đọc, Viết", "/practice/hsk"],
+  ["TOEIC", "bg-brand", "Nghe, Đọc, Nói, Viết", "200 câu Nghe và Đọc, 120 phút", "/luyen-thi/toeic"],
+  ["IELTS", "bg-ok", "Academic, 4 kỹ năng", "165 phút, giao diện thi máy", "/luyen-thi/ielts"],
+  ["VSTEP", "bg-amber", "Bậc 3 đến bậc 5", "4 kỹ năng, thang 10", "/luyen-thi/vstep"],
+  ["Aptis", "bg-violet", "5 phần thi", "Ngữ pháp và từ vựng, 4 kỹ năng", "/luyen-thi/aptis"],
+  ["HSK", "bg-plum", "HSK 3.0", "Nghe, Đọc, Viết", "/luyen-thi/hsk"],
 ];
 
 const FAQ = [
@@ -238,7 +238,7 @@ export function Landing() {
       <Section className="bg-ground">
         <div className="flex items-center flex-wrap gap-4 items-end justify-between">
           <BigTitle className="max-w-140">Đổi chuyến sang kỳ thi khi bạn sẵn sàng</BigTitle>
-          <Btn kind="sec" href="/exams">
+          <Btn kind="sec" href="/luyen-thi">
             Xem tất cả đề
           </Btn>
         </div>

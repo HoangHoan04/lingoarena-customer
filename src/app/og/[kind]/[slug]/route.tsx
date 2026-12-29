@@ -1,4 +1,9 @@
 import { OG_STATIC } from "@/lib/og-static";
+import { EXAM_GUIDES } from "@/lib/exam-guide";
+import { examOf } from "@/lib/exams";
+import { getCourse, deckReady, getDeck, getTopic, getWordPage } from "@/lib/public-data";
+import { clip } from "@/lib/seo";
+import { cap, ipaOf } from "@/lib/word-text";
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -11,6 +16,24 @@ const loadFonts = () => (fonts ??= Promise.all(["BeVietnamPro-ExtraBold.ttf", "B
 
 async function cardOf(kind: string, slug: string): Promise<Card | null> {
   if (kind === "trang") return OG_STATIC[slug] ?? null;
+  if (kind === "thi") return EXAM_GUIDES[slug] ? { over: "Luyện thi", title: examOf(slug)!.name, sub: "Cấu trúc đề, cách tính điểm và chỗ người Việt hay mất điểm" } : null;
+  if (kind === "tu") {
+    const w = (await getWordPage(slug))?.entries[0];
+    return w ? { over: "Từ vựng tiếng Anh", title: cap(w.headword), sub: clip(w.meaningVi, 90), ipa: ipaOf(w) } : null;
+  }
+  if (kind === "ngu-phap") {
+    const t = await getTopic(slug);
+    return t && { over: "Ngữ pháp", title: clip(t.title, 60), sub: "Công thức, cách dùng, lỗi hay mắc và bài tập" };
+  }
+  if (kind === "bo-the") {
+    const d = await getDeck(slug);
+    // Bộ thẻ cá nhân không vẽ tên lên ảnh công khai
+    return d && deckReady(d) ? { over: "Bộ thẻ từ vựng", title: clip(d.title, 60), sub: `${d.itemCount} từ có phiên âm và nghĩa tiếng Việt` } : null;
+  }
+  if (kind === "khoa-hoc") {
+    const c = await getCourse(slug);
+    return c && { over: "Khóa học video", title: clip(c.title, 60), sub: clip(c.shortDescription || "Bài giảng giải thích bằng tiếng Việt", 90) };
+  }
   return null;
 }
 

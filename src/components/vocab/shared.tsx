@@ -2,23 +2,11 @@
 
 import { IconBtn, type Tone } from "@/components/kit";
 import { hasHan } from "@/lib/lang";
+import { posVi } from "@/lib/pos";
 import { speak } from "@/lib/speech";
 import { formatIpa, resolveMediaUrl } from "@/lib/vocab";
 import type { VocabDeck, VocabWord } from "@/types/vocabulary";
 import { BriefcaseBusiness, GraduationCap, HeartPulse, House, Languages, Leaf, Layers, Plane, Utensils, Volume2, type LucideIcon } from "lucide-react";
-
-const POS: Record<string, string> = {
-  noun: "danh từ",
-  verb: "động từ",
-  adjective: "tính từ",
-  adverb: "trạng từ",
-  phrase: "cụm từ",
-  preposition: "giới từ",
-  conjunction: "liên từ",
-  pronoun: "đại từ",
-  idiom: "thành ngữ",
-};
-export const posVi = (p?: string | null) => (p ? POS[p.toLowerCase()] || p : "");
 
 const COVER: [RegExp, LucideIcon, Tone][] = [
   [/hsk|trung|hán/i, Languages, "plum"],
@@ -47,4 +35,4 @@ export const hearWord = (w: Pick<VocabWord, "headword" | "audioUsUrl" | "audioUk
 export const HearBtn = ({ word, size, className }: { word: VocabWord; size?: 36 | 40 | 44 | 52 | 64; className?: string }) => (
   <IconBtn icon={Volume2} label={`Nghe ${word.headword}`} size={size} iconSize={size ? Math.round(size * 0.46) : undefined} className={className} onClick={() => hearWord(word)} />
 );
-export { formatIpa };
+export { formatIpa, posVi };
