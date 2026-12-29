@@ -25,7 +25,7 @@ const look = (s: Pick<StoryRow, "id" | "icon" | "language">): [LucideIcon, Tone]
 ];
 
 const TAKE = 24;
-const LEVELS = ["fit", "A1", "A2", "B1", "HSK 1", "HSK 2"];
+const LEVELS = ["fit", "A1", "A2", "B1", "B2", "HSK 1", "HSK 2"];
 export function GradedLibrary() {
   const authed = useAuthStore((s) => s.isAuthenticated);
   const [picked, setLv] = useState<string>();
