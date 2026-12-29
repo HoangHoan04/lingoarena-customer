@@ -61,6 +61,8 @@ export interface PublicQuestion {
 }
 
 export interface PracticeFilter {
+  /** Luyện trọn một đề, đúng thứ tự trong đề. */
+  assessmentId?: string;
   examTypeId?: string;
   examSkillId?: string;
   examSectionId?: string;
